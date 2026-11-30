@@ -8,6 +8,7 @@ import { GOOGLE_EN, GOOGLE_HI } from "./meta/GoogleReel";
 import { MSFT_EN, MSFT_HI, MSFT_HI_HOUSE } from "./meta/MicrosoftReel";
 import { Motivation, MOTIV_FPS, MOTIV_FRAMES } from "./motiv/Motivation";
 import { Ep1Board, Ep1BoardSheet } from "./storyboard/Ep1Board";
+import { Ep1Motion, EP1M_FPS, EP1M_SEC } from "./storyboard/Ep1Motion";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -41,6 +42,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Storyboards">
       <Composition id="Ep1Board" component={Ep1Board} width={1920} height={1080} fps={30} durationInFrames={9} />
+      <Composition id="Ep1Motion16x9" component={Ep1Motion} width={1920} height={1080} fps={EP1M_FPS} durationInFrames={Math.round(EP1M_SEC * EP1M_FPS)} />
       <Composition id="Ep1BoardSheet" component={Ep1BoardSheet} width={1880} height={1350} fps={30} durationInFrames={1} />
     </Folder>
   </>
