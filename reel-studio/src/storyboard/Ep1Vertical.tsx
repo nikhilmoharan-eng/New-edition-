@@ -12,25 +12,25 @@ import tl from "../timelines/meta-scale-hi.json";
  */
 export const EP1V_SEC = 16.5;
 const FPS = 30;
-const OUT = Easing.bezier(0.16, 1, 0.3, 1);
-const IN = Easing.bezier(0.7, 0, 0.84, 0);
-const INOUT = Easing.bezier(0.65, 0, 0.35, 1);
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const M = (f: string) => staticFile(`meta-scale/media/${f}`);
-const p = (t: number, a: number, d: number, ease = OUT) => interpolate(t, [a, a + d], [0, 1], { ...clamp, easing: ease });
-const pop = (t: number, at: number, damping = 14) => spring({ frame: Math.round((t - at) * FPS), fps: FPS, config: { damping, stiffness: 180 } });
+export const OUT = Easing.bezier(0.16, 1, 0.3, 1);
+export const IN = Easing.bezier(0.7, 0, 0.84, 0);
+export const INOUT = Easing.bezier(0.65, 0, 0.35, 1);
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const M = (f: string) => staticFile(`meta-scale/media/${f}`);
+export const p = (t: number, a: number, d: number, ease = OUT) => interpolate(t, [a, a + d], [0, 1], { ...clamp, easing: ease });
+export const pop = (t: number, at: number, damping = 14) => spring({ frame: Math.round((t - at) * FPS), fps: FPS, config: { damping, stiffness: 180 } });
 const L = Object.fromEntries((tl as { lines: { id: string; words: { start: number }[] }[] }).lines.map((l) => [l.id, l.words.map((x) => x.start)]));
-const w = (id: string, i: number) => L[id][i] - 0.04;
+export const w = (id: string, i: number) => L[id][i] - 0.04;
 
-const MX = 80; // side margin
-const CARD = { x: MX, y: 300, w: 920, h: 700 }; // media zone
-const TYPE_Y = 1080; // type zone top
-const FIELD = { hook: B.bg, number: "#E3E8EC", twist: B.bg };
+export const MX = 80; // side margin
+export const CARD = { x: MX, y: 300, w: 920, h: 700 }; // media zone
+export const TYPE_Y = 1080; // type zone top
+export const FIELD = { hook: B.bg, number: "#E3E8EC", twist: B.bg };
 
-const H1: React.CSSProperties = { fontFamily: B.sans, fontWeight: 500, fontSize: 96, letterSpacing: -3, lineHeight: 1.04, color: B.ink, whiteSpace: "nowrap" };
-const ITAL: React.CSSProperties = { fontFamily: B.serif, fontStyle: "italic", fontWeight: 400, letterSpacing: 0 };
+export const H1: React.CSSProperties = { fontFamily: B.sans, fontWeight: 500, fontSize: 96, letterSpacing: -3, lineHeight: 1.04, color: B.ink, whiteSpace: "nowrap" };
+export const ITAL: React.CSSProperties = { fontFamily: B.serif, fontStyle: "italic", fontWeight: 400, letterSpacing: 0 };
 
-const W: React.FC<{ t: number; at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ t, at, children, style }) => {
+export const W: React.FC<{ t: number; at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ t, at, children, style }) => {
   const k = p(t, at, 0.3);
   return (
     <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", paddingBottom: "0.12em", marginBottom: "-0.12em" }}>
@@ -38,39 +38,39 @@ const W: React.FC<{ t: number; at: number; children: React.ReactNode; style?: Re
     </span>
   );
 };
-const Gap = () => <span style={{ display: "inline-block", width: "0.26em" }} />;
-const Label: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+export const Gap = () => <span style={{ display: "inline-block", width: "0.26em" }} />;
+export const Label: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ fontFamily: B.mono, fontSize: 24, letterSpacing: 3, color: B.sub, textTransform: "uppercase", ...style }}>{children}</div>
 );
-const Pill: React.FC<{ children: React.ReactNode; dark?: boolean; style?: React.CSSProperties }> = ({ children, dark, style }) => (
+export const Pill: React.FC<{ children: React.ReactNode; dark?: boolean; style?: React.CSSProperties }> = ({ children, dark, style }) => (
   <div style={{ fontFamily: B.mono, fontSize: 24, padding: "8px 18px", borderRadius: 40, background: dark ? B.ink : "#fff", color: dark ? "#fff" : B.ink, boxShadow: "0 8px 20px rgba(0,0,0,0.12)", whiteSpace: "nowrap", ...style }}>{children}</div>
 );
-const Chrome: React.FC<{ n: string; tc: string; o: number }> = ({ n, tc, o }) => (
+export const Chrome: React.FC<{ n: string; tc: string; o: number }> = ({ n, tc, o }) => (
   <div style={{ position: "absolute", left: MX, right: MX, top: 220, display: "flex", justifyContent: "space-between", opacity: o }}>
     <Label>{n}</Label>
     <Label>{tc}</Label>
   </div>
 );
 /** a photo card: rounded, soft shadow, slow push inside (no static frames) */
-const Photo: React.FC<{ src: string; x: number; y: number; w: number; h: number; tilt?: number; pos?: string; t: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ src, x, y, w: cw, h, tilt = 0, pos = "50% 40%", t, style, children }) => (
+export const Photo: React.FC<{ src: string; x: number; y: number; w: number; h: number; tilt?: number; pos?: string; t: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ src, x, y, w: cw, h, tilt = 0, pos = "50% 40%", t, style, children }) => (
   <div style={{ position: "absolute", left: x, top: y, width: cw, height: h, borderRadius: 28, overflow: "hidden", rotate: `${tilt}deg`, boxShadow: "0 30px 70px rgba(20,20,20,0.22)", background: "#ddd", ...style }}>
     <Img src={M(src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, scale: String(1.02 + 0.03 * Math.sin(t * 0.4)) }} />
     {children}
   </div>
 );
-const Cursor: React.FC<{ left: number; top: number; o?: number }> = ({ left, top, o = 1 }) => (
+export const Cursor: React.FC<{ left: number; top: number; o?: number }> = ({ left, top, o = 1 }) => (
   <svg width={44} height={54} viewBox="0 0 17 21" style={{ position: "absolute", left, top, opacity: o, filter: "drop-shadow(0 3px 4px rgba(0,0,0,0.3))" }}>
     <path d="M1 1 L1 17 L5.2 13.2 L8 19.6 L10.8 18.4 L8.1 12.2 L13.8 12.2 Z" fill="#111" stroke="#fff" strokeWidth={1.3} />
   </svg>
 );
-const LogoTile: React.FC<{ src: string; size: number; style?: React.CSSProperties }> = ({ src, size, style }) => (
+export const LogoTile: React.FC<{ src: string; size: number; style?: React.CSSProperties }> = ({ src, size, style }) => (
   <div style={{ width: size, height: size * 0.72, borderRadius: 22, background: "#fff", boxShadow: "0 14px 34px rgba(0,0,0,0.14)", display: "flex", alignItems: "center", justifyContent: "center", ...style }}>
     <Img src={M(src)} style={{ width: "72%", height: "60%", objectFit: "contain" }} />
   </div>
 );
 
 /* ---------------------------------------------------------------- 1-2 · hook: June 2025 mein · Meta ne */
-const Hook: React.FC<{ t: number }> = ({ t }) => {
+export const Hook: React.FC<{ t: number }> = ({ t }) => {
   // cursor drags the HQ card up from the bottom-right on an arc, onto the guides
   const drag = p(t, 0.0, 0.65, INOUT);
   const hx = interpolate(drag, [0, 1], [560, CARD.x]);
@@ -124,7 +124,7 @@ const Hook: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------------------------------------------------------- 3 · the number: deal card */
-const Deal: React.FC<{ t: number }> = ({ t }) => {
+export const Deal: React.FC<{ t: number }> = ({ t }) => {
   const at = w("hook1", 5);
   const cIn = p(t, 3.02, 0.45);
   const flow = (t - 3.2) / 0.9; // dots travel Meta -> Scale
@@ -165,7 +165,7 @@ const Deal: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------------------------------------------------------- 4 · make it local: converter card */
-const Convert: React.FC<{ t: number }> = ({ t }) => {
+export const Convert: React.FC<{ t: number }> = ({ t }) => {
   const cIn = p(t, 5.1, 0.4);
   const swap = p(t, w("hook1", 10), 0.35, INOUT);
   const inr = pop(t, w("hook1", 11), 13);
@@ -203,7 +203,7 @@ const Convert: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------------------------------------------------------- 5 · twist: the company is crossed out */
-const Twist: React.FC<{ t: number }> = ({ t }) => {
+export const Twist: React.FC<{ t: number }> = ({ t }) => {
   const fly = p(t, 8.72, 0.55);
   const strike = p(t, w("hook2", 4), 0.27, INOUT);
   return (
@@ -245,7 +245,7 @@ const Twist: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------------------------------------------------------- 6-7 · the person, then meet him */
-const Person: React.FC<{ t: number }> = ({ t }) => {
+export const Person: React.FC<{ t: number }> = ({ t }) => {
   const cIn = p(t, w("hook2", 5), 0.5);
   const badge = pop(t, w("hook2", 7), 10);
   const typeOut = p(t, 13.5, 0.22, IN);

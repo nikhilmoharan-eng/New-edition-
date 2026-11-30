@@ -10,6 +10,7 @@ import { Motivation, MOTIV_FPS, MOTIV_FRAMES } from "./motiv/Motivation";
 import { Ep1Board, Ep1BoardSheet } from "./storyboard/Ep1Board";
 import { Ep1Motion, EP1M_FPS, EP1M_SEC } from "./storyboard/Ep1Motion";
 import { Ep1Vertical, EP1V_SEC } from "./storyboard/Ep1Vertical";
+import { Ep1Full, EP1F_SEC } from "./storyboard/Ep1Full";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -46,6 +47,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Ep1Motion16x9" component={Ep1Motion} width={1920} height={1080} fps={EP1M_FPS} durationInFrames={Math.round(EP1M_SEC * EP1M_FPS)} />
       <Composition id="Ep1Motion9x16" component={Ep1Motion} width={1080} height={1920} fps={EP1M_FPS} durationInFrames={Math.round(EP1M_SEC * EP1M_FPS)} />
       <Composition id="Ep1Vertical" component={Ep1Vertical} width={1080} height={1920} fps={30} durationInFrames={Math.round(EP1V_SEC * 30)} />
+      <Composition id="Ep1Full9x16" component={Ep1Full} width={1080} height={1920} fps={30} durationInFrames={Math.round(EP1F_SEC * 30)} />
       <Composition id="Ep1BoardSheet" component={Ep1BoardSheet} width={1880} height={1350} fps={30} durationInFrames={1} />
     </Folder>
   </>
