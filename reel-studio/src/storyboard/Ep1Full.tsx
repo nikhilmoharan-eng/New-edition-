@@ -212,21 +212,21 @@ const Clients: React.FC<{ t: number }> = ({ t }) => {
     {
       at: w("labels", 13),
       el: (
-        <div style={{ width: 250, height: 180, borderRadius: 22, background: "#1f2a44", color: "#fff", boxShadow: "0 14px 34px rgba(0,0,0,0.14)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6 }}>
-          <div style={{ fontSize: 46 }}>★</div>
-          <div style={{ fontFamily: B.mono, fontWeight: 700, fontSize: 22, letterSpacing: 2 }}>U.S. MILITARY</div>
+        <div style={{ width: 250, height: 180, borderRadius: 22, background: "#fff", boxShadow: "0 14px 34px rgba(0,0,0,0.14)", display: "flex", alignItems: "center", justifyContent: "center", gap: 14, padding: "0 16px" }}>
+          <Img src={M("logo-us-army.jpg")} style={{ width: 120, height: 120, borderRadius: 60 }} />
+          <div style={{ fontFamily: B.mono, fontWeight: 700, fontSize: 20, letterSpacing: 2, color: B.ink, lineHeight: 1.3 }}>U.S.<br />ARMY</div>
         </div>
       ),
     },
   ];
-  const ys = [40, 240, 440];
+  const ys = [50, 250, 450];
   const fire = w("labels", 16);
   const shot = interpolate(t, [fire, fire + 0.4], [0, 1], { ...clamp, easing: INOUT });
   const ring = (k: number) => interpolate(t, [fire + 0.4 + k * 0.15, fire + 1.0 + k * 0.15], [0, 1], clamp);
   const cx = 720, cy = 330;
   return (
     <>
-      <Card t={t} at={t0} pad={0}>
+      <Card t={t} at={t0} pad={0} h={700}>
         <div style={{ position: "absolute", left: 40, top: 34 }}>
           <Label>Who trains on Scale's data</Label>
         </div>
@@ -246,6 +246,9 @@ const Clients: React.FC<{ t: number }> = ({ t }) => {
             <circle key={k} cx={cx} cy={cy} r={90 + 120 * ring(k)} fill="none" stroke={GREEN} strokeWidth={3} opacity={ring(k) > 0 ? 1 - ring(k) : 0} />
           ))}
         </svg>
+        {ys.map((y, k) => (
+          <div key={`slot${k}`} style={{ position: "absolute", left: 40, top: y + 40, width: 250, height: 180, borderRadius: 22, border: "3px dashed #d6d6d0", opacity: 1 - p(t, rows[k].at, 0.15) }} />
+        ))}
         {rows.map((r, k) => (
           <div key={k} style={{ position: "absolute", left: 40, top: ys[k] + 40, scale: String(pop(t, r.at)), opacity: p(t, r.at, 0.12) }}>
             {r.el}
@@ -496,30 +499,37 @@ const Crazy: React.FC<{ t: number }> = ({ t }) => (
 /* ---------------------------------------------------------------- 10 · Google walks */
 const Customer: React.FC<{ t: number }> = ({ t }) => {
   const t0 = 63.85;
+  const reveal = w("google", 6);
+  const flip = p(t, reveal - 0.1, 0.4, INOUT);
   const n = p(t, w("google", 10), 0.6, Easing.out(Easing.cubic));
-  const rows = [
-    { name: "Google", v: 1.0, logo: "logo-google.png", at: w("google", 6) },
-    { name: "Customer B", v: 0.46, at: t0 + 0.5 },
-    { name: "Customer C", v: 0.32, at: t0 + 0.58 },
-    { name: "Customer D", v: 0.2, at: t0 + 0.66 },
-  ];
   return (
     <>
       <Card t={t} at={t0}>
-        <Head l="Scale AI · top customers" r="2025" />
-        {rows.map((r, i) => (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 20, height: 112, opacity: p(t, r.at, 0.3) }}>
-            <div style={{ width: 210, fontFamily: B.sans, fontWeight: i ? 500 : 700, fontSize: 32, color: i ? B.sub : B.ink, display: "flex", alignItems: "center", gap: 12 }}>
-              {r.logo ? <Img src={M(r.logo)} style={{ width: 40, height: 40, objectFit: "contain" }} /> : null}
-              {r.name}
-            </div>
-            <div style={{ flex: 1, height: 36, borderRadius: 18, background: "#f1f1ed" }}>
-              <div style={{ height: "100%", width: `${r.v * 100 * p(t, r.at, 0.6)}%`, borderRadius: 18, background: i ? "#cfcfc8" : B.ink }} />
-            </div>
+        <Head l="Scale AI · biggest customer" r="2025" />
+        <div style={{ display: "flex", alignItems: "center", gap: 40, marginTop: 30 }}>
+          {/* the tile turns over from "?" to Google on the word */}
+          <div style={{ width: 300, height: 220, borderRadius: 24, transform: `perspective(1200px) rotateY(${flip * 180}deg)`, position: "relative" }}>
+            {flip < 0.5 ? (
+              <div style={{ position: "absolute", inset: 0, borderRadius: 24, background: B.ink, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: B.serif, fontStyle: "italic", fontSize: 140 }}>?</div>
+            ) : (
+              <div style={{ position: "absolute", inset: 0, transform: "rotateY(180deg)" }}>
+                <LogoTile src="logo-google.png" size={300} style={{ height: 220 }} />
+              </div>
+            )}
           </div>
-        ))}
-        <div style={{ position: "absolute", right: 40, bottom: 34, fontFamily: B.sans, fontWeight: 700, fontSize: 64, letterSpacing: -2, color: B.ink, opacity: p(t, w("google", 10), 0.15) }}>
-          ${Math.round(200 * n)}M <span style={{ fontFamily: B.mono, fontWeight: 400, fontSize: 20, color: B.sub, letterSpacing: 2 }}>/ YEAR (PLANNED)</span>
+          <div style={{ opacity: p(t, reveal + 0.2, 0.3) }}>
+            <div style={{ fontFamily: B.sans, fontWeight: 700, fontSize: 64, letterSpacing: -2, color: B.ink }}>Google</div>
+            <Label>No. 1 customer</Label>
+          </div>
+        </div>
+        <div style={{ position: "absolute", left: 40, right: 40, bottom: 50, opacity: p(t, w("google", 9), 0.3) }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 }}>
+            <Label style={{ color: B.ink }}>Planned spend · 2025</Label>
+            <div style={{ fontFamily: B.sans, fontWeight: 700, fontSize: 60, letterSpacing: -2, color: B.ink }}>${Math.round(200 * n)}M</div>
+          </div>
+          <div style={{ height: 34, borderRadius: 17, background: "#f1f1ed" }}>
+            <div style={{ height: "100%", width: `${n * 100}%`, borderRadius: 17, background: B.ink }} />
+          </div>
         </div>
       </Card>
       <Lines
