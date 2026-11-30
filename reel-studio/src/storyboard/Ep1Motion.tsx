@@ -39,10 +39,45 @@ const WIN: [number, number][] = [
 const exitOf = (t: number, i: number) => p(t, WIN[i][1] - 0.25, 0.25, IN);
 const live = (t: number, i: number) => t >= WIN[i][0] && t < WIN[i][1];
 
-const H1: React.CSSProperties = { fontFamily: B.sans, fontWeight: 500, fontSize: 88, letterSpacing: -3, lineHeight: 1.0, color: B.ink, whiteSpace: "nowrap" };
+const H1: React.CSSProperties = { fontFamily: B.sans, fontWeight: 500, fontSize: "var(--h1, 88px)", letterSpacing: -3, lineHeight: 1.0, color: B.ink, whiteSpace: "nowrap" };
 const ITAL: React.CSSProperties = { fontFamily: B.serif, fontStyle: "italic", fontWeight: 400, letterSpacing: 0 };
-const MARGIN = 96;
-const X1 = 242; // grid column 1
+type Lay = ReturnType<typeof layOf>;
+const layOf = (V: boolean) => ({
+  V,
+  margin: V ? 80 : 96,
+  chromeTop: V ? 220 : 64,
+  X1: V ? 80 : 242, // grid column 1
+  // 1-2
+  h1: V ? 100 : 88,
+  chipFrom: V ? [760, 1320] : [1280, 640],
+  rowY: V ? 690 : 470, // HQ chip top
+  textY: V ? 862 : 496, // 9:16: the line sits under the chip; 16:9: beside it
+  textX0: V ? 80 : 242 + 190 + 22,
+  guideY: V ? 912 : 540,
+  guideV: V ? [660, 960] : [360, 360], // vertical guide inset top/bottom
+  line1Y: V ? 640 : 360,
+  row2Y: V ? 780 : 480,
+  // 3
+  numTop: V ? 800 : 390,
+  numSize: V ? 98 : 128,
+  // 4
+  convTop: V ? 700 : 420,
+  convLabelTop: V ? 1190 : 560,
+  // 5
+  twistTop: V ? 600 : 420,
+  card: V ? { x: 280, y: 900, fx: 900, fy: 1500 } : { x: 1264, y: 360, fx: 1700, fy: 760 },
+  // 6-7
+  chip6: V ? { left: 398, top: 800, w: 180, h: 130 } : { left: 520, top: 380, w: 210, h: 150 },
+  line6b: V ? 975 : 560,
+  W: V ? 1080 : 1920,
+  H: V ? 1920 : 1080,
+  nameBottom: V ? 400 : 80,
+  portraitPos: V ? "52% 30%" : "45% 32%",
+});
+const useLay = (): Lay => {
+  const { width, height } = useVideoConfig();
+  return layOf(height > width);
+};
 
 /** A word that rises out of a line mask on the frame it is spoken. */
 const W: React.FC<{ t: number; at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ t, at, children, style }) => {
@@ -57,12 +92,15 @@ const Gap = () => <span style={{ display: "inline-block", width: "0.26em" }} />;
 const Label: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ fontFamily: B.mono, fontSize: 20, letterSpacing: 3, color: B.sub, textTransform: "uppercase", ...style }}>{children}</div>
 );
-const Chrome: React.FC<{ n: string; t: number; tc: string; at: number }> = ({ n, t, tc, at }) => (
-  <div style={{ position: "absolute", left: MARGIN, top: 64, right: MARGIN, display: "flex", justifyContent: "space-between", opacity: p(t, at, 0.3) }}>
+const Chrome: React.FC<{ n: string; t: number; tc: string; at: number }> = ({ n, t, tc, at }) => {
+  const G = useLay();
+  return (
+  <div style={{ position: "absolute", left: G.margin, top: G.chromeTop, right: G.margin, display: "flex", justifyContent: "space-between", opacity: p(t, at, 0.3) }}>
     <Label>{n}</Label>
     <Label>{tc}</Label>
   </div>
-);
+  );
+};
 const Chip: React.FC<{ src: string; w: number; h: number; pos?: string; fit?: "cover" | "contain"; bg?: string; style?: React.CSSProperties }> = ({ src, w: cw, h, pos = "50% 40%", fit = "cover", bg = "#ddd", style }) => (
   <div style={{ width: cw, height: h, borderRadius: 16, overflow: "hidden", background: bg, flexShrink: 0, boxShadow: "0 18px 40px rgba(20,20,20,0.18)", ...style }}>
     <Img src={M(src)} style={{ width: "100%", height: "100%", objectFit: fit, objectPosition: pos, padding: fit === "contain" ? 14 : 0 }} />
@@ -78,23 +116,25 @@ const pop = (t: number, at: number, damping = 14) => spring({ frame: Math.round(
 
 /* ---------------------------------------------------------------- 1 + 2: June 2025 mein · Meta ne */
 const P12: React.FC<{ t: number }> = ({ t }) => {
+  const G = useLay();
+  const X1 = G.X1;
   // 1) cursor drags the HQ chip from the right onto the guides (0.0–0.6 s), then the words rise in
   const drag = p(t, 0.0, 0.6, INOUT);
-  const chipX = interpolate(drag, [0, 1], [1280, X1]);
-  const chipY = interpolate(drag, [0, 1], [640, 470]) - Math.sin(drag * Math.PI) * 60; // arc
+  const chipX = interpolate(drag, [0, 1], [G.chipFrom[0], X1]);
+  const chipY = interpolate(drag, [0, 1], [G.chipFrom[1], G.rowY]) - Math.sin(drag * Math.PI) * 60; // arc
   const guides = p(t, 0.05, 0.3) * (1 - p(t, 0.75, 0.25));
   // 1 -> 2 (2.0–2.4 s): line moves up to row 1 and dims; HQ chip leaves (anticipation then shrink)
   const move = p(t, 2.0, 0.4, INOUT);
   const chipOut = p(t, 1.72, 0.27, INOUT); // leaves before the line starts to move (staging: one action at a time)
-  const lineX = interpolate(move, [0, 1], [X1 + 190 + 22, X1]);
-  const lineY = interpolate(move, [0, 1], [496, 360]);
+  const lineX = interpolate(move, [0, 1], [G.textX0, X1]);
+  const lineY = interpolate(move, [0, 1], [G.textY, G.line1Y]);
   const lineCol = move > 0.5 ? B.sub : B.ink;
   const ex = exitOf(t, 1); // whole of panel 2 exits at 3.08
   return (
     <AbsoluteFill style={{ opacity: 1 - ex, translate: `0px ${-40 * ex}px` }}>
       <Chrome n={move < 0.5 ? "01 · The hook" : "01 · The hook"} t={t} tc={t < 2.3 ? "0:00.0" : "0:02.3"} at={0} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 540, borderTop: `1.5px dashed ${B.accent}`, opacity: 0.45 * guides }} />
-      <div style={{ position: "absolute", left: X1 - 6, top: 360, bottom: 360, borderLeft: `1.5px dashed ${B.accent}`, opacity: 0.45 * guides }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: G.guideY, borderTop: `1.5px dashed ${B.accent}`, opacity: 0.45 * guides }} />
+      <div style={{ position: "absolute", left: X1 - 6, top: G.guideV[0], bottom: G.guideV[1], borderLeft: `1.5px dashed ${B.accent}`, opacity: 0.45 * guides }} />
       <div style={{ position: "absolute", left: chipX, top: chipY, rotate: `${-3 * drag}deg`, scale: String((1 - 0.04 * p(t, 1.72, 0.08)) * (1 - chipOut)), translate: `${-80 * chipOut}px 0px`, opacity: 1 - chipOut }}>
         <Chip src="meta-hq.jpg" w={190} h={140} style={{ outline: `3px solid rgba(215,38,43,${guides})`, outlineOffset: 4 }} />
       </div>
@@ -116,7 +156,7 @@ const P12: React.FC<{ t: number }> = ({ t }) => {
         <W t={t} at={w("hook1", 2)}>mein</W>
       </div>
       {/* row 2: logo as a word, Zuckerberg chip completes the line */}
-      <div style={{ position: "absolute", left: X1, top: 480, display: "flex", alignItems: "center", gap: 22 }}>
+      <div style={{ position: "absolute", left: X1, top: G.row2Y, display: "flex", alignItems: "center", gap: 22 }}>
         <div style={{ scale: String(pop(t, w("hook1", 3) - 0.06)), opacity: p(t, w("hook1", 3) - 0.06, 0.15) }}>
           <Chip src="logo-meta.png" w={150} h={110} fit="contain" bg="#fff" />
         </div>
@@ -135,6 +175,7 @@ const P12: React.FC<{ t: number }> = ({ t }) => {
 
 /* ---------------------------------------------------------------- 3: the number */
 const P3: React.FC<{ t: number }> = ({ t }) => {
+  const G = useLay();
   const at = w("hook1", 5);
   const c = p(t, at, 0.6, Easing.out(Easing.cubic)); // 18 f count-up
   const val = Math.round(14_300_000_000 * c / 1e6) * 1e6;
@@ -142,9 +183,9 @@ const P3: React.FC<{ t: number }> = ({ t }) => {
   return (
     <AbsoluteFill style={{ opacity: 1 - ex, translate: `0px ${-40 * ex}px` }}>
       <Chrome n="02 · The number" t={t} tc="0:03.1" at={3.0} />
-      <div style={{ position: "absolute", left: X1, top: 390 }}>
+      <div style={{ position: "absolute", left: G.X1, top: G.numTop }}>
         <Label style={{ marginBottom: 18, opacity: p(t, 3.0, 0.25) }}>Paid by Meta · June 2025</Label>
-        <div style={{ fontFamily: B.sans, fontWeight: 600, fontSize: 128, letterSpacing: -5, color: B.ink, fontVariantNumeric: "tabular-nums", opacity: p(t, at, 0.12), scale: String(interpolate(pop(t, at + 0.6, 12), [0, 1], [1, 1])) }}>
+        <div style={{ fontFamily: B.sans, fontWeight: 600, fontSize: G.numSize, letterSpacing: -5, color: B.ink, fontVariantNumeric: "tabular-nums", opacity: p(t, at, 0.12), scale: String(interpolate(pop(t, at + 0.6, 12), [0, 1], [1, 1])) }}>
           ${val.toLocaleString("en-US")}
         </div>
         <div style={{ display: "flex", gap: 12, marginTop: 22 }}>
@@ -167,14 +208,15 @@ const P3: React.FC<{ t: number }> = ({ t }) => {
 
 /* ---------------------------------------------------------------- 4: make it local */
 const P4: React.FC<{ t: number }> = ({ t }) => {
+  const G = useLay();
   const inn = p(t, 5.1, 0.4, INOUT); // $ figure slides left and shrinks into place
   const rupee = pop(t, w("hook1", 11), 13);
   const ex = exitOf(t, 3);
   return (
     <AbsoluteFill style={{ opacity: 1 - ex, translate: `0px ${-40 * ex}px` }}>
       <Chrome n="02 · The number" t={t} tc="0:05.2" at={5.1} />
-      <div style={{ position: "absolute", left: X1, top: 420, display: "flex", alignItems: "center", gap: 36 }}>
-        <div style={{ fontFamily: B.sans, fontWeight: 500, fontSize: interpolate(inn, [0, 1], [128, 72]), letterSpacing: -3, color: inn > 0.5 ? B.sub : B.ink, translate: `0px ${(1 - inn) * -30}px` }}>$14.3B</div>
+      <div style={{ position: "absolute", left: G.X1, top: G.convTop, display: "flex", flexDirection: G.V ? "column" : "row", alignItems: G.V ? "flex-start" : "center", gap: G.V ? 28 : 36 }}>
+        <div style={{ fontFamily: B.sans, fontWeight: 500, fontSize: interpolate(inn, [0, 1], [G.numSize, 72]), letterSpacing: -3, color: inn > 0.5 ? B.sub : B.ink, translate: `0px ${(1 - inn) * -30}px` }}>$14.3B</div>
         <div style={{ fontFamily: B.mono, fontSize: 22, padding: "10px 18px", borderRadius: 40, background: "#fff", boxShadow: "0 10px 24px rgba(0,0,0,0.12)", scale: String(pop(t, w("hook1", 10))), opacity: p(t, w("hook1", 10), 0.15) }}>× ₹88 →</div>
         <div style={{ fontFamily: B.sans, fontWeight: 600, fontSize: 96, letterSpacing: -3, color: B.ink, whiteSpace: "nowrap" }}>
           <span style={{ display: "inline-block", scale: String(rupee), opacity: Math.min(1, rupee * 2), transformOrigin: "0% 70%" }}>₹1.2</span>{" "}
@@ -183,20 +225,21 @@ const P4: React.FC<{ t: number }> = ({ t }) => {
           </W>
         </div>
       </div>
-      <Label style={{ position: "absolute", left: X1, top: 560, opacity: p(t, w("hook1", 9), 0.3) }}>yaani kareeb · about</Label>
+      <Label style={{ position: "absolute", left: G.X1, top: G.convLabelTop, opacity: p(t, w("hook1", 9), 0.3) }}>yaani kareeb · about</Label>
     </AbsoluteFill>
   );
 };
 
 /* ---------------------------------------------------------------- 5: the twist */
 const P5: React.FC<{ t: number }> = ({ t }) => {
+  const G = useLay();
   const fly = p(t, 8.72, 0.55); // card flies in on an arc
   const strike = p(t, w("hook2", 4), 0.27, INOUT); // 8 f strike on "nahi"
   const ex = exitOf(t, 4);
   return (
     <AbsoluteFill style={{ opacity: 1 - ex, translate: `0px ${-40 * ex}px` }}>
       <Chrome n="03 · The twist" t={t} tc="0:08.8" at={8.7} />
-      <div style={{ position: "absolute", left: X1, top: 420 }}>
+      <div style={{ position: "absolute", left: G.X1, top: G.twistTop }}>
         <div style={H1}>
           <W t={t} at={w("hook2", 0)}>Kisi</W>
           <Gap />
@@ -212,7 +255,7 @@ const P5: React.FC<{ t: number }> = ({ t }) => {
           </W>
         </div>
       </div>
-      <div style={{ position: "absolute", left: interpolate(fly, [0, 1], [1700, 1264]), top: interpolate(fly, [0, 1], [760, 360]) - Math.sin(fly * Math.PI) * 80, width: 520, height: 320, borderRadius: 24, background: "#fff", boxShadow: "0 24px 60px rgba(0,0,0,0.14)", display: "flex", alignItems: "center", justifyContent: "center", rotate: `${interpolate(fly, [0, 1], [12, 2])}deg`, opacity: p(t, 8.72, 0.15) }}>
+      <div style={{ position: "absolute", left: interpolate(fly, [0, 1], [G.card.fx, G.card.x]), top: interpolate(fly, [0, 1], [G.card.fy, G.card.y]) - Math.sin(fly * Math.PI) * 80, width: 520, height: 320, borderRadius: 24, background: "#fff", boxShadow: "0 24px 60px rgba(0,0,0,0.14)", display: "flex", alignItems: "center", justifyContent: "center", rotate: `${interpolate(fly, [0, 1], [12, 2])}deg`, opacity: p(t, 8.72, 0.15) }}>
         <Img src={M("logo-scale.png")} style={{ width: 300, opacity: interpolate(strike, [0, 1], [1, 0.5]) }} />
         <div style={{ position: "absolute", left: -20, top: "50%", height: 8, width: `${strike * 112}%`, background: B.accent, rotate: "-8deg", borderRadius: 4, transformOrigin: "0 50%" }} />
         <Label style={{ position: "absolute", left: 24, bottom: 20 }}>company</Label>
@@ -222,8 +265,9 @@ const P5: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------------------------------------------------------- 6 + 7: the person, then meet him */
-const CHIP = { left: 520, top: 380, w: 210, h: 150 }; // where the chip sits in panel 6
 const P67: React.FC<{ t: number }> = ({ t }) => {
+  const G = useLay();
+  const CHIP = G.chip6; // where the chip sits in panel 6
   const chipIn = p(t, w("hook2", 6), 0.35); // words part, chip slides in on "ek"
   const badge = pop(t, w("hook2", 7), 10);
   const wordsOut = p(t, 13.55, 0.2, IN);
@@ -234,8 +278,8 @@ const P67: React.FC<{ t: number }> = ({ t }) => {
   const R = {
     left: interpolate(grow, [0, 1], [CHIP.left, 40]),
     top: interpolate(grow, [0, 1], [CHIP.top, 40]),
-    w: interpolate(grow, [0, 1], [CHIP.w, 1840]),
-    h: interpolate(grow, [0, 1], [CHIP.h, 1000]),
+    w: interpolate(grow, [0, 1], [CHIP.w, G.W - 80]),
+    h: interpolate(grow, [0, 1], [CHIP.h, G.H - 80]),
     r: interpolate(grow, [0, 1], [16, 28]),
   };
   const name = "Alexandr Wang";
@@ -247,17 +291,17 @@ const P67: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ opacity: 1 - wordsOut }}>
         <Chrome n="03 · The twist" t={t} tc="0:10.4" at={10.3} />
         {/* "sirf ek" ends 22 px left of the chip; "saal ke" starts 22 px right of it */}
-        <div style={{ position: "absolute", right: 1920 - CHIP.left + 22 + (1 - chipIn) * -60, top: 411, ...H1, color: B.sub }}>
+        <div style={{ position: "absolute", right: G.W - CHIP.left + 22 + (1 - chipIn) * -60, top: CHIP.top + (CHIP.h - G.h1) / 2, ...H1, color: B.sub }}>
           <W t={t} at={w("hook2", 5)}>sirf</W>
           <Gap />
           <W t={t} at={w("hook2", 6)}>ek</W>
         </div>
-        <div style={{ position: "absolute", left: CHIP.left + CHIP.w + 22, top: 411, ...H1 }}>
+        <div style={{ position: "absolute", left: CHIP.left + CHIP.w + 22, top: CHIP.top + (CHIP.h - G.h1) / 2, ...H1 }}>
           <W t={t} at={w("hook2", 8)}>saal</W>
           <Gap />
           <W t={t} at={w("hook2", 9)}>ke</W>
         </div>
-        <div style={{ position: "absolute", left: X1, top: 560, ...H1, ...ITAL, fontSize: 104 }}>
+        <div style={{ position: "absolute", left: G.X1, top: G.line6b, ...H1, ...ITAL, fontSize: "var(--h1b, 104px)" }}>
           <W t={t} at={w("hook2", 10)}>ladke</W>
           <Gap />
           <W t={t} at={w("hook2", 11)}>ke</W>
@@ -267,10 +311,10 @@ const P67: React.FC<{ t: number }> = ({ t }) => {
       </div>
       {/* the chip that becomes the full frame */}
       <div style={{ position: "absolute", left: R.left, top: R.top + (1 - chipIn) * 40, width: R.w, height: R.h, borderRadius: R.r, overflow: "hidden", opacity: chipIn, scale: String(antic), boxShadow: "0 18px 40px rgba(20,20,20,0.18)" }}>
-        <Img src={M("wang-redtie.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "45% 32%", scale: String(drift) }} />
+        <Img src={M("wang-redtie.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: G.portraitPos, scale: String(drift) }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(rgba(0,0,0,0) 55%, rgba(0,0,0,0.55))", opacity: grow }} />
         {grow >= 1 ? (
-          <div style={{ position: "absolute", left: 80, bottom: 80 }}>
+          <div style={{ position: "absolute", left: G.V ? 60 : 80, bottom: G.nameBottom }}>
             <div style={{ fontFamily: B.sans, fontWeight: 500, fontSize: 64, letterSpacing: -2, color: "#fff", whiteSpace: "nowrap" }}>
               {name.slice(0, typed)}
               <span style={{ color: B.gold, opacity: caret ? 1 : 0 }}>|</span>
@@ -289,7 +333,8 @@ const P67: React.FC<{ t: number }> = ({ t }) => {
 /* ---------------------------------------------------------------- reel */
 export const Ep1Motion: React.FC = () => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const V = height > width;
   const t = f / fps;
   // continuous slow drift on the whole stage (no dead-still frames); resets gently per section
   const drift = 1 + 0.012 * Math.sin((t / EP1M_SEC) * Math.PI);
@@ -303,7 +348,7 @@ export const Ep1Motion: React.FC = () => {
     [13.78, "whoosh", 0.08], // the grow
   ];
   return (
-    <AbsoluteFill style={{ background: B.bg }}>
+    <AbsoluteFill style={{ background: B.bg, ["--h1" as string]: `${V ? 100 : 88}px`, ["--h1b" as string]: `${V ? 112 : 104}px` }}>
       <AbsoluteFill style={{ scale: String(drift) }}>
         {live(t, 0) || live(t, 1) ? <P12 t={t} /> : null}
         {live(t, 2) ? <P3 t={t} /> : null}

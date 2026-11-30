@@ -43,6 +43,7 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Storyboards">
       <Composition id="Ep1Board" component={Ep1Board} width={1920} height={1080} fps={30} durationInFrames={9} />
       <Composition id="Ep1Motion16x9" component={Ep1Motion} width={1920} height={1080} fps={EP1M_FPS} durationInFrames={Math.round(EP1M_SEC * EP1M_FPS)} />
+      <Composition id="Ep1Motion9x16" component={Ep1Motion} width={1080} height={1920} fps={EP1M_FPS} durationInFrames={Math.round(EP1M_SEC * EP1M_FPS)} />
       <Composition id="Ep1BoardSheet" component={Ep1BoardSheet} width={1880} height={1350} fps={30} durationInFrames={1} />
     </Folder>
   </>
