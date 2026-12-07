@@ -7,20 +7,20 @@ import "../reel/kit"; // Inter, Instrument Serif, JetBrains Mono, Tiro (₹)
  * 1080x1920. Light lavender canvas for functional beats, pastel sky for emotional beats,
  * squircle icons, white cards, frosted glass chips, a blue cursor, typed headlines with one blue word.
  */
-const A = {
+export const A = {
   canvas: "#EFEDF4",
   ink: "#1C1C1E",
   sub: "#6E6E78",
   blue: "#0A84FF",
   sans: "Inter, 'Tiro Devanagari Hindi', sans-serif",
 };
-const M = (f: string) => staticFile(`meta-scale/media/${f}`);
-const SHADOW = "0 24px 60px rgba(40,30,80,0.16), 0 4px 12px rgba(40,30,80,0.08)";
+export const M = (f: string) => staticFile(`meta-scale/media/${f}`);
+export const SHADOW = "0 24px 60px rgba(40,30,80,0.16), 0 4px 12px rgba(40,30,80,0.08)";
 
-const Canvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Canvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, #F6F5FA 0%, ${A.canvas} 60%, #E3E0EC 100%)` }}>{children}</AbsoluteFill>
 );
-const Sky: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Sky: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill style={{ background: "linear-gradient(160deg, #FFD9C4 0%, #F9C7D9 34%, #DCCEF6 66%, #BDD6FA 100%)", overflow: "hidden" }}>
     {[
       [120, 300, 520, 160],
@@ -33,30 +33,30 @@ const Sky: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     {children}
   </AbsoluteFill>
 );
-const Head: React.FC<{ children: React.ReactNode; top: number; size?: number; caret?: boolean; color?: string }> = ({ children, top, size = 92, caret, color = A.ink }) => (
+export const Head: React.FC<{ children: React.ReactNode; top: number; size?: number; caret?: boolean; color?: string }> = ({ children, top, size = 92, caret, color = A.ink }) => (
   <div style={{ position: "absolute", left: 96, right: 96, top, fontFamily: A.sans, fontWeight: 600, fontSize: size, letterSpacing: size * -0.03, lineHeight: 1.06, color }}>
     {children}
     {caret ? <span style={{ display: "inline-block", width: 6, height: size * 0.9, background: A.blue, marginLeft: 6, verticalAlign: "-0.12em", borderRadius: 3 }} /> : null}
   </div>
 );
-const Blue: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: A.blue }}>{children}</span>;
-const Icon: React.FC<{ src?: string; size: number; x?: number; y?: number; bg?: string; rot?: number; children?: React.ReactNode }> = ({ src, size, x, y, bg = "#fff", rot = 0, children }) => (
+export const Blue: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: A.blue }}>{children}</span>;
+export const Icon: React.FC<{ src?: string; size: number; x?: number; y?: number; bg?: string; rot?: number; children?: React.ReactNode }> = ({ src, size, x, y, bg = "#fff", rot = 0, children }) => (
   <div style={{ position: x === undefined ? "relative" : "absolute", left: x, top: y, flexShrink: 0, width: size, height: size, borderRadius: size * 0.225, background: bg, boxShadow: SHADOW, display: "flex", alignItems: "center", justifyContent: "center", rotate: `${rot}deg`, overflow: "hidden" }}>
     {src ? <Img src={M(src)} style={{ width: "72%", height: "72%", objectFit: "contain" }} /> : children}
   </div>
 );
-const Glass: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+export const Glass: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ position: "absolute", padding: "18px 26px", borderRadius: 26, background: "rgba(255,255,255,0.62)", backdropFilter: "blur(26px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 14px 40px rgba(40,30,80,0.12)", fontFamily: A.sans, fontSize: 30, color: A.ink, display: "flex", alignItems: "center", gap: 16, ...style }}>{children}</div>
 );
-const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+export const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ position: "absolute", borderRadius: 20, background: "#fff", boxShadow: SHADOW, overflow: "hidden", ...style }}>{children}</div>
 );
-const Cursor: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Cursor: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <svg width={64} height={78} viewBox="0 0 17 21" style={{ position: "absolute", left: x, top: y, filter: "drop-shadow(0 4px 6px rgba(10,60,140,0.35))" }}>
     <path d="M1 1 L1 17 L5.2 13.2 L8 19.6 L10.8 18.4 L8.1 12.2 L13.8 12.2 Z" fill={A.blue} stroke="#fff" strokeWidth={1.4} />
   </svg>
 );
-const Tap: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Tap: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <div style={{ position: "absolute", left: x - 50, top: y - 50, width: 100, height: 100, borderRadius: 50, border: `4px solid ${A.blue}`, opacity: 0.45 }} />
 );
 
