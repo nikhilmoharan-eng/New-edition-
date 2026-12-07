@@ -50,7 +50,7 @@ else:
     import soundfile as sf
     k = Kokoro(a.kokoro, a.voices)
     for ln in spec["lines"]:
-        y, sr = k.create(ln["say"], voice=spec["voice"], speed=spec["speed"], lang="en-us")
+        y, sr = k.create(ln["say"], voice=spec["voice"], speed=spec["speed"], lang=spec.get("lang", "en-us"))
         assert sr == SR
         # trim leading/trailing silence so pauses are controlled by the script
         nz = np.where(np.abs(y) > 0.01)[0]

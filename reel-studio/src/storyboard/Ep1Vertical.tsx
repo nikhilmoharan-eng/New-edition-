@@ -30,8 +30,12 @@ export const FIELD = { hook: B.bg, number: "#E3E8EC", twist: B.bg };
 export const H1: React.CSSProperties = { fontFamily: B.sans, fontWeight: 500, fontSize: 96, letterSpacing: -3, lineHeight: 1.04, color: B.ink, whiteSpace: "nowrap" };
 export const ITAL: React.CSSProperties = { fontFamily: B.serif, fontStyle: "italic", fontWeight: 400, letterSpacing: 0 };
 
-export const W: React.FC<{ t: number; at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ t, at, children, style }) => {
+/** true when another language's text layer replaces the built-in (Hinglish) words */
+export const HideWords = React.createContext(false);
+export const W: React.FC<{ t: number; at: number; children: React.ReactNode; style?: React.CSSProperties; force?: boolean }> = ({ t, at, children, style, force }) => {
+  const hide = React.useContext(HideWords);
   const k = p(t, at, 0.3);
+  if (hide && !force) return null;
   return (
     <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", paddingBottom: "0.12em", marginBottom: "-0.12em" }}>
       <span style={{ display: "inline-block", translate: `0px ${(1 - k) * 105}%`, opacity: k > 0 ? 1 : 0, ...style }}>{children}</span>
@@ -156,7 +160,7 @@ export const Deal: React.FC<{ t: number }> = ({ t }) => {
           ))}
         </div>
       </div>
-      <div style={{ position: "absolute", left: MX, top: TYPE_Y }}>
+      <div style={{ position: "absolute", left: MX, top: React.useContext(HideWords) ? TYPE_Y + 250 : TYPE_Y }}>
         <Label style={{ marginBottom: 16, opacity: p(t, 3.0, 0.25) }}>Paid by Meta</Label>
         <div style={{ fontFamily: B.sans, fontWeight: 600, fontSize: 104, letterSpacing: -4, color: B.ink, fontVariantNumeric: "tabular-nums", opacity: p(t, at, 0.12) }}>${val.toLocaleString("en-US")}</div>
       </div>

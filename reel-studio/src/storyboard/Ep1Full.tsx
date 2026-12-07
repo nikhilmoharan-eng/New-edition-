@@ -2,6 +2,7 @@ import React from "react";
 import { Audio, Video } from "@remotion/media";
 import { AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { BRAND as B } from "./Ep1Board";
+import { HideWords } from "./Ep1Vertical";
 import { CARD, clamp, Convert, Cursor, Deal, Gap, H1, Hook, IN, INOUT, ITAL, Label, LogoTile, M, MX, p, Person, Photo, Pill, pop, Twist, TYPE_Y, W, w } from "./Ep1Vertical";
 import tl from "../timelines/meta-scale-hi.json";
 
@@ -13,7 +14,66 @@ import tl from "../timelines/meta-scale-hi.json";
  */
 const FPS = 30;
 /** Re-time the whole edit to a different voice take: `warp` pairs [newTime, oldTime] (from scripts/warp_props.py). */
-export type Ep1Props = { vo?: string; warp?: [number, number][]; durationSec?: number };
+type EnLine = { id: string; start: number; end: number; words: { text: string; start: number }[] };
+export type Ep1Props = { vo?: string; warp?: [number, number][]; durationSec?: number; en?: { lines: EnLine[] } };
+
+/** English text layer: the current line, wrapped into rows on the type zone, each word rising on its spoken frame. */
+const EnText: React.FC<{ t: number; lines: EnLine[]; dark: boolean; end: number }> = ({ t, lines, dark, end }) => {
+  let i = -1;
+  lines.forEach((l, k) => {
+    if (t >= l.start - 0.15) i = k;
+  });
+  if (i < 0) return null;
+  const ln = lines[i];
+  const next = lines[i + 1]?.start ?? end;
+  const out = p(t, next - 0.35, 0.2, IN);
+  // wrap into rows of ~19 characters, pages of at most 4 rows (a page turns when its first word is spoken)
+  const rows: number[][] = [];
+  let cur: number[] = [], len = 0;
+  ln.words.forEach((wd, k) => {
+    const add = wd.text.length + (cur.length ? 1 : 0);
+    if (cur.length && len + add > 19) {
+      rows.push(cur);
+      cur = [];
+      len = 0;
+    }
+    cur.push(k);
+    len += cur.length === 1 ? wd.text.length : add;
+  });
+  if (cur.length) rows.push(cur);
+  const pages: number[][][] = [];
+  for (let k = 0; k < rows.length; k += 4) pages.push(rows.slice(k, k + 4));
+  let pg = 0;
+  pages.forEach((pgRows, k) => {
+    if (t >= ln.words[pgRows[0][0]].start - 0.1) pg = k;
+  });
+  const shown = pages[pg];
+  const maxLen = Math.max(...shown.map((r) => r.map((k) => ln.words[k].text).join(" ").length));
+  const size = Math.min(92, 900 / (maxLen * 0.55));
+  const lastWord = ln.words.length - 1;
+  return (
+    <div style={{ position: "absolute", left: MX, top: dark ? 760 : TYPE_Y, opacity: 1 - out, translate: `0px ${-30 * out}px` }}>
+      {shown.map((r, ri) => (
+        <div key={ri} style={{ ...H1, fontSize: size, color: dark ? "#fff" : B.ink, marginTop: ri ? 4 : 0 }}>
+          {r.map((k, j) => {
+            const txt = ln.words[k].text;
+            const num = /[0-9$%]/.test(txt);
+            const punch = k === lastWord && !num;
+            const st: React.CSSProperties = num ? { color: B.accent, fontWeight: 600 } : punch ? { ...ITAL, fontSize: "1.14em", lineHeight: 0.9, color: B.accent } : {};
+            return (
+              <React.Fragment key={k}>
+                {j ? <Gap /> : null}
+                <W t={t} at={ln.words[k].start - 0.04} style={st} force>
+                  {txt}
+                </W>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
 const lerpPairs = (pairs: [number, number][], x: number, a: 0 | 1, b: 0 | 1) => {
   if (x <= pairs[0][a]) return pairs[0][b] + (x - pairs[0][a]);
   for (let k = 1; k < pairs.length; k++) {
@@ -787,7 +847,7 @@ const SCENES: { from: number; C: React.FC<{ t: number }>; n: string; field: stri
   { from: 87.4, C: Question, n: "12 · The question", field: F.cream },
 ];
 
-export const Ep1Full: React.FC<Ep1Props> = ({ vo, warp, durationSec }) => {
+export const Ep1Full: React.FC<Ep1Props> = ({ vo, warp, durationSec, en }) => {
   const real = useCurrentFrame() / FPS;
   const toOld = (x: number) => (warp ? lerpPairs(warp, x, 0, 1) : x);
   const toNew = (x: number) => (warp ? lerpPairs(warp, x, 1, 0) : x);
@@ -829,15 +889,17 @@ export const Ep1Full: React.FC<Ep1Props> = ({ vo, warp, durationSec }) => {
   const tail = (tl as { duration: number }).duration;
   return (
     <ToNew.Provider value={toNew}>
+    <HideWords.Provider value={!!en}>
     <AbsoluteFill style={{ background: prev.field }}>
       <AbsoluteFill style={{ background: S.field, clipPath: `inset(${(1 - wipe) * 100}% 0 0 0)` }} />
       <AbsoluteFill style={{ scale: String(1 + 0.01 * Math.sin(t * 0.35)), opacity: 1 - ex, translate: `0px ${(next ? -50 : 0) * ex}px` }}>
         <S.C t={t} />
       </AbsoluteFill>
+      {en && !fullBleed ? <EnText t={real} lines={en.lines} dark={S.field === F.ink} end={END} /> : null}
       {!fullBleed ? (
         <div style={{ position: "absolute", left: MX, right: MX, top: 220, display: "flex", justifyContent: "space-between", opacity: p(t, SCENES[chapterStart].from, 0.3) * (1 - (next ? 0 : ex)) }}>
           <Label style={{ color: S.field === F.ink ? "rgba(255,255,255,0.6)" : B.sub }}>{S.n}</Label>
-          <Label style={{ color: S.field === F.ink ? "rgba(255,255,255,0.6)" : B.sub }}>{`${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`}</Label>
+          <Label style={{ color: S.field === F.ink ? "rgba(255,255,255,0.6)" : B.sub }}>{`${Math.floor(real / 60)}:${String(Math.floor(real % 60)).padStart(2, "0")}`}</Label>
         </div>
       ) : null}
       <Audio src={staticFile(vo ?? "meta-scale-hi/vo.wav")} />
@@ -860,6 +922,7 @@ export const Ep1Full: React.FC<Ep1Props> = ({ vo, warp, durationSec }) => {
         </Sequence>
       ))}
     </AbsoluteFill>
+    </HideWords.Provider>
     </ToNew.Provider>
   );
 };
