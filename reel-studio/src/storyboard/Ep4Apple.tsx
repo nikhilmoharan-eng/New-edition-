@@ -330,7 +330,7 @@ const S_back: React.FC<{ t: number }> = ({ t }) => {
             </div>
           ))}
         </div>
-        <div style={{ fontFamily: A.sans, fontWeight: 600, fontSize: 56, letterSpacing: -2, marginTop: 50 }}>{step === 0 ? "Day 1" : `${step} days`}</div>
+        <div style={{ fontFamily: A.sans, fontWeight: 600, fontSize: 56, letterSpacing: -2, marginTop: 50 }}>{step === 0 ? "Day 1" : `${step} day${step > 1 ? "s" : ""}`}</div>
       </Card>
       <Banner t={t} at={w("back", 4) - 0.1} icon="logo-openai.png" app="OpenAI" text="Sam Altman returns as CEO" top={900} />
     </>
