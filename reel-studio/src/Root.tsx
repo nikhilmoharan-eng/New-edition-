@@ -51,6 +51,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Ep1Motion9x16" component={Ep1Motion} width={1080} height={1920} fps={EP1M_FPS} durationInFrames={Math.round(EP1M_SEC * EP1M_FPS)} />
       <Composition id="Ep1Vertical" component={Ep1Vertical} width={1080} height={1920} fps={30} durationInFrames={Math.round(EP1V_SEC * 30)} />
       <Composition id="Ep4Apple9x16" component={Ep4Apple} width={1080} height={1920} fps={30} durationInFrames={Math.round(EP4A_SEC * 30)} />
+      <Composition id="Ep4AppleSkill9x16" component={Ep4Apple} defaultProps={{ bg: "skill" as const }} width={1080} height={1920} fps={30} durationInFrames={Math.round(EP4A_SEC * 30)} />
       <Composition id="Ep4AppleBoard" component={Ep4AppleBoard} width={1080} height={1920} fps={30} durationInFrames={17} />
       <Composition id="Ep4AppleBoardSheet" component={Ep4AppleBoardSheet} width={1520} height={1530} fps={30} durationInFrames={1} />
       <Composition id="AppleBoard" component={AppleBoard} width={1080} height={1920} fps={30} durationInFrames={9} />

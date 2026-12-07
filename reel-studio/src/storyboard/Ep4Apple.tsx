@@ -455,7 +455,23 @@ const AuroraBg: React.FC<{ t: number; k: number }> = ({ t, k }) => {
   );
 };
 
-export const Ep4Apple: React.FC = () => {
+/** The skill's own background: lavender canvas for functional beats, pastel sky with soft clouds for emotional beats. */
+const SkillBg: React.FC<{ t: number; k: number }> = ({ t, k }) => (
+  <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, #F6F5FA 0%, ${A.canvas} 60%, #E3E0EC 100%)` }}>
+    <AbsoluteFill style={{ opacity: k, background: "linear-gradient(160deg, #FFD9C4 0%, #F9C7D9 34%, #DCCEF6 66%, #BDD6FA 100%)", overflow: "hidden" }}>
+      {[
+        [120, 300, 520, 160],
+        [560, 520, 600, 190],
+        [-80, 1080, 640, 200],
+        [520, 1300, 560, 170],
+      ].map(([x, y, ww, h], i) => (
+        <div key={i} style={{ position: "absolute", left: x, top: y, width: ww, height: h, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%)", translate: `${Math.sin(t / 3 + i) * 24}px 0px` }} />
+      ))}
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const Ep4Apple: React.FC<{ bg?: "aurora" | "skill" }> = ({ bg = "aurora" }) => {
   const t = useCurrentFrame() / FPS;
   // scene i runs from its line start - 0.25 s to the next line start - 0.25 s
   const starts = LINES.map((l) => l.start - 0.25);
@@ -479,7 +495,7 @@ export const Ep4Apple: React.FC = () => {
   const skyO = S.sky ? (prevSky ? 1 : p(t, s0, 0.4, INOUT)) : prevSky ? 1 - p(t, s0, 0.4, INOUT) : 0;
   return (
     <AbsoluteFill style={{ background: "#F4F3F8" }}>
-      <AuroraBg t={t} k={skyO} />
+      {bg === "skill" ? <SkillBg t={t} k={skyO} /> : <AuroraBg t={t} k={skyO} />}
       {/* vignette */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(40,30,80,0.10) 100%)" }} />
       <AbsoluteFill
