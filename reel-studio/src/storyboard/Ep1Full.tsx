@@ -40,7 +40,7 @@ const Lines: React.FC<{ t: number; lines: Tok[][]; size?: number; color?: string
   </div>
 );
 /** the white UI card in the media zone; slides up 80 px and fades in (ease-out) */
-const Card: React.FC<{ t: number; at: number; h?: number; tilt?: number; children: React.ReactNode; pad?: number }> = ({ t, at, h = 640, tilt = 0, children, pad = 40 }) => {
+export const Card: React.FC<{ t: number; at: number; h?: number; tilt?: number; children: React.ReactNode; pad?: number }> = ({ t, at, h = 640, tilt = 0, children, pad = 40 }) => {
   const k = p(t, at, 0.45);
   return (
     <div style={{ position: "absolute", left: CARD.x, top: CARD.y + (1 - k) * 80, width: CARD.w, height: h, borderRadius: 28, background: "#fff", boxShadow: "0 30px 70px rgba(20,20,20,0.16)", opacity: k, rotate: `${tilt}deg`, padding: pad, overflow: "hidden" }}>
@@ -48,13 +48,13 @@ const Card: React.FC<{ t: number; at: number; h?: number; tilt?: number; childre
     </div>
   );
 };
-const Head: React.FC<{ l: string; r?: string; rc?: string }> = ({ l, r, rc }) => (
+export const Head: React.FC<{ l: string; r?: string; rc?: string }> = ({ l, r, rc }) => (
   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 24 }}>
     <Label>{l}</Label>
     {r ? <Label style={{ color: rc ?? B.sub }}>{r}</Label> : null}
   </div>
 );
-const Stamp: React.FC<{ t: number; at: number; text: string; style?: React.CSSProperties }> = ({ t, at, text, style }) => {
+export const Stamp: React.FC<{ t: number; at: number; text: string; style?: React.CSSProperties }> = ({ t, at, text, style }) => {
   const s = interpolate(t, [at, at + 0.12, at + 0.22], [1.6, 0.94, 1], clamp);
   return t >= at ? <div style={{ position: "absolute", fontFamily: B.mono, fontWeight: 700, fontSize: 30, letterSpacing: 4, padding: "10px 20px", background: B.accent, color: "#fff", rotate: "6deg", scale: String(s), boxShadow: "0 10px 24px rgba(215,38,43,0.35)", ...style }}>{text}</div> : null;
 };
