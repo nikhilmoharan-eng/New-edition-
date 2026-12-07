@@ -428,18 +428,32 @@ const SCENES: Record<string, { C: React.FC<{ t: number }>; sky?: boolean }> = {
   outro2: { C: S_outro2 },
 };
 
-const SkyBg: React.FC = () => (
-  <AbsoluteFill style={{ background: "linear-gradient(160deg, #FFD9C4 0%, #F9C7D9 34%, #DCCEF6 66%, #BDD6FA 100%)", overflow: "hidden" }}>
-    {[
-      [120, 300, 520, 160],
-      [560, 520, 600, 190],
-      [-80, 1080, 640, 200],
-      [520, 1300, 560, 170],
-    ].map(([x, y, ww, h], i) => (
-      <div key={i} style={{ position: "absolute", left: x, top: y, width: ww, height: h, borderRadius: "50%", background: "rgba(255,255,255,0.65)", filter: "blur(40px)", translate: `${Math.sin(useCurrentFrame() / 90 + i) * 20}px 0px` }} />
-    ))}
-  </AbsoluteFill>
-);
+/** New background: an animated aurora mesh. Four soft colour fields drift slowly over a light base;
+ *  `k` (0 calm, 1 emotional beat) makes them larger, warmer and richer. A faint dot grid adds texture. */
+const AuroraBg: React.FC<{ t: number; k: number }> = ({ t, k }) => {
+  const blobs = [
+    { c: [120, 175, 255], x: 0.15, y: 0.18, r: 0.75, sp: 0.11, ph: 0 }, // blue
+    { c: [190, 165, 255], x: 0.85, y: 0.32, r: 0.7, sp: 0.09, ph: 1.7 }, // lilac
+    { c: [255, 196, 168], x: 0.25, y: 0.78, r: 0.8, sp: 0.08, ph: 3.1 }, // peach
+    { c: [255, 170, 210], x: 0.82, y: 0.86, r: 0.7, sp: 0.1, ph: 4.4 }, // pink
+  ];
+  const bg = blobs
+    .map((b, i) => {
+      const x = (b.x + 0.08 * Math.sin(t * b.sp * 2 + b.ph)) * 100;
+      const y = (b.y + 0.06 * Math.cos(t * b.sp * 1.6 + b.ph)) * 100;
+      const a = (0.42 + 0.28 * k) * (i >= 2 ? 0.85 + 0.35 * k : 1); // warm fields swell on emotional beats
+      const r = (b.r + 0.18 * k) * 100;
+      return `radial-gradient(circle at ${x}% ${y}%, rgba(${b.c.join(",")},${a}) 0%, rgba(${b.c.join(",")},0) ${r}%)`;
+    })
+    .join(", ");
+  return (
+    <AbsoluteFill style={{ background: `${bg}, #F4F3F8` }}>
+      <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(60,50,110,0.09) 1.6px, transparent 1.8px)", backgroundSize: "36px 36px", opacity: 0.8 - 0.4 * k }} />
+      {/* soft light sweep */}
+      <AbsoluteFill style={{ background: `linear-gradient(${115 + 10 * Math.sin(t * 0.2)}deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 70%)` }} />
+    </AbsoluteFill>
+  );
+};
 
 export const Ep4Apple: React.FC = () => {
   const t = useCurrentFrame() / FPS;
@@ -464,10 +478,8 @@ export const Ep4Apple: React.FC = () => {
   const prevSky = i > 0 && !!SCENES[LINES[i - 1].id].sky;
   const skyO = S.sky ? (prevSky ? 1 : p(t, s0, 0.4, INOUT)) : prevSky ? 1 - p(t, s0, 0.4, INOUT) : 0;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, #F6F5FA 0%, ${A.canvas} 60%, #E3E0EC 100%)` }}>
-      <AbsoluteFill style={{ opacity: skyO }}>
-        <SkyBg />
-      </AbsoluteFill>
+    <AbsoluteFill style={{ background: "#F4F3F8" }}>
+      <AuroraBg t={t} k={skyO} />
       {/* vignette */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(40,30,80,0.10) 100%)" }} />
       <AbsoluteFill
