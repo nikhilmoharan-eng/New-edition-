@@ -103,7 +103,7 @@ const Row: React.FC<{ l: React.ReactNode; r: React.ReactNode; strong?: boolean; 
     <span>{r}</span>
   </div>
 );
-const money = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
+const money = (v: number) => (v < 1 ? "$ —" : "$" + Math.round(v).toLocaleString("en-US"));
 const Big: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ fontFamily: A.sans, fontWeight: 600, fontSize: 100, letterSpacing: -4, color: A.ink, fontVariantNumeric: "tabular-nums", ...style }}>{children}</div>
 );
@@ -173,7 +173,7 @@ const S_name: React.FC<{ t: number }> = ({ t }) => {
   const r = p(t, LINES[2].start - 0.25, 0.7, INOUT);
   return (
     <div style={{ position: "absolute", inset: 0, clipPath: `circle(${r * 130}% at 50% 40%)` }}>
-      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 40%, #FFFFFF 0%, #EFEDF4 55%)", scale: String(interpolate(r, [0, 1], [1.12, 1])) }}>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 36%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.55) 22%, rgba(255,255,255,0) 48%)", scale: String(interpolate(r, [0, 1], [1.12, 1])) }}>
         <div style={{ position: "absolute", left: 310, top: 500, ...popS(t, w("name", 3) - 0.05) }}>
           <Icon src="logo-openai.png" size={460} />
         </div>
@@ -310,7 +310,7 @@ const S_offer: React.FC<{ t: number }> = ({ t }) => {
           ))}
         </div>
         <div style={{ fontFamily: A.sans, fontWeight: 600, fontSize: 64, letterSpacing: -2, marginTop: 34, fontVariantNumeric: "tabular-nums" }}>
-          {Math.round((filled / 55) * 700)}
+          {filled === 0 ? "—" : Math.round((filled / 55) * 700)}
           {filled >= 55 ? "+" : ""} <span style={{ fontWeight: 400, fontSize: 34, color: A.sub }}>of ~770 signed</span>
         </div>
       </Card>
@@ -330,7 +330,7 @@ const S_back: React.FC<{ t: number }> = ({ t }) => {
             </div>
           ))}
         </div>
-        <div style={{ fontFamily: A.sans, fontWeight: 600, fontSize: 56, letterSpacing: -2, marginTop: 50 }}>{step} days</div>
+        <div style={{ fontFamily: A.sans, fontWeight: 600, fontSize: 56, letterSpacing: -2, marginTop: 50 }}>{step === 0 ? "Day 1" : `${step} days`}</div>
       </Card>
       <Banner t={t} at={w("back", 4) - 0.1} icon="logo-openai.png" app="OpenAI" text="Sam Altman returns as CEO" top={900} />
     </>
