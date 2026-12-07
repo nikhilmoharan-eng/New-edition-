@@ -10,7 +10,7 @@ import { Motivation, MOTIV_FPS, MOTIV_FRAMES } from "./motiv/Motivation";
 import { Ep1Board, Ep1BoardSheet } from "./storyboard/Ep1Board";
 import { Ep1Motion, EP1M_FPS, EP1M_SEC } from "./storyboard/Ep1Motion";
 import { Ep1Vertical, EP1V_SEC } from "./storyboard/Ep1Vertical";
-import { Ep1Full, EP1F_SEC } from "./storyboard/Ep1Full";
+import { Ep1Full, EP1F_SEC, type Ep1Props } from "./storyboard/Ep1Full";
 import { AppleBoard, AppleBoardSheet } from "./storyboard/AppleBoard";
 import { Ep4AppleBoard, Ep4AppleBoardSheet } from "./storyboard/Ep4AppleBoard";
 import { Ep4Apple, EP4A_SEC } from "./storyboard/Ep4Apple";
@@ -59,6 +59,17 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="AppleBoard" component={AppleBoard} width={1080} height={1920} fps={30} durationInFrames={9} />
       <Composition id="AppleBoardSheet" component={AppleBoardSheet} width={1580} height={1400} fps={30} durationInFrames={1} />
       <Composition id="Ep1Full9x16" component={Ep1Full} width={1080} height={1920} fps={30} durationInFrames={Math.round(EP1F_SEC * 30)} />
+      {/* the same episode re-timed to another voice take: pass --props with { vo, warp, durationSec } from scripts/warp_props.py */}
+      <Composition
+        id="Ep1FullRetimed9x16"
+        component={Ep1Full}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={Math.round(EP1F_SEC * 30)}
+        defaultProps={{} as Ep1Props}
+        calculateMetadata={({ props }) => ({ durationInFrames: Math.round(((props as Ep1Props).durationSec ?? EP1F_SEC) * 30) })}
+      />
       <Composition id="Ep1BoardSheet" component={Ep1BoardSheet} width={1880} height={1350} fps={30} durationInFrames={1} />
     </Folder>
   </>

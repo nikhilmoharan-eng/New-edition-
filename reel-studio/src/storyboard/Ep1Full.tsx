@@ -12,6 +12,21 @@ import tl from "../timelines/meta-scale-hi.json";
  * (y 1080), one colour field per chapter, every word on the frame it is spoken.
  */
 const FPS = 30;
+/** Re-time the whole edit to a different voice take: `warp` pairs [newTime, oldTime] (from scripts/warp_props.py). */
+export type Ep1Props = { vo?: string; warp?: [number, number][]; durationSec?: number };
+const lerpPairs = (pairs: [number, number][], x: number, a: 0 | 1, b: 0 | 1) => {
+  if (x <= pairs[0][a]) return pairs[0][b] + (x - pairs[0][a]);
+  for (let k = 1; k < pairs.length; k++) {
+    if (x <= pairs[k][a]) {
+      const [p0, p1] = [pairs[k - 1], pairs[k]];
+      const u = (x - p0[a]) / Math.max(1e-6, p1[a] - p0[a]);
+      return p0[b] + u * (p1[b] - p0[b]);
+    }
+  }
+  const l = pairs[pairs.length - 1];
+  return l[b] + (x - l[a]);
+};
+const ToNew = React.createContext<(old: number) => number>((x) => x);
 export const EP1F_SEC = Math.ceil(((tl as { duration: number }).duration + 1.3) * 10) / 10;
 const GREEN = "#00C46A";
 
@@ -169,6 +184,7 @@ const Pipeline: React.FC<{ t: number }> = ({ t }) => {
 
 const Labeling: React.FC<{ t: number }> = ({ t }) => {
   const t0 = 26.95;
+  const toNew = React.useContext(ToNew);
   const boxes = [
     { x: 120, y: 120, w: 300, h: 360, tag: "PERSON 0.97", at: w("labels", 2) },
     { x: 470, y: 160, w: 330, h: 230, tag: "SCREEN 0.94", at: w("labels", 3) },
@@ -177,7 +193,7 @@ const Labeling: React.FC<{ t: number }> = ({ t }) => {
   return (
     <>
       <div style={{ position: "absolute", left: CARD.x, top: CARD.y + (1 - p(t, t0, 0.45)) * 80, width: CARD.w, height: 640, borderRadius: 28, overflow: "hidden", boxShadow: "0 30px 70px rgba(20,20,20,0.2)", opacity: p(t, t0, 0.3) }}>
-        <Sequence from={Math.round(t0 * FPS)} layout="none">
+        <Sequence from={Math.round(toNew(t0) * FPS)} layout="none">
           <Video src={M("worker1.mp4")} muted objectFit="cover" style={{ width: "100%", height: "100%" }} />
         </Sequence>
         {boxes.map((b, k) => {
@@ -771,8 +787,12 @@ const SCENES: { from: number; C: React.FC<{ t: number }>; n: string; field: stri
   { from: 87.4, C: Question, n: "12 · The question", field: F.cream },
 ];
 
-export const Ep1Full: React.FC = () => {
-  const t = useCurrentFrame() / FPS;
+export const Ep1Full: React.FC<Ep1Props> = ({ vo, warp, durationSec }) => {
+  const real = useCurrentFrame() / FPS;
+  const toOld = (x: number) => (warp ? lerpPairs(warp, x, 0, 1) : x);
+  const toNew = (x: number) => (warp ? lerpPairs(warp, x, 1, 0) : x);
+  const END = durationSec ?? EP1F_SEC;
+  const t = toOld(real);
   let i = 0;
   for (let k = 0; k < SCENES.length; k++) if (t >= SCENES[k].from) i = k;
   const S = SCENES[i];
@@ -808,6 +828,7 @@ export const Ep1Full: React.FC = () => {
   ];
   const tail = (tl as { duration: number }).duration;
   return (
+    <ToNew.Provider value={toNew}>
     <AbsoluteFill style={{ background: prev.field }}>
       <AbsoluteFill style={{ background: S.field, clipPath: `inset(${(1 - wipe) * 100}% 0 0 0)` }} />
       <AbsoluteFill style={{ scale: String(1 + 0.01 * Math.sin(t * 0.35)), opacity: 1 - ex, translate: `0px ${(next ? -50 : 0) * ex}px` }}>
@@ -819,25 +840,26 @@ export const Ep1Full: React.FC = () => {
           <Label style={{ color: S.field === F.ink ? "rgba(255,255,255,0.6)" : B.sub }}>{`${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`}</Label>
         </div>
       ) : null}
-      <Audio src={staticFile("meta-scale-hi/vo.wav")} />
+      <Audio src={staticFile(vo ?? "meta-scale-hi/vo.wav")} />
       <Audio
         src={staticFile("meta-scale-hi/music.wav")}
         volume={(fr) => {
           const tt = fr / FPS;
-          const duck = tt > 60.4 && tt < 63.6 ? 0.35 : 1; // the crazy-part card: music dips
-          return 0.16 * duck * interpolate(tt, [tail, EP1F_SEC], [1, 0], clamp);
+          const duck = tt > toNew(60.4) && tt < toNew(63.6) ? 0.35 : 1; // the crazy-part card: music dips
+          return 0.16 * duck * interpolate(tt, [toNew(tail), END], [1, 0], clamp);
         }}
       />
       {sfx.map(([at, src, vol], k) => (
-        <Sequence key={k} from={Math.max(0, Math.round(at * FPS))} durationInFrames={45}>
+        <Sequence key={k} from={Math.max(0, Math.round(toNew(at) * FPS))} durationInFrames={45}>
           <Audio src={staticFile(`sfx-earshot/${src}.wav`)} volume={vol} />
         </Sequence>
       ))}
       {Array.from({ length: 13 }, (_, k) => (
-        <Sequence key={`k${k}`} from={Math.round((w("name", 3) + k * 0.07) * FPS)} durationInFrames={6}>
+        <Sequence key={`k${k}`} from={Math.round(toNew(w("name", 3) + k * 0.07) * FPS)} durationInFrames={6}>
           <Audio src={staticFile("sfx-earshot/key.wav")} volume={0.05} />
         </Sequence>
       ))}
     </AbsoluteFill>
+    </ToNew.Provider>
   );
 };
