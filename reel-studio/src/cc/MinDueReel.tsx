@@ -501,7 +501,7 @@ const SceneStatement: React.FC<{ t: number }> = ({ t }) => {
   const fy = pull < 1 ? lerp(760, 930, pull) : lerp(930, 985, punch);
   const fx = lerp(470, 540, pull);
   const topBlur = 12 * punch;
-  const v50 = interpolate(t, [K.r50 - 0.1, K.r50 + 0.7], [0, 50000], { ...clamp, easing: E });
+  const v50 = interpolate(t, [K.spend + 0.1, K.r50 + 0.5], [0, 50000], { ...clamp, easing: E });
   const minIn = sp(t, K.min, { damping: 12 });
   const cu = p(t, K.click - 0.9, 0.85);
   const bx = 540;
@@ -571,7 +571,8 @@ const SceneFlip: React.FC<{ t: number }> = ({ t }) => {
   const iso = p(t, K.game + 0.6, 1.1);
   const darkOp = p(t, FLIP_MID - 0.12, 0.28, INOUT);
   const out = p(t, K.trap1 - 0.45, 0.35, INOUT);
-  const tab = (i: number) => sp(t, K.doW + i * 0.18, { damping: 12 });
+  const tab = (i: number) => sp(t, FLIP_MID + 0.7 + i * 0.18, { damping: 12 });
+  const hot = (i: number) => p(t, K.doW + i * 0.18, 0.3);
   return (
     <AbsoluteFill>
       <LightMesh t={t} />
@@ -609,7 +610,7 @@ const SceneFlip: React.FC<{ t: number }> = ({ t }) => {
             </div>
             <div style={{ marginTop: 18, fontWeight: 700, fontSize: 28, color: C.sub }}>2 things switch on:</div>
             {["01 · 42% INTEREST", "02 · 0 FREE DAYS"].map((x, i) => (
-              <div key={x} style={{ marginTop: 22, height: 120, borderRadius: 28, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 34px", background: "linear-gradient(120deg, rgba(239,68,68,0.30), rgba(239,68,68,0.10))", border: `2px solid ${C.crimson}`, boxShadow: "0 0 40px rgba(239,68,68,0.3)", transform: `translateX(${(1 - tab(i)) * 160}px) translateZ(${40 * tab(i)}px)`, opacity: Math.min(1, tab(i) * 1.5) }}>
+              <div key={x} style={{ marginTop: 22, height: 120, borderRadius: 28, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 34px", background: `linear-gradient(120deg, rgba(239,68,68,${0.12 + 0.18 * hot(i)}), rgba(239,68,68,0.06))`, border: `2px solid rgba(239,68,68,${0.45 + 0.55 * hot(i)})`, boxShadow: `0 0 ${10 + 40 * hot(i)}px rgba(239,68,68,${0.15 + 0.25 * hot(i)})`, transform: `scale(${1 + 0.05 * Math.sin(hot(i) * Math.PI)}) translateX(${(1 - tab(i)) * 160}px) translateZ(${40 * tab(i)}px)`, opacity: Math.min(1, tab(i) * 1.5) }}>
                 <div style={{ fontWeight: 800, fontSize: 44, letterSpacing: "-0.02em" }}>{x}</div>
                 <svg width={40} height={52}>
                   <rect x={4} y={22} width={32} height={26} rx={6} fill={C.coral} />
@@ -681,7 +682,7 @@ const AnimatedInterestChart: React.FC<{ t: number; at: number; dur: number }> = 
 
 const SceneTrap1: React.FC<{ t: number }> = ({ t }) => {
   const inU = sp(t, K.trap1 - 0.1, { damping: 15 });
-  const eq = (i: number) => p(t, K.unpaid - 0.35 + i * 0.22, 0.45, POPE);
+  const eq = (i: number) => (i < 3 ? p(t, K.trap1 + 0.25 + i * 0.3, 0.45, POPE) : p(t, K.unpaid - 0.1, 0.45, POPE));
   // camera: push in on the ₹47,500 line, then pan right/down along the chart
   const push = Math.min(p(t, K.unpaid - 0.3, 0.8), 1 - p(t, K.rate - 0.3, 0.8));
   const pan = Math.min(p(t, K.rate - 0.3, 1.6), 1 - p(t, K.p42 - 0.2, 0.6));
@@ -837,8 +838,8 @@ const Odometer: React.FC<{ v: number; size: number; col: string }> = ({ v, size,
         const pos = P === 1 ? v % 10 : (Math.floor(v / P) % 10) + Math.min(1, Math.max(0, (v % P) - (P - 1)));
         return (
           <React.Fragment key={P}>
-            {i === 2 && <span>,</span>}
-            <span style={{ display: "inline-block", height: H, overflow: "hidden", position: "relative", width: size * 0.42 }}>
+            {i === 2 && <span style={{ opacity: v >= 1000 ? 1 : 0.12 }}>,</span>}
+            <span style={{ display: "inline-block", height: H, overflow: "hidden", position: "relative", width: size * 0.42, opacity: P === 1 || v >= P - 0.5 ? 1 : 0.12 }}>
               <span style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${-pos * H}px)`, display: "flex", flexDirection: "column" }}>
                 {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, k) => (
                   <span key={k} style={{ height: H, width: size * 0.42, textAlign: "center" }}>
@@ -897,7 +898,7 @@ const SceneSnowball: React.FC<{ t: number }> = ({ t }) => {
               const u = sp(t, at(i), { damping: 13, stiffness: 200 });
               const y = 830 - i * 124;
               return (
-                <div key={c.lbl} style={{ position: "absolute", left: 250, top: y + (1 - u) * 420, width: 730, height: 112, opacity: Math.min(1, u * 1.6), transform: `rotateX(14deg) rotateZ(${(i % 2 ? 1 : -1) * 1.5}deg) translateZ(${i * 10}px)`, ...glassDark(28), background: `linear-gradient(120deg, rgba(239,68,68,${0.14 + i * 0.06}), rgba(26,75,255,0.08))`, border: `1.5px solid rgba(248,113,113,${0.35 + i * 0.12})`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 32px", fontFamily: SANS, color: C.white, zIndex: i }}>
+                <div key={c.lbl} style={{ position: "absolute", left: 250, top: y - (1 - u) * 320, width: 730, height: 112, opacity: Math.min(1, u * 1.6), transform: `rotateX(14deg) rotateZ(${(i % 2 ? 1 : -1) * 1.5}deg) translateZ(${i * 10}px)`, ...glassDark(28), background: `linear-gradient(120deg, rgba(239,68,68,${0.14 + i * 0.06}), rgba(26,75,255,0.08))`, border: `1.5px solid rgba(248,113,113,${0.35 + i * 0.12})`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 32px", fontFamily: SANS, color: C.white, zIndex: i }}>
                   <div style={{ fontFamily: BEB, fontSize: 58, lineHeight: 1 }}>{c.lbl}</div>
                   <div style={{ textAlign: "right" }}>
                     <div style={{ fontWeight: 800, fontSize: 28, color: C.coral }}>interest {inr(c.paid)}</div>
