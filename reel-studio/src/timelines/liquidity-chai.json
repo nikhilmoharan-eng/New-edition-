@@ -1,0 +1,988 @@
+{
+ "title": "Liquidity, explained by a chai seller",
+ "duration": 53.458,
+ "lines": [
+  {
+   "id": "hook",
+   "show": "Liquidity, explained by a chai seller.",
+   "start": 0.35,
+   "end": 2.577,
+   "words": [
+    {
+     "text": "Liquidity,",
+     "start": 0.35,
+     "end": 0.808
+    },
+    {
+     "text": "explained",
+     "start": 0.727,
+     "end": 1.453
+    },
+    {
+     "text": "by",
+     "start": 1.425,
+     "end": 1.715
+    },
+    {
+     "text": "a",
+     "start": 1.7,
+     "end": 1.84
+    },
+    {
+     "text": "chai",
+     "start": 1.793,
+     "end": 2.107
+    },
+    {
+     "text": "seller.",
+     "start": 2.035,
+     "end": 2.425
+    }
+   ]
+  },
+  {
+   "id": "raju",
+   "show": "Raju sells chai outside a cricket stadium.",
+   "start": 2.827,
+   "end": 5.364,
+   "words": [
+    {
+     "text": "Raju",
+     "start": 2.827,
+     "end": 3.274
+    },
+    {
+     "text": "sells",
+     "start": 3.215,
+     "end": 3.579
+    },
+    {
+     "text": "chai",
+     "start": 3.519,
+     "end": 3.974
+    },
+    {
+     "text": "outside",
+     "start": 3.909,
+     "end": 4.324
+    },
+    {
+     "text": "a",
+     "start": 4.297,
+     "end": 4.437
+    },
+    {
+     "text": "cricket",
+     "start": 4.401,
+     "end": 4.712
+    },
+    {
+     "text": "stadium.",
+     "start": 4.618,
+     "end": 5.135
+    }
+   ]
+  },
+  {
+   "id": "empty",
+   "show": "During the match, the road is empty. Zero customers.",
+   "start": 5.614,
+   "end": 8.438,
+   "words": [
+    {
+     "text": "During",
+     "start": 5.614,
+     "end": 5.841
+    },
+    {
+     "text": "the",
+     "start": 5.738,
+     "end": 5.971
+    },
+    {
+     "text": "match,",
+     "start": 5.878,
+     "end": 6.21
+    },
+    {
+     "text": "the",
+     "start": 6.121,
+     "end": 6.368
+    },
+    {
+     "text": "road",
+     "start": 6.279,
+     "end": 6.569
+    },
+    {
+     "text": "is",
+     "start": 6.489,
+     "end": 6.699
+    },
+    {
+     "text": "empty.",
+     "start": 6.628,
+     "end": 7.04
+    },
+    {
+     "text": "Zero",
+     "start": 7.284,
+     "end": 7.604
+    },
+    {
+     "text": "customers.",
+     "start": 7.522,
+     "end": 8.106
+    }
+   ]
+  },
+  {
+   "id": "ends",
+   "show": "But the moment the match ends, thousands of people pour out of the gates.",
+   "start": 8.688,
+   "end": 12.175,
+   "words": [
+    {
+     "text": "But",
+     "start": 8.688,
+     "end": 8.834
+    },
+    {
+     "text": "the",
+     "start": 8.728,
+     "end": 8.948
+    },
+    {
+     "text": "moment",
+     "start": 8.851,
+     "end": 9.224
+    },
+    {
+     "text": "the",
+     "start": 9.134,
+     "end": 9.381
+    },
+    {
+     "text": "match",
+     "start": 9.294,
+     "end": 9.642
+    },
+    {
+     "text": "ends,",
+     "start": 9.568,
+     "end": 9.948
+    },
+    {
+     "text": "thousands",
+     "start": 10.164,
+     "end": 10.571
+    },
+    {
+     "text": "of",
+     "start": 10.498,
+     "end": 10.738
+    },
+    {
+     "text": "people",
+     "start": 10.671,
+     "end": 11.044
+    },
+    {
+     "text": "pour",
+     "start": 10.968,
+     "end": 11.348
+    },
+    {
+     "text": "out",
+     "start": 11.281,
+     "end": 11.554
+    },
+    {
+     "text": "of",
+     "start": 11.468,
+     "end": 11.648
+    },
+    {
+     "text": "the",
+     "start": 11.538,
+     "end": 11.718
+    },
+    {
+     "text": "gates.",
+     "start": 11.612,
+     "end": 11.944
+    }
+   ]
+  },
+  {
+   "id": "waits",
+   "show": "So Raju never waits on an empty road. He sets up where the crowd will be.",
+   "start": 12.425,
+   "end": 16.657,
+   "words": [
+    {
+     "text": "So",
+     "start": 12.425,
+     "end": 12.625
+    },
+    {
+     "text": "Raju",
+     "start": 12.585,
+     "end": 13.085
+    },
+    {
+     "text": "never",
+     "start": 13.029,
+     "end": 13.361
+    },
+    {
+     "text": "waits",
+     "start": 13.277,
+     "end": 13.673
+    },
+    {
+     "text": "on",
+     "start": 13.61,
+     "end": 13.84
+    },
+    {
+     "text": "an",
+     "start": 13.775,
+     "end": 13.975
+    },
+    {
+     "text": "empty",
+     "start": 13.893,
+     "end": 14.257
+    },
+    {
+     "text": "road.",
+     "start": 14.202,
+     "end": 14.687
+    },
+    {
+     "text": "He",
+     "start": 14.945,
+     "end": 15.125
+    },
+    {
+     "text": "sets",
+     "start": 15.035,
+     "end": 15.355
+    },
+    {
+     "text": "up",
+     "start": 15.295,
+     "end": 15.535
+    },
+    {
+     "text": "where",
+     "start": 15.463,
+     "end": 15.747
+    },
+    {
+     "text": "the",
+     "start": 15.642,
+     "end": 15.848
+    },
+    {
+     "text": "crowd",
+     "start": 15.753,
+     "end": 16.117
+    },
+    {
+     "text": "will",
+     "start": 16.03,
+     "end": 16.32
+    },
+    {
+     "text": "be.",
+     "start": 16.265,
+     "end": 16.525
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "show": "The market works the same way.",
+   "start": 16.907,
+   "end": 18.63,
+   "words": [
+    {
+     "text": "The",
+     "start": 16.907,
+     "end": 17.053
+    },
+    {
+     "text": "market",
+     "start": 16.953,
+     "end": 17.36
+    },
+    {
+     "text": "works",
+     "start": 17.281,
+     "end": 17.693
+    },
+    {
+     "text": "the",
+     "start": 17.623,
+     "end": 17.91
+    },
+    {
+     "text": "same",
+     "start": 17.839,
+     "end": 18.174
+    },
+    {
+     "text": "way.",
+     "start": 18.117,
+     "end": 18.457
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "show": "On a chart, the crowd is orders. And they gather in obvious places.",
+   "start": 18.88,
+   "end": 22.619,
+   "words": [
+    {
+     "text": "On",
+     "start": 18.88,
+     "end": 19.05
+    },
+    {
+     "text": "a",
+     "start": 18.97,
+     "end": 19.11
+    },
+    {
+     "text": "chart,",
+     "start": 19.026,
+     "end": 19.374
+    },
+    {
+     "text": "the",
+     "start": 19.29,
+     "end": 19.55
+    },
+    {
+     "text": "crowd",
+     "start": 19.468,
+     "end": 19.832
+    },
+    {
+     "text": "is",
+     "start": 19.76,
+     "end": 19.98
+    },
+    {
+     "text": "orders.",
+     "start": 19.907,
+     "end": 20.313
+    },
+    {
+     "text": "And",
+     "start": 20.283,
+     "end": 20.757
+    },
+    {
+     "text": "they",
+     "start": 20.715,
+     "end": 20.945
+    },
+    {
+     "text": "gather",
+     "start": 20.845,
+     "end": 21.235
+    },
+    {
+     "text": "in",
+     "start": 21.175,
+     "end": 21.425
+    },
+    {
+     "text": "obvious",
+     "start": 21.364,
+     "end": 21.796
+    },
+    {
+     "text": "places.",
+     "start": 21.713,
+     "end": 22.187
+    }
+   ]
+  },
+  {
+   "id": "pools",
+   "show": "Just above an old high, buy stops are waiting. Just below an old low, sell stops are waiting.",
+   "start": 22.869,
+   "end": 27.828,
+   "words": [
+    {
+     "text": "Just",
+     "start": 22.869,
+     "end": 23.124
+    },
+    {
+     "text": "above",
+     "start": 23.033,
+     "end": 23.365
+    },
+    {
+     "text": "an",
+     "start": 23.289,
+     "end": 23.509
+    },
+    {
+     "text": "old",
+     "start": 23.436,
+     "end": 23.683
+    },
+    {
+     "text": "high,",
+     "start": 23.609,
+     "end": 23.989
+    },
+    {
+     "text": "buy",
+     "start": 24.079,
+     "end": 24.279
+    },
+    {
+     "text": "stops",
+     "start": 24.197,
+     "end": 24.561
+    },
+    {
+     "text": "are",
+     "start": 24.473,
+     "end": 24.645
+    },
+    {
+     "text": "waiting.",
+     "start": 24.521,
+     "end": 24.946
+    },
+    {
+     "text": "Just",
+     "start": 25.384,
+     "end": 25.614
+    },
+    {
+     "text": "below",
+     "start": 25.513,
+     "end": 25.845
+    },
+    {
+     "text": "an",
+     "start": 25.774,
+     "end": 26.004
+    },
+    {
+     "text": "old",
+     "start": 25.939,
+     "end": 26.199
+    },
+    {
+     "text": "low,",
+     "start": 26.143,
+     "end": 26.496
+    },
+    {
+     "text": "sell",
+     "start": 26.529,
+     "end": 26.912
+    },
+    {
+     "text": "stops",
+     "start": 26.815,
+     "end": 27.163
+    },
+    {
+     "text": "are",
+     "start": 27.076,
+     "end": 27.251
+    },
+    {
+     "text": "waiting.",
+     "start": 27.128,
+     "end": 27.583
+    }
+   ]
+  },
+  {
+   "id": "big",
+   "show": "Big players are like a huge food truck. A few customers are not enough. They need the whole crowd.",
+   "start": 28.078,
+   "end": 33.161,
+   "words": [
+    {
+     "text": "Big",
+     "start": 28.078,
+     "end": 28.258
+    },
+    {
+     "text": "players",
+     "start": 28.165,
+     "end": 28.631
+    },
+    {
+     "text": "are",
+     "start": 28.554,
+     "end": 28.841
+    },
+    {
+     "text": "like",
+     "start": 28.753,
+     "end": 28.983
+    },
+    {
+     "text": "a",
+     "start": 28.918,
+     "end": 29.058
+    },
+    {
+     "text": "huge",
+     "start": 29.013,
+     "end": 29.363
+    },
+    {
+     "text": "food",
+     "start": 29.298,
+     "end": 29.678
+    },
+    {
+     "text": "truck.",
+     "start": 29.612,
+     "end": 30.024
+    },
+    {
+     "text": "A",
+     "start": 30.168,
+     "end": 30.308
+    },
+    {
+     "text": "few",
+     "start": 30.228,
+     "end": 30.488
+    },
+    {
+     "text": "customers",
+     "start": 30.401,
+     "end": 30.914
+    },
+    {
+     "text": "are",
+     "start": 30.838,
+     "end": 31.138
+    },
+    {
+     "text": "not",
+     "start": 31.064,
+     "end": 31.311
+    },
+    {
+     "text": "enough.",
+     "start": 31.223,
+     "end": 31.613
+    },
+    {
+     "text": "They",
+     "start": 31.813,
+     "end": 32.043
+    },
+    {
+     "text": "need",
+     "start": 31.943,
+     "end": 32.233
+    },
+    {
+     "text": "the",
+     "start": 32.141,
+     "end": 32.374
+    },
+    {
+     "text": "whole",
+     "start": 32.274,
+     "end": 32.542
+    },
+    {
+     "text": "crowd.",
+     "start": 32.456,
+     "end": 32.9
+    }
+   ]
+  },
+  {
+   "id": "sweep",
+   "show": "So price runs to that crowd first. It breaks the old high, triggers the stops, and fills the big orders.",
+   "start": 33.411,
+   "end": 38.843,
+   "words": [
+    {
+     "text": "So",
+     "start": 33.411,
+     "end": 33.611
+    },
+    {
+     "text": "price",
+     "start": 33.537,
+     "end": 33.885
+    },
+    {
+     "text": "runs",
+     "start": 33.811,
+     "end": 34.191
+    },
+    {
+     "text": "to",
+     "start": 34.141,
+     "end": 34.381
+    },
+    {
+     "text": "that",
+     "start": 34.311,
+     "end": 34.571
+    },
+    {
+     "text": "crowd",
+     "start": 34.479,
+     "end": 34.843
+    },
+    {
+     "text": "first.",
+     "start": 34.763,
+     "end": 35.159
+    },
+    {
+     "text": "It",
+     "start": 35.536,
+     "end": 35.726
+    },
+    {
+     "text": "breaks",
+     "start": 35.63,
+     "end": 35.953
+    },
+    {
+     "text": "the",
+     "start": 35.868,
+     "end": 36.155
+    },
+    {
+     "text": "old",
+     "start": 36.081,
+     "end": 36.341
+    },
+    {
+     "text": "high,",
+     "start": 36.266,
+     "end": 36.616
+    },
+    {
+     "text": "triggers",
+     "start": 36.703,
+     "end": 37.0
+    },
+    {
+     "text": "the",
+     "start": 36.908,
+     "end": 37.195
+    },
+    {
+     "text": "stops,",
+     "start": 37.117,
+     "end": 37.465
+    },
+    {
+     "text": "and",
+     "start": 37.388,
+     "end": 37.675
+    },
+    {
+     "text": "fills",
+     "start": 37.595,
+     "end": 37.927
+    },
+    {
+     "text": "the",
+     "start": 37.848,
+     "end": 38.135
+    },
+    {
+     "text": "big",
+     "start": 38.061,
+     "end": 38.321
+    },
+    {
+     "text": "orders.",
+     "start": 38.235,
+     "end": 38.608
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "show": "This is called a liquidity sweep.",
+   "start": 39.093,
+   "end": 41.012,
+   "words": [
+    {
+     "text": "This",
+     "start": 39.093,
+     "end": 39.313
+    },
+    {
+     "text": "is",
+     "start": 39.228,
+     "end": 39.438
+    },
+    {
+     "text": "called",
+     "start": 39.355,
+     "end": 39.711
+    },
+    {
+     "text": "a",
+     "start": 39.683,
+     "end": 39.823
+    },
+    {
+     "text": "liquidity",
+     "start": 39.796,
+     "end": 40.31
+    },
+    {
+     "text": "sweep.",
+     "start": 40.237,
+     "end": 40.729
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "show": "And once the crowd is served, price turns, and moves in its real direction.",
+   "start": 41.262,
+   "end": 45.086,
+   "words": [
+    {
+     "text": "And",
+     "start": 41.262,
+     "end": 41.425
+    },
+    {
+     "text": "once",
+     "start": 41.324,
+     "end": 41.599
+    },
+    {
+     "text": "the",
+     "start": 41.509,
+     "end": 41.755
+    },
+    {
+     "text": "crowd",
+     "start": 41.664,
+     "end": 41.98
+    },
+    {
+     "text": "is",
+     "start": 41.897,
+     "end": 42.107
+    },
+    {
+     "text": "served,",
+     "start": 42.034,
+     "end": 42.49
+    },
+    {
+     "text": "price",
+     "start": 42.64,
+     "end": 42.924
+    },
+    {
+     "text": "turns,",
+     "start": 42.838,
+     "end": 43.266
+    },
+    {
+     "text": "and",
+     "start": 43.209,
+     "end": 43.535
+    },
+    {
+     "text": "moves",
+     "start": 43.47,
+     "end": 43.834
+    },
+    {
+     "text": "in",
+     "start": 43.767,
+     "end": 43.997
+    },
+    {
+     "text": "its",
+     "start": 43.925,
+     "end": 44.159
+    },
+    {
+     "text": "real",
+     "start": 44.072,
+     "end": 44.392
+    },
+    {
+     "text": "direction.",
+     "start": 44.309,
+     "end": 44.875
+    }
+   ]
+  },
+  {
+   "id": "lesson",
+   "show": "So next time your stop gets hit right before the move, remember: you were Raju's customer.",
+   "start": 45.336,
+   "end": 49.949,
+   "words": [
+    {
+     "text": "So",
+     "start": 45.336,
+     "end": 45.521
+    },
+    {
+     "text": "next",
+     "start": 45.441,
+     "end": 45.731
+    },
+    {
+     "text": "time",
+     "start": 45.651,
+     "end": 46.001
+    },
+    {
+     "text": "your",
+     "start": 45.911,
+     "end": 46.141
+    },
+    {
+     "text": "stop",
+     "start": 46.046,
+     "end": 46.366
+    },
+    {
+     "text": "gets",
+     "start": 46.291,
+     "end": 46.641
+    },
+    {
+     "text": "hit",
+     "start": 46.573,
+     "end": 46.859
+    },
+    {
+     "text": "right",
+     "start": 46.78,
+     "end": 47.112
+    },
+    {
+     "text": "before",
+     "start": 47.019,
+     "end": 47.393
+    },
+    {
+     "text": "the",
+     "start": 47.303,
+     "end": 47.549
+    },
+    {
+     "text": "move,",
+     "start": 47.463,
+     "end": 47.768
+    },
+    {
+     "text": "remember:",
+     "start": 47.85,
+     "end": 48.182
+    },
+    {
+     "text": "you",
+     "start": 48.149,
+     "end": 48.663
+    },
+    {
+     "text": "were",
+     "start": 48.634,
+     "end": 48.878
+    },
+    {
+     "text": "Raju's",
+     "start": 48.812,
+     "end": 49.4
+    },
+    {
+     "text": "customer.",
+     "start": 49.335,
+     "end": 49.737
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "show": "Comment LIQUIDITY if this clicked, and follow for part 2.",
+   "start": 50.199,
+   "end": 53.208,
+   "words": [
+    {
+     "text": "Comment",
+     "start": 50.199,
+     "end": 50.502
+    },
+    {
+     "text": "LIQUIDITY",
+     "start": 50.403,
+     "end": 50.935
+    },
+    {
+     "text": "if",
+     "start": 50.894,
+     "end": 51.184
+    },
+    {
+     "text": "this",
+     "start": 51.142,
+     "end": 51.416
+    },
+    {
+     "text": "clicked,",
+     "start": 51.323,
+     "end": 51.755
+    },
+    {
+     "text": "and",
+     "start": 51.679,
+     "end": 51.979
+    },
+    {
+     "text": "follow",
+     "start": 51.902,
+     "end": 52.276
+    },
+    {
+     "text": "for",
+     "start": 52.196,
+     "end": 52.482
+    },
+    {
+     "text": "part",
+     "start": 52.409,
+     "end": 52.729
+    },
+    {
+     "text": "2.",
+     "start": 52.706,
+     "end": 53.079
+    }
+   ]
+  }
+ ]
+}

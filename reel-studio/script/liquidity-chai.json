@@ -1,0 +1,78 @@
+{
+ "title": "Liquidity, explained by a chai seller",
+ "voice": "bf_alice",
+ "speed": 1.15,
+ "lang": "en-gb",
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Liquidity, explained by a chai seller.",
+   "show": "Liquidity, explained by a chai seller."
+  },
+  {
+   "id": "raju",
+   "say": "Raju sells chai outside a cricket stadium.",
+   "show": "Raju sells chai outside a cricket stadium."
+  },
+  {
+   "id": "empty",
+   "say": "During the match, the road is empty. Zero customers.",
+   "show": "During the match, the road is empty. Zero customers."
+  },
+  {
+   "id": "ends",
+   "say": "But the moment the match ends, thousands of people pour out of the gates.",
+   "show": "But the moment the match ends, thousands of people pour out of the gates."
+  },
+  {
+   "id": "waits",
+   "say": "So Raju never waits on an empty road. He sets up where the crowd will be.",
+   "show": "So Raju never waits on an empty road. He sets up where the crowd will be."
+  },
+  {
+   "id": "bridge",
+   "say": "The market works the same way.",
+   "show": "The market works the same way."
+  },
+  {
+   "id": "orders",
+   "say": "On a chart, the crowd is orders. And they gather in obvious places.",
+   "show": "On a chart, the crowd is orders. And they gather in obvious places."
+  },
+  {
+   "id": "pools",
+   "say": "Just above an old high, buy stops are waiting. Just below an old low, sell stops are waiting.",
+   "show": "Just above an old high, buy stops are waiting. Just below an old low, sell stops are waiting."
+  },
+  {
+   "id": "big",
+   "say": "Big players are like a huge food truck. A few customers are not enough. They need the whole crowd.",
+   "show": "Big players are like a huge food truck. A few customers are not enough. They need the whole crowd."
+  },
+  {
+   "id": "sweep",
+   "say": "So price runs to that crowd first. It breaks the old high, triggers the stops, and fills the big orders.",
+   "show": "So price runs to that crowd first. It breaks the old high, triggers the stops, and fills the big orders."
+  },
+  {
+   "id": "name",
+   "say": "This is called a liquidity sweep.",
+   "show": "This is called a liquidity sweep."
+  },
+  {
+   "id": "turn",
+   "say": "And once the crowd is served, price turns, and moves in its real direction.",
+   "show": "And once the crowd is served, price turns, and moves in its real direction."
+  },
+  {
+   "id": "lesson",
+   "say": "So next time your stop gets hit right before the move, remember: you were Raju's customer.",
+   "show": "So next time your stop gets hit right before the move, remember: you were Raju's customer."
+  },
+  {
+   "id": "cta",
+   "say": "Comment liquidity if this clicked, and follow for part two.",
+   "show": "Comment LIQUIDITY if this clicked, and follow for part 2."
+  }
+ ]
+}

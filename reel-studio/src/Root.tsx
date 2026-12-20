@@ -7,6 +7,7 @@ import { META_HI } from "./meta/MetaReelHi";
 import { GOOGLE_EN, GOOGLE_HI } from "./meta/GoogleReel";
 import { MSFT_EN, MSFT_HI, MSFT_HI_HOUSE } from "./meta/MicrosoftReel";
 import { Motivation, MOTIV_FPS, MOTIV_FRAMES } from "./motiv/Motivation";
+import { LiquidityReel, LIQ_SEC } from "./liquidity/LiquidityReel";
 import { Ep1Board, Ep1BoardSheet } from "./storyboard/Ep1Board";
 import { Ep1Motion, EP1M_FPS, EP1M_SEC } from "./storyboard/Ep1Motion";
 import { Ep1Vertical, EP1V_SEC } from "./storyboard/Ep1Vertical";
@@ -41,6 +42,9 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="MsftHi16x9" component={MSFT_HI.Reel} width={1920} height={1080} fps={30} durationInFrames={MSFT_HI.totalFrames} />
       {/* reference "house" style: fast noun-cut hook, centred captions, yellow-marker press inserts */}
       <Composition id="MsftHiHouse16x9" component={MSFT_HI_HOUSE.Reel} width={1920} height={1080} fps={30} durationInFrames={MSFT_HI_HOUSE.totalFrames} />
+    </Folder>
+    <Folder name="Liquidity-Chai">
+      <Composition id="LiquidityChai9x16" component={LiquidityReel} width={1080} height={1920} fps={30} durationInFrames={Math.round(LIQ_SEC * 30)} />
     </Folder>
     <Folder name="Motivation">
       <Composition id="LoseEverything9x16" component={Motivation} width={1080} height={1920} fps={MOTIV_FPS} durationInFrames={MOTIV_FRAMES} />
