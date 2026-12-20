@@ -1,0 +1,1153 @@
+{
+ "title": "Credit Card Minimum Due ka Jaal",
+ "duration": 70.996,
+ "lines": [
+  {
+   "id": "hook1",
+   "show": "Credit card ke bill par likha woh \"Minimum Due\" wala button dekha hai?",
+   "start": 0.0,
+   "end": 3.89,
+   "words": [
+    {
+     "text": "Credit",
+     "start": 0,
+     "end": 0.727
+    },
+    {
+     "text": "card",
+     "start": 0.695,
+     "end": 1.012
+    },
+    {
+     "text": "ke",
+     "start": 0.94,
+     "end": 1.08
+    },
+    {
+     "text": "bill",
+     "start": 1.06,
+     "end": 1.28
+    },
+    {
+     "text": "par",
+     "start": 1.225,
+     "end": 1.455
+    },
+    {
+     "text": "likha",
+     "start": 1.425,
+     "end": 1.695
+    },
+    {
+     "text": "woh",
+     "start": 1.79,
+     "end": 1.93
+    },
+    {
+     "text": "\"Minimum",
+     "start": 2.035,
+     "end": 2.625
+    },
+    {
+     "text": "Due\"",
+     "start": 2.603,
+     "end": 2.862
+    },
+    {
+     "text": "wala",
+     "start": 2.84,
+     "end": 3.167
+    },
+    {
+     "text": "button",
+     "start": 3.167,
+     "end": 3.493
+    },
+    {
+     "text": "dekha",
+     "start": 3.465,
+     "end": 3.735
+    },
+    {
+     "text": "hai?",
+     "start": 3.73,
+     "end": 3.87
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "show": "Bank ne ise tumhari madad ke liye nahi, tumhe karz mein phasaane ke liye banaya hai.",
+   "start": 4.184,
+   "end": 8.36,
+   "words": [
+    {
+     "text": "Bank",
+     "start": 4.244,
+     "end": 4.57
+    },
+    {
+     "text": "ne",
+     "start": 4.68,
+     "end": 4.82
+    },
+    {
+     "text": "ise",
+     "start": 4.785,
+     "end": 5.03
+    },
+    {
+     "text": "tumhari",
+     "start": 5.018,
+     "end": 5.382
+    },
+    {
+     "text": "madad",
+     "start": 5.33,
+     "end": 5.67
+    },
+    {
+     "text": "ke",
+     "start": 5.68,
+     "end": 5.82
+    },
+    {
+     "text": "liye",
+     "start": 5.8,
+     "end": 5.98
+    },
+    {
+     "text": "nahi,",
+     "start": 5.945,
+     "end": 6.255
+    },
+    {
+     "text": "tumhe",
+     "start": 6.247,
+     "end": 6.573
+    },
+    {
+     "text": "karz",
+     "start": 6.547,
+     "end": 6.953
+    },
+    {
+     "text": "mein",
+     "start": 7.03,
+     "end": 7.17
+    },
+    {
+     "text": "phasaane",
+     "start": 7.247,
+     "end": 7.653
+    },
+    {
+     "text": "ke",
+     "start": 7.66,
+     "end": 7.8
+    },
+    {
+     "text": "liye",
+     "start": 7.76,
+     "end": 7.94
+    },
+    {
+     "text": "banaya",
+     "start": 7.877,
+     "end": 8.243
+    },
+    {
+     "text": "hai.",
+     "start": 8.2,
+     "end": 8.34
+    }
+   ]
+  },
+  {
+   "id": "spend",
+   "show": "Maan lo, tumne card se ₹50,000 ki shopping ki.",
+   "start": 8.462,
+   "end": 11.106,
+   "words": [
+    {
+     "text": "Maan",
+     "start": 8.522,
+     "end": 8.816
+    },
+    {
+     "text": "lo,",
+     "start": 8.859,
+     "end": 8.999
+    },
+    {
+     "text": "tumne",
+     "start": 8.949,
+     "end": 9.249
+    },
+    {
+     "text": "card",
+     "start": 9.202,
+     "end": 9.567
+    },
+    {
+     "text": "se",
+     "start": 9.539,
+     "end": 9.679
+    },
+    {
+     "text": "₹50,000",
+     "start": 9.687,
+     "end": 10.451
+    },
+    {
+     "text": "ki",
+     "start": 10.459,
+     "end": 10.599
+    },
+    {
+     "text": "shopping",
+     "start": 10.612,
+     "end": 11.002
+    },
+    {
+     "text": "ki.",
+     "start": 10.946,
+     "end": 11.086
+    }
+   ]
+  },
+  {
+   "id": "bill",
+   "show": "Bill aaya ₹50,000, lekin neeche likha hai—",
+   "start": 11.084,
+   "end": 13.719,
+   "words": [
+    {
+     "text": "Bill",
+     "start": 11.144,
+     "end": 11.514
+    },
+    {
+     "text": "aaya",
+     "start": 11.549,
+     "end": 11.809
+    },
+    {
+     "text": "₹50,000,",
+     "start": 11.817,
+     "end": 12.661
+    },
+    {
+     "text": "lekin",
+     "start": 12.672,
+     "end": 13.066
+    },
+    {
+     "text": "neeche",
+     "start": 13.049,
+     "end": 13.309
+    },
+    {
+     "text": "likha",
+     "start": 13.289,
+     "end": 13.549
+    },
+    {
+     "text": "hai—",
+     "start": 13.559,
+     "end": 13.699
+    }
+   ]
+  },
+  {
+   "id": "min",
+   "show": "Minimum Due, sirf ₹2,500!",
+   "start": 13.644,
+   "end": 15.981,
+   "words": [
+    {
+     "text": "Minimum",
+     "start": 13.704,
+     "end": 14.174
+    },
+    {
+     "text": "Due,",
+     "start": 14.181,
+     "end": 14.469
+    },
+    {
+     "text": "sirf",
+     "start": 14.496,
+     "end": 14.982
+    },
+    {
+     "text": "₹2,500!",
+     "start": 15.036,
+     "end": 15.961
+    }
+   ]
+  },
+  {
+   "id": "think",
+   "show": "Tumne socha, abhi ₹2,500 bhar deta hoon, baaki agle mahine.",
+   "start": 16.019,
+   "end": 19.449,
+   "words": [
+    {
+     "text": "Tumne",
+     "start": 16.079,
+     "end": 16.446
+    },
+    {
+     "text": "socha,",
+     "start": 16.484,
+     "end": 16.774
+    },
+    {
+     "text": "abhi",
+     "start": 16.839,
+     "end": 17.239
+    },
+    {
+     "text": "₹2,500",
+     "start": 17.254,
+     "end": 17.859
+    },
+    {
+     "text": "bhar",
+     "start": 17.819,
+     "end": 18.059
+    },
+    {
+     "text": "deta",
+     "start": 18.009,
+     "end": 18.269
+    },
+    {
+     "text": "hoon,",
+     "start": 18.259,
+     "end": 18.399
+    },
+    {
+     "text": "baaki",
+     "start": 18.424,
+     "end": 18.754
+    },
+    {
+     "text": "agle",
+     "start": 18.756,
+     "end": 19.082
+    },
+    {
+     "text": "mahine.",
+     "start": 19.049,
+     "end": 19.429
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "show": "Late fee toh bach gayi...",
+   "start": 19.459,
+   "end": 21.029,
+   "words": [
+    {
+     "text": "Late",
+     "start": 19.519,
+     "end": 19.999
+    },
+    {
+     "text": "fee",
+     "start": 20.109,
+     "end": 20.409
+    },
+    {
+     "text": "toh",
+     "start": 20.429,
+     "end": 20.569
+    },
+    {
+     "text": "bach",
+     "start": 20.549,
+     "end": 20.809
+    },
+    {
+     "text": "gayi...",
+     "start": 20.789,
+     "end": 21.009
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "show": "Par yahin se bank ka asli khel shuru hota hai.",
+   "start": 21.155,
+   "end": 23.694,
+   "words": [
+    {
+     "text": "Par",
+     "start": 21.215,
+     "end": 21.455
+    },
+    {
+     "text": "yahin",
+     "start": 21.429,
+     "end": 21.679
+    },
+    {
+     "text": "se",
+     "start": 21.694,
+     "end": 21.834
+    },
+    {
+     "text": "bank",
+     "start": 21.869,
+     "end": 22.159
+    },
+    {
+     "text": "ka",
+     "start": 22.194,
+     "end": 22.334
+    },
+    {
+     "text": "asli",
+     "start": 22.361,
+     "end": 22.768
+    },
+    {
+     "text": "khel",
+     "start": 22.764,
+     "end": 23.044
+    },
+    {
+     "text": "shuru",
+     "start": 23.029,
+     "end": 23.279
+    },
+    {
+     "text": "hota",
+     "start": 23.264,
+     "end": 23.544
+    },
+    {
+     "text": "hai.",
+     "start": 23.534,
+     "end": 23.674
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "show": "Sirf minimum due bharte hi do khatarnak cheezein hoti hain.",
+   "start": 23.661,
+   "end": 27.404,
+   "words": [
+    {
+     "text": "Sirf",
+     "start": 23.721,
+     "end": 24.368
+    },
+    {
+     "text": "minimum",
+     "start": 24.417,
+     "end": 24.932
+    },
+    {
+     "text": "due",
+     "start": 24.92,
+     "end": 25.188
+    },
+    {
+     "text": "bharte",
+     "start": 25.176,
+     "end": 25.558
+    },
+    {
+     "text": "hi",
+     "start": 25.574,
+     "end": 25.714
+    },
+    {
+     "text": "do",
+     "start": 25.774,
+     "end": 25.914
+    },
+    {
+     "text": "khatarnak",
+     "start": 25.938,
+     "end": 26.59
+    },
+    {
+     "text": "cheezein",
+     "start": 26.579,
+     "end": 26.849
+    },
+    {
+     "text": "hoti",
+     "start": 26.844,
+     "end": 27.124
+    },
+    {
+     "text": "hain.",
+     "start": 27.244,
+     "end": 27.384
+    }
+   ]
+  },
+  {
+   "id": "trap1",
+   "show": "Number 1— bache hue ₹47,500 par bank mahine ka 3.5% byaaj lagata hai...",
+   "start": 27.408,
+   "end": 33.424,
+   "words": [
+    {
+     "text": "Number",
+     "start": 27.468,
+     "end": 27.805
+    },
+    {
+     "text": "1—",
+     "start": 27.729,
+     "end": 28.059
+    },
+    {
+     "text": "bache",
+     "start": 28.144,
+     "end": 28.544
+    },
+    {
+     "text": "hue",
+     "start": 28.589,
+     "end": 28.839
+    },
+    {
+     "text": "₹47,500",
+     "start": 28.832,
+     "end": 30.204
+    },
+    {
+     "text": "par",
+     "start": 30.194,
+     "end": 30.454
+    },
+    {
+     "text": "bank",
+     "start": 30.474,
+     "end": 30.814
+    },
+    {
+     "text": "mahine",
+     "start": 30.841,
+     "end": 31.248
+    },
+    {
+     "text": "ka",
+     "start": 31.244,
+     "end": 31.384
+    },
+    {
+     "text": "3.5%",
+     "start": 31.394,
+     "end": 32.564
+    },
+    {
+     "text": "byaaj",
+     "start": 32.529,
+     "end": 32.881
+    },
+    {
+     "text": "lagata",
+     "start": 32.861,
+     "end": 33.268
+    },
+    {
+     "text": "hai...",
+     "start": 33.264,
+     "end": 33.404
+    }
+   ]
+  },
+  {
+   "id": "yearly",
+   "show": "Yaani saalana 42% tak ka byaaj!",
+   "start": 33.444,
+   "end": 36.484,
+   "words": [
+    {
+     "text": "Yaani",
+     "start": 33.504,
+     "end": 33.984
+    },
+    {
+     "text": "saalana",
+     "start": 34.114,
+     "end": 34.624
+    },
+    {
+     "text": "42%",
+     "start": 34.834,
+     "end": 35.93
+    },
+    {
+     "text": "tak",
+     "start": 35.847,
+     "end": 36.044
+    },
+    {
+     "text": "ka",
+     "start": 36.017,
+     "end": 36.157
+    },
+    {
+     "text": "byaaj!",
+     "start": 36.12,
+     "end": 36.464
+    }
+   ]
+  },
+  {
+   "id": "gst",
+   "show": "Aur us byaaj par 18% GST alag se.",
+   "start": 36.434,
+   "end": 39.884,
+   "words": [
+    {
+     "text": "Aur",
+     "start": 36.494,
+     "end": 36.874
+    },
+    {
+     "text": "us",
+     "start": 36.889,
+     "end": 37.099
+    },
+    {
+     "text": "byaaj",
+     "start": 37.066,
+     "end": 37.434
+    },
+    {
+     "text": "par",
+     "start": 37.414,
+     "end": 37.674
+    },
+    {
+     "text": "18%",
+     "start": 37.687,
+     "end": 38.749
+    },
+    {
+     "text": "GST",
+     "start": 38.777,
+     "end": 39.33
+    },
+    {
+     "text": "alag",
+     "start": 39.347,
+     "end": 39.729
+    },
+    {
+     "text": "se.",
+     "start": 39.724,
+     "end": 39.864
+    }
+   ]
+  },
+  {
+   "id": "trap2",
+   "show": "Number 2— tumhara interest-free period usi din khatam!",
+   "start": 40.108,
+   "end": 43.566,
+   "words": [
+    {
+     "text": "Number",
+     "start": 40.168,
+     "end": 40.499
+    },
+    {
+     "text": "2—",
+     "start": 40.544,
+     "end": 40.684
+    },
+    {
+     "text": "tumhara",
+     "start": 40.774,
+     "end": 41.394
+    },
+    {
+     "text": "interest-free",
+     "start": 41.392,
+     "end": 42.214
+    },
+    {
+     "text": "period",
+     "start": 42.186,
+     "end": 42.641
+    },
+    {
+     "text": "usi",
+     "start": 42.639,
+     "end": 42.949
+    },
+    {
+     "text": "din",
+     "start": 42.939,
+     "end": 43.169
+    },
+    {
+     "text": "khatam!",
+     "start": 43.17,
+     "end": 43.546
+    }
+   ]
+  },
+  {
+   "id": "coffee",
+   "show": "Ab agle din ₹100 ki coffee bhi loge, toh us par bhi pehle hi din se byaaj chalega.",
+   "start": 43.484,
+   "end": 48.304,
+   "words": [
+    {
+     "text": "Ab",
+     "start": 43.544,
+     "end": 43.864
+    },
+    {
+     "text": "agle",
+     "start": 43.857,
+     "end": 44.17
+    },
+    {
+     "text": "din",
+     "start": 44.109,
+     "end": 44.319
+    },
+    {
+     "text": "₹100",
+     "start": 44.334,
+     "end": 44.794
+    },
+    {
+     "text": "ki",
+     "start": 44.784,
+     "end": 44.924
+    },
+    {
+     "text": "coffee",
+     "start": 44.949,
+     "end": 45.239
+    },
+    {
+     "text": "bhi",
+     "start": 45.244,
+     "end": 45.384
+    },
+    {
+     "text": "loge,",
+     "start": 45.389,
+     "end": 45.679
+    },
+    {
+     "text": "toh",
+     "start": 45.874,
+     "end": 46.014
+    },
+    {
+     "text": "us",
+     "start": 46.169,
+     "end": 46.379
+    },
+    {
+     "text": "par",
+     "start": 46.319,
+     "end": 46.549
+    },
+    {
+     "text": "bhi",
+     "start": 46.544,
+     "end": 46.684
+    },
+    {
+     "text": "pehle",
+     "start": 46.694,
+     "end": 47.074
+    },
+    {
+     "text": "hi",
+     "start": 47.064,
+     "end": 47.204
+    },
+    {
+     "text": "din",
+     "start": 47.179,
+     "end": 47.409
+    },
+    {
+     "text": "se",
+     "start": 47.384,
+     "end": 47.524
+    },
+    {
+     "text": "byaaj",
+     "start": 47.504,
+     "end": 47.877
+    },
+    {
+     "text": "chalega.",
+     "start": 47.864,
+     "end": 48.284
+    }
+   ]
+  },
+  {
+   "id": "years",
+   "show": "Agar tum har mahine sirf minimum due bharte rahe, toh ₹50,000 ka yeh bill chukaane mein saalon lag jaayenge...",
+   "start": 48.447,
+   "end": 54.727,
+   "words": [
+    {
+     "text": "Agar",
+     "start": 48.507,
+     "end": 49.047
+    },
+    {
+     "text": "tum",
+     "start": 49.054,
+     "end": 49.274
+    },
+    {
+     "text": "har",
+     "start": 49.229,
+     "end": 49.479
+    },
+    {
+     "text": "mahine",
+     "start": 49.45,
+     "end": 49.817
+    },
+    {
+     "text": "sirf",
+     "start": 49.78,
+     "end": 50.107
+    },
+    {
+     "text": "minimum",
+     "start": 50.061,
+     "end": 50.486
+    },
+    {
+     "text": "due",
+     "start": 50.469,
+     "end": 50.75
+    },
+    {
+     "text": "bharte",
+     "start": 50.752,
+     "end": 51.114
+    },
+    {
+     "text": "rahe,",
+     "start": 51.069,
+     "end": 51.319
+    },
+    {
+     "text": "toh",
+     "start": 51.634,
+     "end": 51.774
+    },
+    {
+     "text": "₹50,000",
+     "start": 51.776,
+     "end": 52.687
+    },
+    {
+     "text": "ka",
+     "start": 52.674,
+     "end": 52.814
+    },
+    {
+     "text": "yeh",
+     "start": 52.804,
+     "end": 52.944
+    },
+    {
+     "text": "bill",
+     "start": 52.924,
+     "end": 53.164
+    },
+    {
+     "text": "chukaane",
+     "start": 53.144,
+     "end": 53.564
+    },
+    {
+     "text": "mein",
+     "start": 53.634,
+     "end": 53.774
+    },
+    {
+     "text": "saalon",
+     "start": 53.854,
+     "end": 54.154
+    },
+    {
+     "text": "lag",
+     "start": 54.129,
+     "end": 54.339
+    },
+    {
+     "text": "jaayenge...",
+     "start": 54.3,
+     "end": 54.707
+    }
+   ]
+  },
+  {
+   "id": "extra",
+   "show": "Aur byaaj mein hi tum bank ko hazaaron rupaye extra de doge.",
+   "start": 54.829,
+   "end": 58.487,
+   "words": [
+    {
+     "text": "Aur",
+     "start": 54.889,
+     "end": 55.099
+    },
+    {
+     "text": "byaaj",
+     "start": 55.066,
+     "end": 55.434
+    },
+    {
+     "text": "mein",
+     "start": 55.419,
+     "end": 55.559
+    },
+    {
+     "text": "hi",
+     "start": 55.549,
+     "end": 55.689
+    },
+    {
+     "text": "tum",
+     "start": 55.669,
+     "end": 55.919
+    },
+    {
+     "text": "bank",
+     "start": 55.914,
+     "end": 56.214
+    },
+    {
+     "text": "ko",
+     "start": 56.354,
+     "end": 56.494
+    },
+    {
+     "text": "hazaaron",
+     "start": 56.65,
+     "end": 57.177
+    },
+    {
+     "text": "rupaye",
+     "start": 57.219,
+     "end": 57.604
+    },
+    {
+     "text": "extra",
+     "start": 57.539,
+     "end": 58.134
+    },
+    {
+     "text": "de",
+     "start": 58.06,
+     "end": 58.2
+    },
+    {
+     "text": "doge.",
+     "start": 58.194,
+     "end": 58.467
+    }
+   ]
+  },
+  {
+   "id": "whisper",
+   "show": "Minimum due koi raahat nahi, bank ka sabse bada profit trap hai.",
+   "start": 59.015,
+   "end": 63.861,
+   "words": [
+    {
+     "text": "Minimum",
+     "start": 59.075,
+     "end": 59.541
+    },
+    {
+     "text": "due",
+     "start": 59.561,
+     "end": 59.861
+    },
+    {
+     "text": "koi",
+     "start": 59.881,
+     "end": 60.161
+    },
+    {
+     "text": "raahat",
+     "start": 60.144,
+     "end": 60.497
+    },
+    {
+     "text": "nahi,",
+     "start": 60.566,
+     "end": 61.016
+    },
+    {
+     "text": "bank",
+     "start": 61.131,
+     "end": 61.471
+    },
+    {
+     "text": "ka",
+     "start": 61.531,
+     "end": 61.671
+    },
+    {
+     "text": "sabse",
+     "start": 61.711,
+     "end": 62.181
+    },
+    {
+     "text": "bada",
+     "start": 62.211,
+     "end": 62.511
+    },
+    {
+     "text": "profit",
+     "start": 62.518,
+     "end": 63.063
+    },
+    {
+     "text": "trap",
+     "start": 63.041,
+     "end": 63.381
+    },
+    {
+     "text": "hai.",
+     "start": 63.701,
+     "end": 63.841
+    }
+   ]
+  },
+  {
+   "id": "total",
+   "show": "Isliye hamesha total due bharo,",
+   "start": 64.103,
+   "end": 66.127,
+   "words": [
+    {
+     "text": "Isliye",
+     "start": 64.163,
+     "end": 64.635
+    },
+    {
+     "text": "hamesha",
+     "start": 64.617,
+     "end": 65.104
+    },
+    {
+     "text": "total",
+     "start": 65.134,
+     "end": 65.607
+    },
+    {
+     "text": "due",
+     "start": 65.592,
+     "end": 65.857
+    },
+    {
+     "text": "bharo,",
+     "start": 65.842,
+     "end": 66.107
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "show": "Aur aise hi smart finance sach jaanne ke liye abhi follow karo @niks.finance ko!",
+   "start": 66.286,
+   "end": 70.981,
+   "words": [
+    {
+     "text": "Aur",
+     "start": 66.346,
+     "end": 66.556
+    },
+    {
+     "text": "aise",
+     "start": 66.516,
+     "end": 66.756
+    },
+    {
+     "text": "hi",
+     "start": 66.751,
+     "end": 66.891
+    },
+    {
+     "text": "smart",
+     "start": 66.876,
+     "end": 67.286
+    },
+    {
+     "text": "finance",
+     "start": 67.237,
+     "end": 67.745
+    },
+    {
+     "text": "sach",
+     "start": 67.726,
+     "end": 68.016
+    },
+    {
+     "text": "jaanne",
+     "start": 68.021,
+     "end": 68.441
+    },
+    {
+     "text": "ke",
+     "start": 68.461,
+     "end": 68.601
+    },
+    {
+     "text": "liye",
+     "start": 68.621,
+     "end": 68.898
+    },
+    {
+     "text": "abhi",
+     "start": 68.896,
+     "end": 69.166
+    },
+    {
+     "text": "follow",
+     "start": 69.171,
+     "end": 69.471
+    },
+    {
+     "text": "karo",
+     "start": 69.471,
+     "end": 69.731
+    },
+    {
+     "text": "@niks.finance",
+     "start": 69.724,
+     "end": 70.825
+    },
+    {
+     "text": "ko!",
+     "start": 70.821,
+     "end": 70.961
+    }
+   ]
+  }
+ ]
+}

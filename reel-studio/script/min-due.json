@@ -1,0 +1,120 @@
+{
+ "title": "Credit Card Minimum Due ka Jaal",
+ "lang": "hi",
+ "lines": [
+  {
+   "id": "hook1",
+   "say": "क्रेडिट कार्ड के बिल पर लिखा वो मिनिमम ड्यू वाला बटन देखा है?",
+   "showAlign": "क्रेडिट कार्ड के बिल पर लिखा वो मिनिमम ड्यू वाला बटन देखा है?",
+   "show": "Credit card ke bill par likha woh \"Minimum Due\" wala button dekha hai?"
+  },
+  {
+   "id": "hook2",
+   "say": "बैंक ने इसे तुम्हारी मदद के लिए नहीं, तुम्हें कर्ज़ में फँसाने के लिए बनाया है।",
+   "showAlign": "बैंक ने इसे तुम्हारी मदद के लिए नहीं, तुम्हें कर्ज़ में फँसाने के लिए बनाया है।",
+   "show": "Bank ne ise tumhari madad ke liye nahi, tumhe karz mein phasaane ke liye banaya hai."
+  },
+  {
+   "id": "spend",
+   "say": "मान लो, तुमने कार्ड से पचास हज़ार की शॉपिंग की।",
+   "showAlign": "मान लो, तुमने कार्ड से पचास-हज़ार की शॉपिंग की।",
+   "show": "Maan lo, tumne card se ₹50,000 ki shopping ki."
+  },
+  {
+   "id": "bill",
+   "say": "बिल आया पचास हज़ार, लेकिन नीचे लिखा है—",
+   "showAlign": "बिल आया पचास-हज़ार, लेकिन नीचे लिखा है—",
+   "show": "Bill aaya ₹50,000, lekin neeche likha hai—"
+  },
+  {
+   "id": "min",
+   "say": "मिनिमम ड्यू, सिर्फ़ ढाई हज़ार रुपये!",
+   "showAlign": "मिनिमम ड्यू, सिर्फ़ ढाई-हज़ार-रुपये!",
+   "show": "Minimum Due, sirf ₹2,500!"
+  },
+  {
+   "id": "think",
+   "say": "तुमने सोचा, अभी ढाई हज़ार भर देता हूँ, बाकी अगले महीने।",
+   "showAlign": "तुमने सोचा, अभी ढाई-हज़ार भर देता हूँ, बाकी अगले महीने।",
+   "show": "Tumne socha, abhi ₹2,500 bhar deta hoon, baaki agle mahine."
+  },
+  {
+   "id": "late",
+   "say": "लेट फ़ीस तो बच गई...",
+   "showAlign": "लेट फ़ीस तो बच गई...",
+   "show": "Late fee toh bach gayi..."
+  },
+  {
+   "id": "game",
+   "say": "पर यहीं से बैंक का असली खेल शुरू होता है।",
+   "showAlign": "पर यहीं से बैंक का असली खेल शुरू होता है।",
+   "show": "Par yahin se bank ka asli khel shuru hota hai."
+  },
+  {
+   "id": "two",
+   "say": "सिर्फ़ मिनिमम ड्यू भरते ही दो खतरनाक चीज़ें होती हैं।",
+   "showAlign": "सिर्फ़ मिनिमम ड्यू भरते ही दो खतरनाक चीज़ें होती हैं।",
+   "show": "Sirf minimum due bharte hi do khatarnak cheezein hoti hain."
+  },
+  {
+   "id": "trap1",
+   "say": "नंबर एक— बचे हुए सैंतालीस हज़ार पाँच सौ पर बैंक महीने का साढ़े तीन परसेंट ब्याज लगाता है...",
+   "showAlign": "नंबर एक— बचे हुए सैंतालीस-हज़ार-पाँच-सौ पर बैंक महीने का साढ़े-तीन-परसेंट ब्याज लगाता है...",
+   "show": "Number 1— bache hue ₹47,500 par bank mahine ka 3.5% byaaj lagata hai..."
+  },
+  {
+   "id": "yearly",
+   "say": "यानी सालाना बयालीस परसेंट तक का ब्याज!",
+   "showAlign": "यानी सालाना बयालीस-परसेंट तक का ब्याज!",
+   "show": "Yaani saalana 42% tak ka byaaj!"
+  },
+  {
+   "id": "gst",
+   "say": "और उस ब्याज पर अठारह परसेंट जी-एस-टी अलग से।",
+   "showAlign": "और उस ब्याज पर अठारह-परसेंट जी-एस-टी अलग से।",
+   "show": "Aur us byaaj par 18% GST alag se."
+  },
+  {
+   "id": "trap2",
+   "say": "नंबर दो— तुम्हारा इंटरेस्ट-फ्री पीरियड उसी दिन खत्म!",
+   "showAlign": "नंबर दो— तुम्हारा इंटरेस्ट-फ्री पीरियड उसी दिन खत्म!",
+   "show": "Number 2— tumhara interest-free period usi din khatam!"
+  },
+  {
+   "id": "coffee",
+   "say": "अब अगले दिन सौ रुपये की कॉफ़ी भी लोगे, तो उस पर भी पहले ही दिन से ब्याज चलेगा।",
+   "showAlign": "अब अगले दिन सौ-रुपये की कॉफ़ी भी लोगे, तो उस पर भी पहले ही दिन से ब्याज चलेगा।",
+   "show": "Ab agle din ₹100 ki coffee bhi loge, toh us par bhi pehle hi din se byaaj chalega."
+  },
+  {
+   "id": "years",
+   "say": "अगर तुम हर महीने सिर्फ़ मिनिमम ड्यू भरते रहे, तो पचास हज़ार का ये बिल चुकाने में सालों लग जाएँगे...",
+   "showAlign": "अगर तुम हर महीने सिर्फ़ मिनिमम ड्यू भरते रहे, तो पचास-हज़ार का ये बिल चुकाने में सालों लग जाएँगे...",
+   "show": "Agar tum har mahine sirf minimum due bharte rahe, toh ₹50,000 ka yeh bill chukaane mein saalon lag jaayenge..."
+  },
+  {
+   "id": "extra",
+   "say": "और ब्याज में ही तुम बैंक को हज़ारों रुपये एक्स्ट्रा दे दोगे।",
+   "showAlign": "और ब्याज में ही तुम बैंक को हज़ारों रुपये एक्स्ट्रा दे दोगे।",
+   "show": "Aur byaaj mein hi tum bank ko hazaaron rupaye extra de doge."
+  },
+  {
+   "id": "whisper",
+   "say": "मिनिमम ड्यू कोई राहत नहीं, बैंक का सबसे बड़ा प्रॉफ़िट ट्रैप है।",
+   "showAlign": "मिनिमम ड्यू कोई राहत नहीं, बैंक का सबसे बड़ा प्रॉफ़िट ट्रैप है।",
+   "show": "Minimum due koi raahat nahi, bank ka sabse bada profit trap hai."
+  },
+  {
+   "id": "total",
+   "say": "इसलिए हमेशा टोटल ड्यू भरो,",
+   "showAlign": "इसलिए हमेशा टोटल ड्यू भरो,",
+   "show": "Isliye hamesha total due bharo,"
+  },
+  {
+   "id": "cta",
+   "say": "और ऐसे ही स्मार्ट फाइनेंस सच जानने के लिए अभी फ़ॉलो करो निक्स डॉट फाइनेंस को!",
+   "showAlign": "और ऐसे ही स्मार्ट फाइनेंस सच जानने के लिए अभी फ़ॉलो करो निक्स-डॉट-फाइनेंस को!",
+   "show": "Aur aise hi smart finance sach jaanne ke liye abhi follow karo @niks.finance ko!"
+  }
+ ]
+}
