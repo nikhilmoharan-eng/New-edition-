@@ -405,7 +405,7 @@ const Stamp: React.FC<{ t: number; at: number; text: string; x: number; y: numbe
   const u = p(t, at, 0.22, Easing.bezier(0.5, 0, 0.75, 0));
   const s = lerp(2.4, 1, u) + 0.06 * Math.sin(p(t, at + 0.22, 0.3) * Math.PI);
   return (
-    <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${s})`, opacity: Math.min(1, u * 2), padding: "8px 34px", border: `9px solid ${col}`, borderRadius: 22, fontFamily: BEB, fontSize: 150, lineHeight: 1, color: col, letterSpacing: "0.04em", boxShadow: `0 0 40px rgba(248,113,113,0.45), inset 0 0 30px rgba(248,113,113,0.25)`, background: "rgba(255,255,255,0.35)" }}>
+    <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${s})`, opacity: Math.min(1, u * 2), padding: "8px 34px", border: `9px solid ${col}`, borderRadius: 22, fontFamily: BEB, fontSize: 150, lineHeight: 1, color: col, letterSpacing: "0.04em", boxShadow: `0 20px 50px rgba(248,113,113,0.45), inset 0 0 30px rgba(248,113,113,0.18)`, background: "rgba(255,255,255,0.94)" }}>
       {text}
     </div>
   );
@@ -634,10 +634,10 @@ const SpeechBubble: React.FC<{ t: number; at: number; until: number; x: number; 
       <g transform={`translate(${x + W / 2} ${y + H}) scale(${u}) translate(${-(x + W / 2)} ${-(y + H)})`} filter="url(#bubSh)">
         <path d={`M${x + W / 2 - 40} ${y + H - 4} L${tail[0]} ${tail[1]} L${x + W / 2 + 20} ${y + H - 4} Z`} fill="#FFFDF7" />
         <rect x={x} y={y} width={W} height={H} rx={40} fill="#FFFDF7" />
-        <text x={x + W / 2} y={y + 66} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={44} fill={C.ink} letterSpacing="-1">
+        <text x={x + W / 2} y={y + 66} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={C.ink} letterSpacing="-1">
           0% EMI le lo,
         </text>
-        <text x={x + W / 2} y={y + 120} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={44} fill={C.blue} letterSpacing="-1">
+        <text x={x + W / 2} y={y + 120} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={50} fill={C.blue} letterSpacing="-1">
           ₹0 Extra!
         </text>
       </g>
@@ -652,10 +652,10 @@ const SceneStore: React.FC<{ t: number }> = ({ t }) => {
     [K.pitch - 0.1, 1.09, 540, 990, 2],
     [K.pitch + 0.9, 1.4, 560, 930, 8],
     [K.zero - 0.1, 1.4, 560, 930, 8],
-    [K.zero + 0.8, 1.42, 470, 1060, 8],
-    [K.extra + 1.4, 1.48, 480, 1060, 8],
+    [K.zero + 0.8, 1.42, 540, 1060, 8],
+    [K.extra + 1.4, 1.46, 540, 1060, 8],
   ]);
-  const r = rack(t, [[K.sarc - 0.05, K.sarc + 2]]);
+  const r = rack(t, [[K.sarc - 0.3, K.sarc + 2]]);
   const mouth = toScreen(cam, 541, 905);
   const sign = toScreen(cam, 325, 1000);
   const zeroPop = sp(t, K.extra, { damping: 11 });
@@ -718,7 +718,7 @@ const SceneStore: React.FC<{ t: number }> = ({ t }) => {
         </svg>
       </AbsoluteFill>
       <div style={{ ...focusStyle(r, 20, 0.75), position: "absolute", inset: 0 }}>
-        <SpeechBubble t={t} at={K.bubble + 0.05} until={K.zero - 0.05} x={300} y={470} w={480} tail={[mouth[0], mouth[1] - 20]} />
+        <SpeechBubble t={t} at={K.bubble + 0.05} until={K.zero - 0.05} x={60} y={440} w={540} tail={[mouth[0] - 105, mouth[1] - 80]} />
         {t > K.extra && (
           <div style={{ position: "absolute", left: sign[0] - 10, top: sign[1] - 175, transform: `translate(-50%,0) scale(${zeroPop}) rotate(-6deg)`, padding: "14px 30px", borderRadius: 24, background: C.blue, color: "#fff", fontFamily: BEB, fontSize: 92, lineHeight: 1, boxShadow: "0 24px 60px rgba(26,75,255,0.45)", whiteSpace: "nowrap" }}>
             “₹0 EXTRA!”
@@ -734,9 +734,9 @@ const SceneFlip: React.FC<{ t: number }> = ({ t }) => {
   const enter = p(t, K.sarc - 0.15, 1.6);
   const flip = p(t, K.flip, 0.75, INOUT);
   const tilt = p(t, K.flip + 0.6, 1.0);
-  const s = lerp(1.8, 1, enter) * (1 - 0.08 * tilt);
+  const s = lerp(1.4, 1, enter) * (1 - 0.08 * tilt);
   const darkOp = p(t, FLIP_MID - 0.12, 0.28, INOUT);
-  const out = p(t, K.trap1 - 0.3, 0.45, INOUT);
+  const out = p(t, K.trap1 - 0.5, 0.35, INOUT);
   return (
     <AbsoluteFill>
       <LightMesh t={t} />
@@ -815,7 +815,7 @@ const Toggle: React.FC<{ on: number }> = ({ on }) => (
 
 const SceneTrap1: React.FC<{ t: number }> = ({ t }) => {
   const a = K.trap1;
-  const cardIn = (d: number) => sp(t, a + 0.35 + d, { damping: 15 });
+  const cardIn = (d: number) => sp(t, a - 0.1 + d, { damping: 15 });
   const L = cardIn(0);
   const R = cardIn(0.15);
   const strike = p(t, K.strike, 0.45);
@@ -951,8 +951,8 @@ const SceneTrap2: React.FC<{ t: number }> = ({ t }) => {
   const lineU = p(t, K.seedha, 0.6);
   const wallet = sp(t, K.jeb, { damping: 11 });
   const total = p(t, K.jeb + 0.95, 0.4);
-  const s = 1 + 0.35 * zoom;
-  const fy = lerp(940, 790, zoom);
+  const s = 1 + 0.2 * zoom;
+  const fy = lerp(940, 820, zoom);
   return (
     <AbsoluteFill>
       <DarkBG t={t} />
@@ -994,7 +994,7 @@ const SceneTrap2: React.FC<{ t: number }> = ({ t }) => {
               <Row t={t} at={K.gst + 0.15} top={388} label="18% GST on interest" sub="you pay this" amt="+₹477" red />
               <Row t={t} at={K.gst + 0.6} top={512} label="Processing fee + GST" sub="you pay this" amt="+₹235" red />
               <div style={{ position: "absolute", left: 36, right: 36, top: 650, height: 1, background: "rgba(255,255,255,0.16)" }} />
-              <div style={{ position: "absolute", left: 36, right: 36, top: 676, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: Math.max(p(t, K.row2 + 0.6, 0.4) * (1 - total), 0) }}>
+              <div style={{ position: "absolute", left: 36, right: 36, top: 676, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: Math.max(p(t, K.row2 + 0.6, 0.4) * (1 - total) * (1 - zoom), 0) }}>
                 <div style={{ fontWeight: 800, fontSize: 30, color: C.sub }}>Shown to you</div>
                 <div style={{ fontWeight: 800, fontSize: 52, color: C.emerald }}>₹60,000 ✓</div>
               </div>
@@ -1297,7 +1297,7 @@ const Grain: React.FC<{ f: number }> = ({ f }) => (
 const SCENES: [number, number, React.FC<{ t: number }>][] = [
   [0, K.store + 0.15, SceneHook],
   [K.store - 0.12, K.sarc + 1.2, SceneStore],
-  [K.sarc - 0.2, K.trap1 + 0.2, SceneFlip],
+  [K.sarc - 0.02, K.trap1 + 0.05, SceneFlip],
   [K.trap1 - 0.15, K.trap2 + 0.25, SceneTrap1],
   [K.trap2 - 0.15, K.free + 0.25, SceneTrap2],
   [K.free - 0.15, WIPE + 0.8, SceneDamage],
