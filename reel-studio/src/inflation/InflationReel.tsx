@@ -133,6 +133,8 @@ type RGBA = [number, number, number, number];
 const mixC = (a: RGBA, b: RGBA, u: number) =>
   `rgba(${Math.round(lerp(a[0], b[0], u))},${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))},${lerp(a[3], b[3], u).toFixed(3)})`;
 const CLICK = K.follow + 0.45;
+/** first frame of the data stage — its note replaces the story note on exactly this frame (hard cut, no fade) */
+const DATA_START = K.game - 0.02;
 
 /* ===================================================================== BACKGROUNDS + GLASS */
 const WarmBG: React.FC<{ t: number }> = ({ t }) => (
@@ -1043,7 +1045,7 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ position: "absolute", left: NOTE_BIG.x, top: NOTE_BIG.y, transform: `translateY(${(1 - noteU) * 120}px) scale(${0.7 + 0.3 * noteU})`, opacity: Math.min(1, noteU * 1.5) }}>
           {/* from the data stage's first frame its identical note sits exactly on top — stop drawing this one so the
               see-through right half is never stacked twice (it would turn visibly more solid for a moment) */}
-          {t < K.game - 0.02 ? <Note w={NOTE_BIG.w} h={NOTE_BIG.h} split={splitU} dimRight={p(t, K.aadhi, 0.5)} /> : <div style={{ width: NOTE_BIG.w, height: NOTE_BIG.h }} />}
+          {t < DATA_START ? <Note w={NOTE_BIG.w} h={NOTE_BIG.h} split={splitU} dimRight={p(t, K.aadhi, 0.5)} /> : <div style={{ width: NOTE_BIG.w, height: NOTE_BIG.h }} />}
           <div style={{ position: "absolute", left: NOTE_BIG.w * 0.55, top: NOTE_BIG.h + 26, transform: `scale(${0.7 + 0.3 * sp(t, K.aadhi + 0.3)})`, opacity: p(t, K.aadhi + 0.3, 0.2) }}>
             <Pill col={C.crimson} solid style={{ fontSize: 30 }}>
               50% POWER LOST
@@ -1555,7 +1557,7 @@ const SCENES: [number, number, React.FC<{ t: number }>, number][] = [
   [0, K.past + 0.3, SceneHook, 0.3],
   [K.past - 0.28, WHIP + WHIP_D + 0.05, SceneSplit, 0.3],
   [WHIP, K.game + 0.5, SceneTalk, 0.01], // enters by whip-pan, not a crossfade
-  [K.game - 0.02, WIPE + 0.8, SceneData, 0.01],
+  [DATA_START, WIPE + 0.8, SceneData, 0.01],
   [WIPE, 999, SceneOutro, 0.01],
 ];
 
@@ -1645,8 +1647,10 @@ export const InflationReel: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#F4F2EE" }}>
       {SCENES.filter(([a, b]) => t >= a && t < b).map(([a, b, S, fi], i) => (
-        // cross-dissolves ease in-out: an ease-out fade does ~70 % of the change in 3 frames and reads as a cut
-        <AbsoluteFill key={a} style={{ opacity: i === 0 ? 1 : Math.min(p(t, a, fi, INOUT), 1 - p(t, b - 0.01, 0.01, INOUT)) }}>
+        // cross-dissolves ease in-out (an ease-out fade does ~70 % of the change in 3 frames and reads as a cut);
+        // a scene marked as a cut (fi ≤ 0.02) is fully opaque from its first frame — a sub-frame fade would leave one
+        // frame where it is almost invisible
+        <AbsoluteFill key={a} style={{ opacity: i === 0 || fi <= 0.02 ? 1 : Math.min(p(t, a, fi, INOUT), 1 - p(t, b - 0.01, 0.01, INOUT)) }}>
           <S t={t} />
         </AbsoluteFill>
       ))}
