@@ -57,8 +57,8 @@ const p = (t: number, a: number, d = 0.5, e = E) => interpolate(t, [a, a + d], [
 const sp = (t: number, a: number, cfg: Partial<{ damping: number; stiffness: number; mass: number }> = {}) =>
   t < a ? 0 : spring({ frame: (t - a) * FPS, fps: FPS, config: { damping: 14, stiffness: 160, mass: 0.9, ...cfg } });
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
-const win = (t: number, a: number, b: number, fi = 0.3, fo = 0.3) => Math.min(p(t, a, fi), 1 - p(t, b - fo, fo, INOUT));
-const rack = (t: number, wins: [number, number][]) => Math.max(0, ...wins.map(([a, b]) => Math.min(p(t, a, 0.3), 1 - p(t, b, 0.35, INOUT))));
+/** focus pulls ease in AND out (an ease-out pull snaps most of the blur in 3 frames) */
+const rack = (t: number, wins: [number, number][]) => Math.max(0, ...wins.map(([a, b]) => Math.min(p(t, a, 0.4, INOUT), 1 - p(t, b, 0.35, INOUT))));
 const focus = (r: number, blur = 14, bright = 0.7): React.CSSProperties => (r < 0.005 ? {} : { filter: `blur(${blur * r}px) brightness(${1 - (1 - bright) * r})` });
 const inr = (v: number) => "₹" + Math.round(v).toLocaleString("en-IN");
 /** is the speaker mid-word? → talking mouth */
@@ -106,6 +106,7 @@ const K = {
   l4k: w("lose", 6),
   emerg: st("emerg"),
   badh: w("emerg", 3),
+  nahi: w("emerg", 6),
   emW: w("emerg", 8),
   beat: st("beat"),
   guide: st("guide"),
@@ -121,7 +122,16 @@ const WIPE = K.beat - 0.25;
 const WHIP = w("ask", 2) - 0.15;
 const WHIP_D = 0.42;
 const whipU = (t: number) => p(t, WHIP, WHIP_D, Easing.bezier(0.7, 0, 0.2, 1));
-const isDark = (t: number) => t >= FLIP && t < WIPE + 0.3;
+/** story → data: the lights go down over 0.5 s from "Yahi" (background, captions and progress bar together) */
+const darkIn = (t: number) => p(t, K.game, 0.5, INOUT);
+/** data → outro: a soft-edged wipe rises from the bottom; wipeEdge is the screen y of the middle of its feather */
+const WIPE_FEATHER = 90;
+const wipeEdge = (t: number) => lerp(1920 + WIPE_FEATHER, -WIPE_FEATHER, p(t, WIPE, 0.6, Easing.bezier(0.7, 0, 0.2, 1)));
+/** 0 = light UI, 1 = dark UI — always matches the background right behind the captions (y ≈ 1540–1720) */
+const uiDark = (t: number) => (t < WIPE ? darkIn(t) : interpolate(wipeEdge(t), [1540, 1720], [0, 1], clamp));
+type RGBA = [number, number, number, number];
+const mixC = (a: RGBA, b: RGBA, u: number) =>
+  `rgba(${Math.round(lerp(a[0], b[0], u))},${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))},${lerp(a[3], b[3], u).toFixed(3)})`;
 const CLICK = K.follow + 0.45;
 
 /* ===================================================================== BACKGROUNDS + GLASS */
@@ -520,7 +530,9 @@ const CHUNKS: Chunk[] = (() => {
 const Captions: React.FC<{ t: number }> = ({ t }) => {
   const c = CHUNKS.find((x) => t >= x.start - 0.04 && t < x.end);
   if (!c) return null;
-  const dark = isDark(t);
+  // the pill follows the background change behind it; the text swaps colour at the midpoint
+  const m = uiDark(t);
+  const dark = m >= 0.5;
   const pop = sp(t, c.start - 0.04, { damping: 13, stiffness: 260, mass: 0.7 });
   return (
     <div style={{ position: "absolute", left: 40, width: 1000, top: 1528, height: 200, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -528,9 +540,9 @@ const Captions: React.FC<{ t: number }> = ({ t }) => {
         style={{
           padding: "18px 34px",
           borderRadius: 30,
-          background: dark ? "rgba(3,6,20,0.72)" : "rgba(255,255,255,0.86)",
-          border: dark ? "1px solid rgba(255,255,255,0.16)" : "1px solid rgba(20,26,46,0.06)",
-          boxShadow: dark ? "0 20px 50px rgba(0,0,0,0.45)" : "0 20px 50px rgba(80,60,20,0.16)",
+          background: mixC([255, 255, 255, 0.86], [3, 6, 20, 0.72], m),
+          border: `1px solid ${mixC([20, 26, 46, 0.06], [255, 255, 255, 0.16], m)}`,
+          boxShadow: `0 20px 50px ${mixC([80, 60, 20, 0.16], [0, 0, 0, 0.45], m)}`,
           backdropFilter: "blur(14px)",
           transform: `scale(${0.86 + 0.14 * pop}) translateY(${(1 - pop) * 18}px)`,
           fontFamily: SANS,
@@ -558,11 +570,13 @@ const Captions: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const Progress: React.FC<{ t: number }> = ({ t }) => {
-  const dark = isDark(t);
+  const m = uiDark(t);
   const u = Math.min(1, t / T.duration);
   return (
-    <div style={{ position: "absolute", left: 140, top: 1758, width: 800, height: 8, borderRadius: 4, background: dark ? "rgba(255,255,255,0.12)" : "rgba(20,26,46,0.10)" }}>
-      <div style={{ width: `${u * 100}%`, height: "100%", borderRadius: 4, background: dark ? `linear-gradient(90deg, ${C.emerald}, ${C.gold}, ${C.coral})` : `linear-gradient(90deg, ${C.gold}, #E07A2C)` }} />
+    <div style={{ position: "absolute", left: 140, top: 1758, width: 800, height: 8, borderRadius: 4, background: mixC([20, 26, 46, 0.1], [255, 255, 255, 0.12], m) }}>
+      <div style={{ position: "relative", width: `${u * 100}%`, height: "100%", borderRadius: 4, overflow: "hidden", background: `linear-gradient(90deg, ${C.gold}, #E07A2C)` }}>
+        {m > 0.001 && <div style={{ position: "absolute", inset: 0, opacity: m, background: `linear-gradient(90deg, ${C.emerald}, ${C.gold}, ${C.coral})` }} />}
+      </div>
     </div>
   );
 };
@@ -879,11 +893,14 @@ const SceneSplit: React.FC<{ t: number }> = ({ t }) => {
   const back = p(t, K.five + 0.55, 0.6, INOUT);
   const leftX = 45 + CW / 2;
   const rightX = 565 + CW / 2;
-  const z = lerp(1.2, 1, back);
+  // a slow 2.5 % push-in keeps the long card holds alive (≈ 2.8 s with no new element on the left card)
+  const push = p(t, K.past - 0.3, K.five + 0.55 - (K.past - 0.3), INOUT);
+  const z = lerp(1.2 * (1 + 0.025 * push), 1, back);
   const cx = lerp(lerp(leftX, rightX, whip), 540, back);
   const blurWhip = Math.sin(whip * Math.PI) * 14;
-  // Nikhil rises into frame from below the stage (fully opaque), then shrugs on "Maine poochha"
-  const rise = p(t, K.five + 1.0, 0.45, E);
+  // Nikhil rises into frame from below the stage (fully opaque), then shrugs on "Maine poochha".
+  // A spring from rest: accelerates up, ~4 % overshoot, settles — an ease-out covered 720 px in ~5 frames.
+  const rise = sp(t, K.five + 1.0, { damping: 16, stiffness: 140 });
   const r = rack(t, [[K.five + 1.0, 99]]);
   const shrug = p(t, K.five + 1.25, 0.35, POPE);
   // whip-pan out to the left into the two-shot
@@ -942,8 +959,9 @@ const NOTE_BIG = { x: 240, y: 960, w: 600, h: 280 };
 const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
   const askTalk = talking(t, ["ask"]);
   const bhTalk = talking(t, ["power"]);
-  const laughU = p(t, K.laugh - 0.05, 0.25) * (1 - p(t, K.power - 0.1, 0.35));
-  const finger = p(t, K.power + 0.6, 0.45, POPE) * (1 - p(t, K.truth - 0.2, 0.4));
+  // limbs ease in-out (ease-out moves snap ~70 % of the way in 3 frames)
+  const laughU = p(t, K.laugh - 0.08, 0.32, INOUT) * (1 - p(t, K.power - 0.1, 0.35, INOUT));
+  const finger = p(t, K.power + 0.6, 0.45, POPE) * (1 - p(t, K.truth - 0.2, 0.4, INOUT));
   const splitU = p(t, K.taakat, 0.6);
   // rack focus: Nikhil sharp while he asks, Bhaiya sharp while he answers, both soft behind the note
   const rN = Math.max(rack(t, [[K.laugh - 0.1, 99]]), 0);
@@ -951,7 +969,10 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
   const noteU = p(t, K.taakat - 0.15, 0.5);
   const dolly = 1 + 0.04 * p(t, K.ask, 9, INOUT);
   const bounce = laughU > 0.01 ? -Math.abs(Math.sin(t * 13)) * 9 * laughU : 0;
-  const holdUp = p(t, K.askNote - 0.5, 0.45, POPE) * (1 - p(t, K.laugh + 0.1, 0.5));
+  const holdUp = p(t, K.askNote - 0.5, 0.45, POPE) * (1 - p(t, K.laugh + 0.1, 0.5, INOUT));
+  // the note fades + grows out of the fist as the arm comes up (and back as it goes down) — never pops in
+  const noteIn = Math.min(1, holdUp * 2.2);
+  const noteS = 0.7 + 0.3 * noteIn;
   const nk: CharPose = {
     breathe: nikBreath(t),
     head: nikDrift(t) + 3,
@@ -963,7 +984,7 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
     open: talkOpen(t, askTalk),
     smile: t > K.laugh + 0.3 ? 0.3 : 0,
     // the fist grips the note's lower-left corner (note drawn under the fist)
-    aF: { sh: lerp(-4, -58, holdUp), el: lerp(6, -64, holdUp), hand: "fist", hr: 0, item: holdUp > 0.02 ? <g transform="translate(-20,-50)" opacity={t > K.laugh ? Math.min(1, holdUp * 1.6) : 1}><foreignObject x={0} y={0} width={120} height={58}><div style={{ transform: "scale(0.2)", transformOrigin: "0 0" }}><Note w={600} h={290} /></div></foreignObject></g> : undefined },
+    aF: { sh: lerp(-4, -58, holdUp), el: lerp(6, -64, holdUp), hand: "fist", hr: 0, item: holdUp > 0.01 ? <g transform={`translate(${-20 * noteS},${-50 * noteS}) scale(${noteS})`} opacity={noteIn}><foreignObject x={0} y={0} width={120} height={58}><div style={{ transform: "scale(0.2)", transformOrigin: "0 0" }}><Note w={600} h={290} /></div></foreignObject></g> : undefined },
   };
   // laughing: both hands come up to hold the belly
   const bh: CharPose = {
@@ -981,8 +1002,10 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
     aB: { sh: lerp(10, 18, laughU), el: lerp(-40, -70, laughU), hand: "open" },
     aF: { sh: lerp(lerp(-12, -18, laughU), -150, finger), el: lerp(lerp(40, 70, laughU), 22, finger), hand: finger > 0.3 ? "point" : "open", hr: finger > 0.3 ? 0 : null },
   };
-  const bubN = sp(t, WHIP + 0.38) * (1 - p(t, K.laugh + 0.2, 0.3));
-  const bubB = sp(t, K.power + 0.05) * (1 - p(t, K.truth - 0.1, 0.3));
+  const bubNOut = p(t, K.laugh + 0.2, 0.32, INOUT);
+  const bubBOut = p(t, K.truth - 0.1, 0.32, INOUT);
+  const bubN = sp(t, WHIP + 0.38) * (1 - bubNOut);
+  const bubB = sp(t, K.power + 0.05) * (1 - bubBOut);
   const wu = whipU(t);
   return (
     <AbsoluteFill style={{ ...stageMask, transform: `translateX(${1080 * (1 - wu)}px)`, filter: wu > 0.02 && wu < 0.98 ? `blur(${Math.sin(wu * Math.PI) * 16}px)` : undefined }}>
@@ -1001,14 +1024,14 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
           <Nikhil x={300} y={1470} s={1.32} id="nk3" pose={nk} />
         </AbsoluteFill>
       </AbsoluteFill>
-      <Bubble x={40} y={430} w={600} h={190} tail={[330, 690]} u={bubN} out={p(t, K.laugh + 0.2, 0.3)}>
+      <Bubble x={40} y={430} w={600} h={190} tail={[330, 690]} u={bubN} out={bubNOut}>
         <div style={{ fontFamily: DEV, fontWeight: 800, fontSize: 50, lineHeight: 1.25, color: C.ink }}>
           नोट वही ₹100,
           <br />
           समोसे <span style={{ color: C.crimson }}>आधे</span> क्यों?
         </div>
       </Bubble>
-      <Bubble x={420} y={430} w={620} h={190} tail={[700, 650]} u={bubB} out={p(t, K.truth - 0.1, 0.3)}>
+      <Bubble x={420} y={430} w={620} h={190} tail={[700, 650]} u={bubB} out={bubBOut}>
         <div style={{ fontFamily: DEV, fontWeight: 800, fontSize: 50, lineHeight: 1.25, color: C.ink }}>
           नोट वही है —
           <br />
@@ -1121,7 +1144,7 @@ const SafeLock: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const SceneData: React.FC<{ t: number }> = ({ t }) => {
-  const bgIn = p(t, K.game, 0.4);
+  const bgIn = darkIn(t);
   // bank card: note (light) → flip → centre → shrink-left beside the PiP
   const flip = p(t, K.game + 0.1, 0.8, INOUT);
   const toTop = p(t, K.lakh - 0.25, 0.6, INOUT);
@@ -1139,7 +1162,7 @@ const SceneData: React.FC<{ t: number }> = ({ t }) => {
   const drift = 0.96 + 0.06 * p(t, K.emerg, WIPE - K.emerg, INOUT);
   // chart vs ledger rack
   const chartIn = p(t, K.lakh + 0.35, 0.6);
-  const ledger = p(t, K.gave - 0.1, 0.5);
+  const ledger = p(t, K.gave - 0.1, 0.55, INOUT);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ opacity: bgIn }}>
@@ -1297,12 +1320,23 @@ const Ledger: React.FC<{ t: number; u: number }> = ({ t, u }) => {
 const Whisper: React.FC<{ t: number; u: number; drift: number }> = ({ t, u, drift }) => {
   const shield = sp(t, K.emerg + 0.1, { damping: 12, stiffness: 150 });
   const l1 = p(t, K.emerg + 0.3, 0.5);
+  // "…badhaane ke liye" shows the claim plainly; "nahi," crosses it out (line draws across, ✗ draws in)
   const l2 = p(t, K.badh - 0.05, 0.5);
+  const strike = p(t, K.nahi - 0.04, 0.34, INOUT);
   const l3 = p(t, K.emW - 0.05, 0.6);
-  const mark = (ok: boolean, size: number) => (
-    <svg width={size} height={size} viewBox="-20 -20 40 40" style={{ flexShrink: 0 }}>
-      <circle r={18} fill={ok ? "rgba(245,185,66,0.18)" : "rgba(248,113,113,0.16)"} stroke={ok ? C.gold : C.coral} strokeWidth={3} />
-      {ok ? <path d="M-9,1 L-3,7 L9,-6" fill="none" stroke={C.gold} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" /> : <path d="M-7,-7 L7,7 M7,-7 L-7,7" stroke={C.coral} strokeWidth={4.5} strokeLinecap="round" />}
+  const mark = (ok: boolean, size: number, k = 1) => (
+    <svg width={size} height={size} viewBox="-20 -20 40 40" style={{ flexShrink: 0, overflow: "visible", transform: `scale(${1 + 0.22 * Math.sin(Math.min(1, k) * Math.PI) * (ok ? 0 : 1)})` }}>
+      <circle r={18} fill={ok ? "rgba(245,185,66,0.18)" : mixC([245, 247, 255, 0.06], [248, 113, 113, 0.16], k)} stroke={ok ? C.gold : mixC([245, 247, 255, 0.45], [248, 113, 113, 1], k)} strokeWidth={3} />
+      {ok ? (
+        <path d="M-9,1 L-3,7 L9,-6" fill="none" stroke={C.gold} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        k > 0.001 && (
+          <>
+            <path d="M-7,-7 L7,7" stroke={C.coral} strokeWidth={4.5} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - Math.min(1, k * 1.6)} />
+            <path d="M7,-7 L-7,7" stroke={C.coral} strokeWidth={4.5} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - Math.max(0, Math.min(1, k * 1.6 - 0.6))} />
+          </>
+        )
+      )}
     </svg>
   );
   return (
@@ -1326,9 +1360,12 @@ const Whisper: React.FC<{ t: number; u: number; drift: number }> = ({ t, u, drif
         </div>
         <div style={{ position: "absolute", left: 40, width: 1000, top: 816, display: "flex", flexDirection: "column", alignItems: "center", fontFamily: SANS, fontWeight: 800, letterSpacing: "-0.02em" }}>
           <div style={{ fontSize: 68, color: C.white, opacity: l1, transform: `translateY(${(1 - l1) * 30}px)` }}>Savings Account</div>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 22, fontSize: 48, color: C.coral, opacity: l2, transform: `translateY(${(1 - l2) * 30}px)` }}>
-            {mark(false, 54)}
-            <span style={{ textDecoration: "line-through", textDecorationThickness: "4px" }}>For Growing Wealth</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 22, fontSize: 48, color: mixC([245, 247, 255, 0.9], [248, 113, 113, 1], strike), opacity: l2, transform: `translateY(${(1 - l2) * 30}px)` }}>
+            {mark(false, 54, strike)}
+            <span style={{ position: "relative", display: "inline-block" }}>
+              For Growing Wealth
+              {strike > 0.001 && <span style={{ position: "absolute", left: -6, top: "54%", height: 5, width: `calc((100% + 12px) * ${strike.toFixed(4)})`, marginTop: -2.5, borderRadius: 3, background: C.coral }} />}
+            </span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 20, fontSize: 74, color: C.gold, opacity: l3, transform: `translateY(${(1 - l3) * 30}px) scale(${0.92 + 0.08 * sp(t, K.emW - 0.05)})`, filter: "drop-shadow(0 0 24px rgba(245,185,66,0.35))" }}>
             {mark(true, 76)}
@@ -1429,7 +1466,9 @@ const Floor: React.FC<{ t: number; op: number }> = ({ t, op }) => {
 const PROF = { x: 140, y: 1000, w: 800, h: 420 };
 const FOLLOW_BTN = { x: 210, y: 296, w: 380, h: 96 }; // inside the profile card
 const SceneOutro: React.FC<{ t: number }> = ({ t }) => {
-  const wipe = p(t, WIPE, 0.6, Easing.bezier(0.7, 0, 0.2, 1));
+  // soft-edged wipe (a 180 px feather instead of a hard clip line)
+  const edge = wipeEdge(t);
+  const wipeMask = edge > -WIPE_FEATHER + 0.5 ? `linear-gradient(to bottom, transparent ${(edge - WIPE_FEATHER).toFixed(1)}px, black ${(edge + WIPE_FEATHER).toFixed(1)}px)` : undefined;
   const bookU = sp(t, K.beat + 0.15, { damping: 13, stiffness: 120 });
   const fl = Math.sin(t * 1.6) * 14;
   const barU = sp(t, K.comment - 0.2);
@@ -1446,10 +1485,11 @@ const SceneOutro: React.FC<{ t: number }> = ({ t }) => {
   const curX = lerp(1000, btnX, curIn);
   const curY = lerp(1500, btnY, curIn);
   return (
-    <AbsoluteFill style={{ clipPath: `inset(${(1 - wipe) * 100}% 0 0 0)` }}>
+    <AbsoluteFill style={wipeMask ? { maskImage: wipeMask, WebkitMaskImage: wipeMask } : undefined}>
       <WarmBG t={t} />
       <Floor t={t} op={p(t, K.beat, 0.6)} />
-      <AbsoluteFill style={{ ...stageMask, ...focus(r, 14, 0.85) }}>
+      {/* soft focus only: the book stays readable behind the profile card on the end frame */}
+      <AbsoluteFill style={{ ...stageMask, ...focus(r, 8, 0.9) }}>
         {/* book */}
         <div style={{ position: "absolute", left: 540 - 180, top: 470 + fl + (1 - bookU) * 300, opacity: Math.min(1, bookU * 1.5), transform: `scale(${0.85 + 0.15 * bookU})` }}>
           <Book t={t} />
@@ -1584,7 +1624,7 @@ const SFX: [number, string, number, number?][] = [
   [K.l4k + 0.5, "lowhit", 0.55],
   [K.emerg - 0.05, "subdrop", 0.6],
   [K.emerg + 0.1, "swell", 0.3],
-  [K.badh, "thump", 0.4],
+  [K.nahi - 0.02, "thump", 0.4],
   [K.emW, "chime", 0.35],
   [WIPE, "whoosh", 0.45],
   [WIPE + 0.1, "swell", 0.35],
@@ -1603,14 +1643,15 @@ export const InflationReel: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#F4F2EE" }}>
       {SCENES.filter(([a, b]) => t >= a && t < b).map(([a, b, S, fi], i) => (
-        <AbsoluteFill key={a} style={{ opacity: i === 0 ? 1 : win(t, a, b, fi, 0.01) }}>
+        // cross-dissolves ease in-out: an ease-out fade does ~70 % of the change in 3 frames and reads as a cut
+        <AbsoluteFill key={a} style={{ opacity: i === 0 ? 1 : Math.min(p(t, a, fi, INOUT), 1 - p(t, b - 0.01, 0.01, INOUT)) }}>
           <S t={t} />
         </AbsoluteFill>
       ))}
       <TopZone t={t} />
       <Captions t={t} />
       <Progress t={t} />
-      <Grain f={f} dark={isDark(t)} />
+      <Grain f={f} dark={uiDark(t) >= 0.5} />
       <Audio src={staticFile("inflation/vo.mp3")} />
       <Audio
         src={staticFile("inflation/music.wav")}
