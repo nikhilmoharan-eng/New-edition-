@@ -11,6 +11,7 @@ import { LiquidityReel, LIQ_SEC } from "./liquidity/LiquidityReel";
 import { NoCostEmiReel, EMI_SEC } from "./emi/NoCostEmiReel";
 import { EmiCover } from "./emi/EmiCover";
 import { MinDueReel, MIN_DUE_SEC } from "./cc/MinDueReel";
+import { InflationReel, INFLATION_SEC } from "./inflation/InflationReel";
 import { Ep1Board, Ep1BoardSheet } from "./storyboard/Ep1Board";
 import { Ep1Motion, EP1M_FPS, EP1M_SEC } from "./storyboard/Ep1Motion";
 import { Ep1Vertical, EP1V_SEC } from "./storyboard/Ep1Vertical";
@@ -45,6 +46,9 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="MsftHi16x9" component={MSFT_HI.Reel} width={1920} height={1080} fps={30} durationInFrames={MSFT_HI.totalFrames} />
       {/* reference "house" style: fast noun-cut hook, centred captions, yellow-marker press inserts */}
       <Composition id="MsftHiHouse16x9" component={MSFT_HI_HOUSE.Reel} width={1920} height={1080} fps={30} durationInFrames={MSFT_HI_HOUSE.totalFrames} />
+    </Folder>
+    <Folder name="Inflation-Samosa">
+      <Composition id="Inflation9x16" component={InflationReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(INFLATION_SEC * 60)} />
     </Folder>
     <Folder name="Min-Due">
       <Composition id="MinDue9x16" component={MinDueReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(MIN_DUE_SEC * 60)} />

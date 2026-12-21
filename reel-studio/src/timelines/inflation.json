@@ -1,0 +1,1218 @@
+{
+ "title": "Inflation vs Savings (Samosa Stall)",
+ "duration": 68.989,
+ "lines": [
+  {
+   "id": "hook1",
+   "show": "Mujhe inflation ek samose wale bhaiya ne samjhaya tha,",
+   "start": 0.0,
+   "end": 2.722,
+   "words": [
+    {
+     "text": "Mujhe",
+     "start": 0.025,
+     "end": 0.316
+    },
+    {
+     "text": "inflation",
+     "start": 0.328,
+     "end": 0.852
+    },
+    {
+     "text": "ek",
+     "start": 0.795,
+     "end": 1.005
+    },
+    {
+     "text": "samose",
+     "start": 0.97,
+     "end": 1.39
+    },
+    {
+     "text": "wale",
+     "start": 1.39,
+     "end": 1.67
+    },
+    {
+     "text": "bhaiya",
+     "start": 1.69,
+     "end": 1.99
+    },
+    {
+     "text": "ne",
+     "start": 1.95,
+     "end": 2.09
+    },
+    {
+     "text": "samjhaya",
+     "start": 2.05,
+     "end": 2.49
+    },
+    {
+     "text": "tha,",
+     "start": 2.562,
+     "end": 2.702
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "show": "aur agle 60 second mein main tumhe bhi samjha doonga.",
+   "start": 2.725,
+   "end": 5.318,
+   "words": [
+    {
+     "text": "aur",
+     "start": 2.785,
+     "end": 3.025
+    },
+    {
+     "text": "agle",
+     "start": 2.973,
+     "end": 3.247
+    },
+    {
+     "text": "60",
+     "start": 3.187,
+     "end": 3.472
+    },
+    {
+     "text": "second",
+     "start": 3.477,
+     "end": 3.89
+    },
+    {
+     "text": "mein",
+     "start": 3.91,
+     "end": 4.05
+    },
+    {
+     "text": "main",
+     "start": 4.15,
+     "end": 4.29
+    },
+    {
+     "text": "tumhe",
+     "start": 4.28,
+     "end": 4.58
+    },
+    {
+     "text": "bhi",
+     "start": 4.54,
+     "end": 4.68
+    },
+    {
+     "text": "samjha",
+     "start": 4.662,
+     "end": 5.05
+    },
+    {
+     "text": "doonga.",
+     "start": 5.034,
+     "end": 5.298
+    }
+   ]
+  },
+  {
+   "id": "past",
+   "show": "5 saal pehle main ₹100 ka note lekar unki dukaan par gaya,",
+   "start": 5.688,
+   "end": 8.89,
+   "words": [
+    {
+     "text": "5",
+     "start": 5.748,
+     "end": 5.988
+    },
+    {
+     "text": "saal",
+     "start": 6.02,
+     "end": 6.24
+    },
+    {
+     "text": "pehle",
+     "start": 6.2,
+     "end": 6.547
+    },
+    {
+     "text": "main",
+     "start": 6.54,
+     "end": 6.68
+    },
+    {
+     "text": "₹100",
+     "start": 6.7,
+     "end": 7.17
+    },
+    {
+     "text": "ka",
+     "start": 7.1,
+     "end": 7.24
+    },
+    {
+     "text": "note",
+     "start": 7.245,
+     "end": 7.515
+    },
+    {
+     "text": "lekar",
+     "start": 7.487,
+     "end": 7.813
+    },
+    {
+     "text": "unki",
+     "start": 7.763,
+     "end": 8.077
+    },
+    {
+     "text": "dukaan",
+     "start": 8.03,
+     "end": 8.37
+    },
+    {
+     "text": "par",
+     "start": 8.32,
+     "end": 8.54
+    },
+    {
+     "text": "gaya,",
+     "start": 8.565,
+     "end": 8.87
+    }
+   ]
+  },
+  {
+   "id": "ten",
+   "show": "toh bhaiya ne garma-garam 10 samose pack kar diye.",
+   "start": 8.834,
+   "end": 11.574,
+   "words": [
+    {
+     "text": "toh",
+     "start": 8.894,
+     "end": 9.034
+    },
+    {
+     "text": "bhaiya",
+     "start": 9.074,
+     "end": 9.394
+    },
+    {
+     "text": "ne",
+     "start": 9.354,
+     "end": 9.494
+    },
+    {
+     "text": "garma-garam",
+     "start": 9.468,
+     "end": 10.158
+    },
+    {
+     "text": "10",
+     "start": 10.134,
+     "end": 10.414
+    },
+    {
+     "text": "samose",
+     "start": 10.411,
+     "end": 10.818
+    },
+    {
+     "text": "pack",
+     "start": 10.804,
+     "end": 11.064
+    },
+    {
+     "text": "kar",
+     "start": 11.019,
+     "end": 11.229
+    },
+    {
+     "text": "diye.",
+     "start": 11.174,
+     "end": 11.554
+    }
+   ]
+  },
+  {
+   "id": "today",
+   "show": "Aaj wahi ₹100 ka note diya...",
+   "start": 11.594,
+   "end": 13.089,
+   "words": [
+    {
+     "text": "Aaj",
+     "start": 11.654,
+     "end": 11.934
+    },
+    {
+     "text": "wahi",
+     "start": 11.934,
+     "end": 12.214
+    },
+    {
+     "text": "₹100",
+     "start": 12.229,
+     "end": 12.369
+    },
+    {
+     "text": "ka",
+     "start": 12.399,
+     "end": 12.539
+    },
+    {
+     "text": "note",
+     "start": 12.539,
+     "end": 12.799
+    },
+    {
+     "text": "diya...",
+     "start": 12.779,
+     "end": 13.069
+    }
+   ]
+  },
+  {
+   "id": "five",
+   "show": "toh sirf 5 samose mile!",
+   "start": 13.264,
+   "end": 14.729,
+   "words": [
+    {
+     "text": "toh",
+     "start": 13.324,
+     "end": 13.464
+    },
+    {
+     "text": "sirf",
+     "start": 13.471,
+     "end": 13.798
+    },
+    {
+     "text": "5",
+     "start": 13.779,
+     "end": 14.069
+    },
+    {
+     "text": "samose",
+     "start": 14.071,
+     "end": 14.478
+    },
+    {
+     "text": "mile!",
+     "start": 14.459,
+     "end": 14.709
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "show": "Maine poochha, \"Bhaiya, note toh wahi ₹100 ka hai, samose aadhe kyun ho gaye?\"",
+   "start": 14.854,
+   "end": 18.938,
+   "words": [
+    {
+     "text": "Maine",
+     "start": 14.914,
+     "end": 15.194
+    },
+    {
+     "text": "poochha,",
+     "start": 15.194,
+     "end": 15.628
+    },
+    {
+     "text": "\"Bhaiya,",
+     "start": 15.781,
+     "end": 16.214
+    },
+    {
+     "text": "note",
+     "start": 16.219,
+     "end": 16.507
+    },
+    {
+     "text": "toh",
+     "start": 16.514,
+     "end": 16.654
+    },
+    {
+     "text": "wahi",
+     "start": 16.617,
+     "end": 16.859
+    },
+    {
+     "text": "₹100",
+     "start": 16.854,
+     "end": 16.994
+    },
+    {
+     "text": "ka",
+     "start": 17.034,
+     "end": 17.174
+    },
+    {
+     "text": "hai,",
+     "start": 17.194,
+     "end": 17.334
+    },
+    {
+     "text": "samose",
+     "start": 17.538,
+     "end": 17.971
+    },
+    {
+     "text": "aadhe",
+     "start": 17.974,
+     "end": 18.254
+    },
+    {
+     "text": "kyun",
+     "start": 18.254,
+     "end": 18.464
+    },
+    {
+     "text": "ho",
+     "start": 18.394,
+     "end": 18.534
+    },
+    {
+     "text": "gaye?\"",
+     "start": 18.534,
+     "end": 18.918
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "show": "Woh hanse aur bole,",
+   "start": 18.962,
+   "end": 20.002,
+   "words": [
+    {
+     "text": "Woh",
+     "start": 19.022,
+     "end": 19.162
+    },
+    {
+     "text": "hanse",
+     "start": 19.282,
+     "end": 19.562
+    },
+    {
+     "text": "aur",
+     "start": 19.527,
+     "end": 19.737
+    },
+    {
+     "text": "bole,",
+     "start": 19.702,
+     "end": 19.982
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "show": "\"Beta, note wahi hai... bas uski taakat aadhi ho gayi!\"",
+   "start": 20.377,
+   "end": 23.492,
+   "words": [
+    {
+     "text": "\"Beta,",
+     "start": 20.437,
+     "end": 20.747
+    },
+    {
+     "text": "note",
+     "start": 20.782,
+     "end": 21.102
+    },
+    {
+     "text": "wahi",
+     "start": 21.122,
+     "end": 21.402
+    },
+    {
+     "text": "hai...",
+     "start": 21.412,
+     "end": 21.552
+    },
+    {
+     "text": "bas",
+     "start": 21.782,
+     "end": 22.022
+    },
+    {
+     "text": "uski",
+     "start": 21.976,
+     "end": 22.289
+    },
+    {
+     "text": "taakat",
+     "start": 22.276,
+     "end": 22.749
+    },
+    {
+     "text": "aadhi",
+     "start": 22.762,
+     "end": 23.037
+    },
+    {
+     "text": "ho",
+     "start": 23.032,
+     "end": 23.172
+    },
+    {
+     "text": "gayi!\"",
+     "start": 23.192,
+     "end": 23.472
+    }
+   ]
+  },
+  {
+   "id": "truth",
+   "show": "Bas wahin asli sach samajh aa gaya.",
+   "start": 23.702,
+   "end": 25.857,
+   "words": [
+    {
+     "text": "Bas",
+     "start": 23.762,
+     "end": 24.002
+    },
+    {
+     "text": "wahin",
+     "start": 24.107,
+     "end": 24.437
+    },
+    {
+     "text": "asli",
+     "start": 24.469,
+     "end": 24.916
+    },
+    {
+     "text": "sach",
+     "start": 24.917,
+     "end": 25.187
+    },
+    {
+     "text": "samajh",
+     "start": 25.172,
+     "end": 25.517
+    },
+    {
+     "text": "aa",
+     "start": 25.462,
+     "end": 25.602
+    },
+    {
+     "text": "gaya.",
+     "start": 25.547,
+     "end": 25.837
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "show": "Yahi khel tumhare savings account mein har din chal raha hai.",
+   "start": 25.936,
+   "end": 28.982,
+   "words": [
+    {
+     "text": "Yahi",
+     "start": 25.996,
+     "end": 26.272
+    },
+    {
+     "text": "khel",
+     "start": 26.322,
+     "end": 26.602
+    },
+    {
+     "text": "tumhare",
+     "start": 26.58,
+     "end": 27.005
+    },
+    {
+     "text": "savings",
+     "start": 26.972,
+     "end": 27.384
+    },
+    {
+     "text": "account",
+     "start": 27.32,
+     "end": 27.745
+    },
+    {
+     "text": "mein",
+     "start": 27.792,
+     "end": 27.932
+    },
+    {
+     "text": "har",
+     "start": 27.982,
+     "end": 28.222
+    },
+    {
+     "text": "din",
+     "start": 28.187,
+     "end": 28.437
+    },
+    {
+     "text": "chal",
+     "start": 28.402,
+     "end": 28.642
+    },
+    {
+     "text": "raha",
+     "start": 28.607,
+     "end": 28.857
+    },
+    {
+     "text": "hai.",
+     "start": 28.822,
+     "end": 28.962
+    }
+   ]
+  },
+  {
+   "id": "lakh",
+   "show": "Maan lo tumne bank mein ₹1 lakh rakhe.",
+   "start": 29.069,
+   "end": 31.583,
+   "words": [
+    {
+     "text": "Maan",
+     "start": 29.129,
+     "end": 29.549
+    },
+    {
+     "text": "lo",
+     "start": 29.619,
+     "end": 29.759
+    },
+    {
+     "text": "tumne",
+     "start": 29.733,
+     "end": 30.046
+    },
+    {
+     "text": "bank",
+     "start": 30.029,
+     "end": 30.329
+    },
+    {
+     "text": "mein",
+     "start": 30.389,
+     "end": 30.529
+    },
+    {
+     "text": "₹1",
+     "start": 30.559,
+     "end": 30.799
+    },
+    {
+     "text": "lakh",
+     "start": 30.764,
+     "end": 31.32
+    },
+    {
+     "text": "rakhe.",
+     "start": 31.236,
+     "end": 31.563
+    }
+   ]
+  },
+  {
+   "id": "interest",
+   "show": "Saal bhar baad bank 3% byaaj deta hai—",
+   "start": 31.744,
+   "end": 34.129,
+   "words": [
+    {
+     "text": "Saal",
+     "start": 31.804,
+     "end": 32.094
+    },
+    {
+     "text": "bhar",
+     "start": 32.067,
+     "end": 32.319
+    },
+    {
+     "text": "baad",
+     "start": 32.279,
+     "end": 32.519
+    },
+    {
+     "text": "bank",
+     "start": 32.509,
+     "end": 32.809
+    },
+    {
+     "text": "3%",
+     "start": 32.815,
+     "end": 33.483
+    },
+    {
+     "text": "byaaj",
+     "start": 33.431,
+     "end": 33.733
+    },
+    {
+     "text": "deta",
+     "start": 33.699,
+     "end": 33.979
+    },
+    {
+     "text": "hai—",
+     "start": 33.969,
+     "end": 34.109
+    }
+   ]
+  },
+  {
+   "id": "bal",
+   "show": "Balance ho gaya ₹1,03,000.",
+   "start": 34.394,
+   "end": 36.496,
+   "words": [
+    {
+     "text": "Balance",
+     "start": 34.454,
+     "end": 34.864
+    },
+    {
+     "text": "ho",
+     "start": 34.833,
+     "end": 34.973
+    },
+    {
+     "text": "gaya",
+     "start": 34.959,
+     "end": 35.226
+    },
+    {
+     "text": "₹1,03,000.",
+     "start": 35.229,
+     "end": 36.476
+    }
+   ]
+  },
+  {
+   "id": "good",
+   "show": "Sunkar accha laga na?",
+   "start": 36.672,
+   "end": 37.696,
+   "words": [
+    {
+     "text": "Sunkar",
+     "start": 36.732,
+     "end": 37.127
+    },
+    {
+     "text": "accha",
+     "start": 37.069,
+     "end": 37.369
+    },
+    {
+     "text": "laga",
+     "start": 37.323,
+     "end": 37.569
+    },
+    {
+     "text": "na?",
+     "start": 37.536,
+     "end": 37.676
+    }
+   ]
+  },
+  {
+   "id": "infl",
+   "show": "Lekin usi ek saal mein asli mehngai 7% badh gayi!",
+   "start": 38.113,
+   "end": 41.369,
+   "words": [
+    {
+     "text": "Lekin",
+     "start": 38.173,
+     "end": 38.486
+    },
+    {
+     "text": "usi",
+     "start": 38.439,
+     "end": 38.679
+    },
+    {
+     "text": "ek",
+     "start": 38.634,
+     "end": 38.864
+    },
+    {
+     "text": "saal",
+     "start": 38.834,
+     "end": 39.104
+    },
+    {
+     "text": "mein",
+     "start": 39.149,
+     "end": 39.289
+    },
+    {
+     "text": "asli",
+     "start": 39.326,
+     "end": 39.693
+    },
+    {
+     "text": "mehngai",
+     "start": 39.664,
+     "end": 40.134
+    },
+    {
+     "text": "7%",
+     "start": 40.154,
+     "end": 40.994
+    },
+    {
+     "text": "badh",
+     "start": 40.953,
+     "end": 41.178
+    },
+    {
+     "text": "gayi!",
+     "start": 41.123,
+     "end": 41.349
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "show": "Yaani jo saamaan pehle ₹1 lakh ka tha, aaj ₹1,07,000 ka hai.",
+   "start": 41.234,
+   "end": 45.859,
+   "words": [
+    {
+     "text": "Yaani",
+     "start": 41.294,
+     "end": 41.684
+    },
+    {
+     "text": "jo",
+     "start": 41.779,
+     "end": 41.919
+    },
+    {
+     "text": "saamaan",
+     "start": 41.959,
+     "end": 42.379
+    },
+    {
+     "text": "pehle",
+     "start": 42.369,
+     "end": 42.749
+    },
+    {
+     "text": "₹1",
+     "start": 42.729,
+     "end": 42.989
+    },
+    {
+     "text": "lakh",
+     "start": 42.954,
+     "end": 43.204
+    },
+    {
+     "text": "ka",
+     "start": 43.174,
+     "end": 43.314
+    },
+    {
+     "text": "tha,",
+     "start": 43.522,
+     "end": 43.662
+    },
+    {
+     "text": "aaj",
+     "start": 43.869,
+     "end": 44.129
+    },
+    {
+     "text": "₹1,07,000",
+     "start": 44.139,
+     "end": 45.536
+    },
+    {
+     "text": "ka",
+     "start": 45.549,
+     "end": 45.689
+    },
+    {
+     "text": "hai.",
+     "start": 45.699,
+     "end": 45.839
+    }
+   ]
+  },
+  {
+   "id": "gave",
+   "show": "Matlab bank ne tumhe ₹3,000 diye...",
+   "start": 46.155,
+   "end": 48.462,
+   "words": [
+    {
+     "text": "Matlab",
+     "start": 46.215,
+     "end": 46.678
+    },
+    {
+     "text": "bank",
+     "start": 46.675,
+     "end": 46.965
+    },
+    {
+     "text": "ne",
+     "start": 46.97,
+     "end": 47.11
+    },
+    {
+     "text": "tumhe",
+     "start": 47.09,
+     "end": 47.43
+    },
+    {
+     "text": "₹3,000",
+     "start": 47.4,
+     "end": 48.02
+    },
+    {
+     "text": "diye...",
+     "start": 48.03,
+     "end": 48.442
+    }
+   ]
+  },
+  {
+   "id": "took",
+   "show": "lekin mehngai ne chupchaap ₹7,000 kheench liye.",
+   "start": 48.514,
+   "end": 51.375,
+   "words": [
+    {
+     "text": "lekin",
+     "start": 48.574,
+     "end": 48.927
+    },
+    {
+     "text": "mehngai",
+     "start": 48.895,
+     "end": 49.365
+    },
+    {
+     "text": "ne",
+     "start": 49.39,
+     "end": 49.53
+    },
+    {
+     "text": "chupchaap",
+     "start": 49.594,
+     "end": 50.196
+    },
+    {
+     "text": "₹7,000",
+     "start": 50.145,
+     "end": 50.824
+    },
+    {
+     "text": "kheench",
+     "start": 50.81,
+     "end": 51.088
+    },
+    {
+     "text": "liye.",
+     "start": 51.085,
+     "end": 51.355
+    }
+   ]
+  },
+  {
+   "id": "lose",
+   "show": "Safe samajhkar rakha paisa har saal ₹4,000 ki taakat kho raha hai!",
+   "start": 51.75,
+   "end": 55.825,
+   "words": [
+    {
+     "text": "Safe",
+     "start": 51.81,
+     "end": 52.108
+    },
+    {
+     "text": "samajhkar",
+     "start": 52.126,
+     "end": 52.634
+    },
+    {
+     "text": "rakha",
+     "start": 52.594,
+     "end": 52.947
+    },
+    {
+     "text": "paisa",
+     "start": 52.955,
+     "end": 53.285
+    },
+    {
+     "text": "har",
+     "start": 53.31,
+     "end": 53.59
+    },
+    {
+     "text": "saal",
+     "start": 53.6,
+     "end": 53.9
+    },
+    {
+     "text": "₹4,000",
+     "start": 53.92,
+     "end": 54.584
+    },
+    {
+     "text": "ki",
+     "start": 54.59,
+     "end": 54.73
+    },
+    {
+     "text": "taakat",
+     "start": 54.75,
+     "end": 55.17
+    },
+    {
+     "text": "kho",
+     "start": 55.185,
+     "end": 55.325
+    },
+    {
+     "text": "raha",
+     "start": 55.355,
+     "end": 55.66
+    },
+    {
+     "text": "hai!",
+     "start": 55.665,
+     "end": 55.805
+    }
+   ]
+  },
+  {
+   "id": "emerg",
+   "show": "Savings account paisa badhaane ke liye nahi, sirf emergency fund rakhne ke liye hota hai.",
+   "start": 55.76,
+   "end": 60.527,
+   "words": [
+    {
+     "text": "Savings",
+     "start": 55.82,
+     "end": 56.504
+    },
+    {
+     "text": "account",
+     "start": 56.489,
+     "end": 56.853
+    },
+    {
+     "text": "paisa",
+     "start": 56.807,
+     "end": 57.127
+    },
+    {
+     "text": "badhaane",
+     "start": 57.153,
+     "end": 57.6
+    },
+    {
+     "text": "ke",
+     "start": 57.617,
+     "end": 57.757
+    },
+    {
+     "text": "liye",
+     "start": 57.822,
+     "end": 58.012
+    },
+    {
+     "text": "nahi,",
+     "start": 57.957,
+     "end": 58.217
+    },
+    {
+     "text": "sirf",
+     "start": 58.197,
+     "end": 58.577
+    },
+    {
+     "text": "emergency",
+     "start": 58.572,
+     "end": 59.267
+    },
+    {
+     "text": "fund",
+     "start": 59.282,
+     "end": 59.592
+    },
+    {
+     "text": "rakhne",
+     "start": 59.577,
+     "end": 59.877
+    },
+    {
+     "text": "ke",
+     "start": 59.857,
+     "end": 59.997
+    },
+    {
+     "text": "liye",
+     "start": 59.962,
+     "end": 60.152
+    },
+    {
+     "text": "hota",
+     "start": 60.102,
+     "end": 60.372
+    },
+    {
+     "text": "hai.",
+     "start": 60.367,
+     "end": 60.507
+    }
+   ]
+  },
+  {
+   "id": "beat",
+   "show": "Baaki paisa wahan lagao jo mehngai ko haraaye.",
+   "start": 60.562,
+   "end": 63.517,
+   "words": [
+    {
+     "text": "Baaki",
+     "start": 60.622,
+     "end": 61.132
+    },
+    {
+     "text": "paisa",
+     "start": 61.272,
+     "end": 61.602
+    },
+    {
+     "text": "wahan",
+     "start": 61.632,
+     "end": 61.922
+    },
+    {
+     "text": "lagao",
+     "start": 61.917,
+     "end": 62.297
+    },
+    {
+     "text": "jo",
+     "start": 62.317,
+     "end": 62.457
+    },
+    {
+     "text": "mehngai",
+     "start": 62.474,
+     "end": 62.976
+    },
+    {
+     "text": "ko",
+     "start": 62.967,
+     "end": 63.107
+    },
+    {
+     "text": "haraaye.",
+     "start": 63.117,
+     "end": 63.497
+    }
+   ]
+  },
+  {
+   "id": "guide",
+   "show": "Free inflation guide chahiye? Comment karo \"INFLATION\",",
+   "start": 63.507,
+   "end": 66.569,
+   "words": [
+    {
+     "text": "Free",
+     "start": 63.567,
+     "end": 64.007
+    },
+    {
+     "text": "inflation",
+     "start": 64.057,
+     "end": 64.517
+    },
+    {
+     "text": "guide",
+     "start": 64.463,
+     "end": 64.801
+    },
+    {
+     "text": "chahiye?",
+     "start": 64.76,
+     "end": 65.165
+    },
+    {
+     "text": "Comment",
+     "start": 65.163,
+     "end": 65.65
+    },
+    {
+     "text": "karo",
+     "start": 65.647,
+     "end": 65.887
+    },
+    {
+     "text": "\"INFLATION\",",
+     "start": 65.865,
+     "end": 66.549
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "show": "aur abhi follow karo @niks.finance ko!",
+   "start": 66.542,
+   "end": 69.057,
+   "words": [
+    {
+     "text": "aur",
+     "start": 66.602,
+     "end": 66.992
+    },
+    {
+     "text": "abhi",
+     "start": 66.959,
+     "end": 67.207
+    },
+    {
+     "text": "follow",
+     "start": 67.237,
+     "end": 67.537
+    },
+    {
+     "text": "karo",
+     "start": 67.532,
+     "end": 67.782
+    },
+    {
+     "text": "@niks.finance",
+     "start": 68.234,
+     "end": 69.028
+    },
+    {
+     "text": "ko!",
+     "start": 68.897,
+     "end": 69.037
+    }
+   ]
+  }
+ ]
+}

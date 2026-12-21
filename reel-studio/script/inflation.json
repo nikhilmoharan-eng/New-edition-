@@ -1,0 +1,150 @@
+{
+ "title": "Inflation vs Savings (Samosa Stall)",
+ "lang": "hi",
+ "lines": [
+  {
+   "id": "hook1",
+   "say": "मुझे इन्फ़्लेशन एक समोसे वाले भैया ने समझाया था,",
+   "showAlign": "मुझे इन्फ़्लेशन एक समोसे वाले भैया ने समझाया था,",
+   "show": "Mujhe inflation ek samose wale bhaiya ne samjhaya tha,"
+  },
+  {
+   "id": "hook2",
+   "say": "और अगले साठ सेकंड में मैं तुम्हें भी समझा दूँगा।",
+   "showAlign": "और अगले साठ सेकंड में मैं तुम्हें भी समझा दूँगा।",
+   "show": "aur agle 60 second mein main tumhe bhi samjha doonga."
+  },
+  {
+   "id": "past",
+   "say": "पाँच साल पहले मैं सौ रुपये का नोट लेकर उनकी दुकान पर गया,",
+   "showAlign": "पाँच साल पहले मैं सौ-रुपये का नोट लेकर उनकी दुकान पर गया,",
+   "show": "5 saal pehle main ₹100 ka note lekar unki dukaan par gaya,"
+  },
+  {
+   "id": "ten",
+   "say": "तो भैया ने गरमा-गरम दस समोसे पैक कर दिए।",
+   "showAlign": "तो भैया ने गरमा-गरम दस समोसे पैक कर दिए।",
+   "show": "toh bhaiya ne garma-garam 10 samose pack kar diye."
+  },
+  {
+   "id": "today",
+   "say": "आज वही सौ का नोट दिया...",
+   "showAlign": "आज वही सौ का नोट दिया...",
+   "show": "Aaj wahi ₹100 ka note diya..."
+  },
+  {
+   "id": "five",
+   "say": "तो सिर्फ़ पाँच समोसे मिले!",
+   "showAlign": "तो सिर्फ़ पाँच समोसे मिले!",
+   "show": "toh sirf 5 samose mile!"
+  },
+  {
+   "id": "ask",
+   "say": "मैंने पूछा, भैया, नोट तो वही सौ का है, समोसे आधे क्यों हो गए?",
+   "showAlign": "मैंने पूछा, भैया, नोट तो वही सौ का है, समोसे आधे क्यों हो गए?",
+   "show": "Maine poochha, \"Bhaiya, note toh wahi ₹100 ka hai, samose aadhe kyun ho gaye?\""
+  },
+  {
+   "id": "laugh",
+   "say": "वो हँसे और बोले,",
+   "showAlign": "वो हँसे और बोले,",
+   "show": "Woh hanse aur bole,"
+  },
+  {
+   "id": "power",
+   "say": "बेटा, नोट वही है... बस उसकी ताक़त आधी हो गई!",
+   "showAlign": "बेटा, नोट वही है... बस उसकी ताक़त आधी हो गई!",
+   "show": "\"Beta, note wahi hai... bas uski taakat aadhi ho gayi!\""
+  },
+  {
+   "id": "truth",
+   "say": "बस वहीं असली सच समझ आ गया।",
+   "showAlign": "बस वहीं असली सच समझ आ गया।",
+   "show": "Bas wahin asli sach samajh aa gaya."
+  },
+  {
+   "id": "game",
+   "say": "यही खेल तुम्हारे सेविंग्स अकाउंट में हर दिन चल रहा है।",
+   "showAlign": "यही खेल तुम्हारे सेविंग्स अकाउंट में हर दिन चल रहा है।",
+   "show": "Yahi khel tumhare savings account mein har din chal raha hai."
+  },
+  {
+   "id": "lakh",
+   "say": "मान लो तुमने बैंक में एक लाख रुपये रखे।",
+   "showAlign": "मान लो तुमने बैंक में एक लाख-रुपये रखे।",
+   "show": "Maan lo tumne bank mein ₹1 lakh rakhe."
+  },
+  {
+   "id": "interest",
+   "say": "साल भर बाद बैंक तीन परसेंट ब्याज देता है—",
+   "showAlign": "साल भर बाद बैंक तीन-परसेंट ब्याज देता है—",
+   "show": "Saal bhar baad bank 3% byaaj deta hai—"
+  },
+  {
+   "id": "bal",
+   "say": "बैलेंस हो गया एक लाख तीन हज़ार।",
+   "showAlign": "बैलेंस हो गया एक-लाख-तीन-हज़ार।",
+   "show": "Balance ho gaya ₹1,03,000."
+  },
+  {
+   "id": "good",
+   "say": "सुनकर अच्छा लगा ना?",
+   "showAlign": "सुनकर अच्छा लगा ना?",
+   "show": "Sunkar accha laga na?"
+  },
+  {
+   "id": "infl",
+   "say": "लेकिन उसी एक साल में असली महँगाई सात परसेंट बढ़ गई!",
+   "showAlign": "लेकिन उसी एक साल में असली महँगाई सात-परसेंट बढ़ गई!",
+   "show": "Lekin usi ek saal mein asli mehngai 7% badh gayi!"
+  },
+  {
+   "id": "cost",
+   "say": "यानी जो सामान पहले एक लाख का था, आज एक लाख सात हज़ार का है।",
+   "showAlign": "यानी जो सामान पहले एक लाख का था, आज एक-लाख-सात-हज़ार का है।",
+   "show": "Yaani jo saamaan pehle ₹1 lakh ka tha, aaj ₹1,07,000 ka hai."
+  },
+  {
+   "id": "gave",
+   "say": "मतलब बैंक ने तुम्हें तीन हज़ार दिए...",
+   "showAlign": "मतलब बैंक ने तुम्हें तीन-हज़ार दिए...",
+   "show": "Matlab bank ne tumhe ₹3,000 diye..."
+  },
+  {
+   "id": "took",
+   "say": "लेकिन महँगाई ने चुपचाप सात हज़ार खींच लिए।",
+   "showAlign": "लेकिन महँगाई ने चुपचाप सात-हज़ार खींच लिए।",
+   "show": "lekin mehngai ne chupchaap ₹7,000 kheench liye."
+  },
+  {
+   "id": "lose",
+   "say": "सेफ़ समझकर रखा पैसा हर साल चार हज़ार की ताक़त खो रहा है!",
+   "showAlign": "सेफ़ समझकर रखा पैसा हर साल चार-हज़ार की ताक़त खो रहा है!",
+   "show": "Safe samajhkar rakha paisa har saal ₹4,000 ki taakat kho raha hai!"
+  },
+  {
+   "id": "emerg",
+   "say": "सेविंग्स अकाउंट पैसा बढ़ाने के लिए नहीं, सिर्फ़ इमरजेंसी फंड रखने के लिए होता है।",
+   "showAlign": "सेविंग्स अकाउंट पैसा बढ़ाने के लिए नहीं, सिर्फ़ इमरजेंसी फंड रखने के लिए होता है।",
+   "show": "Savings account paisa badhaane ke liye nahi, sirf emergency fund rakhne ke liye hota hai."
+  },
+  {
+   "id": "beat",
+   "say": "बाकी पैसा वहाँ लगाओ जो महँगाई को हराए।",
+   "showAlign": "बाकी पैसा वहाँ लगाओ जो महँगाई को हराए।",
+   "show": "Baaki paisa wahan lagao jo mehngai ko haraaye."
+  },
+  {
+   "id": "guide",
+   "say": "फ्री इन्फ़्लेशन गाइड चाहिए? कमेंट करो इन्फ़्लेशन,",
+   "showAlign": "फ्री इन्फ़्लेशन गाइड चाहिए? कमेंट करो इन्फ़्लेशन,",
+   "show": "Free inflation guide chahiye? Comment karo \"INFLATION\","
+  },
+  {
+   "id": "cta",
+   "say": "और अभी फ़ॉलो करो निक्स डॉट फाइनेंस को!",
+   "showAlign": "और अभी फ़ॉलो करो निक्स-डॉट-फाइनेंस को!",
+   "show": "aur abhi follow karo @niks.finance ko!"
+  }
+ ]
+}
