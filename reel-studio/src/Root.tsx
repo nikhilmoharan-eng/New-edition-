@@ -1,5 +1,5 @@
 import React from "react";
-import { Composition, Folder } from "remotion";
+import { Still, Composition, Folder } from "remotion";
 import { Reel } from "./reel/Reel";
 import { FPS, TOTAL_FRAMES } from "./reel/timeline";
 import { MetaReel, TOTAL_FRAMES as META_FRAMES } from "./meta/MetaReel";
@@ -9,6 +9,7 @@ import { MSFT_EN, MSFT_HI, MSFT_HI_HOUSE } from "./meta/MicrosoftReel";
 import { Motivation, MOTIV_FPS, MOTIV_FRAMES } from "./motiv/Motivation";
 import { LiquidityReel, LIQ_SEC } from "./liquidity/LiquidityReel";
 import { NoCostEmiReel, EMI_SEC } from "./emi/NoCostEmiReel";
+import { EmiCover } from "./emi/EmiCover";
 import { MinDueReel, MIN_DUE_SEC } from "./cc/MinDueReel";
 import { Ep1Board, Ep1BoardSheet } from "./storyboard/Ep1Board";
 import { Ep1Motion, EP1M_FPS, EP1M_SEC } from "./storyboard/Ep1Motion";
@@ -49,6 +50,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="MinDue9x16" component={MinDueReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(MIN_DUE_SEC * 60)} />
     </Folder>
     <Folder name="No-Cost-EMI">
+      <Still id="NoCostEmiCover" component={EmiCover} width={1080} height={1920} />
       <Composition id="NoCostEmi9x16" component={NoCostEmiReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(EMI_SEC * 60)} />
     </Folder>
     <Folder name="Liquidity-Chai">

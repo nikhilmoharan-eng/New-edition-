@@ -31,9 +31,9 @@ const w = (id: string, i: number) => LN[id].words[i].start - 0.02;
 const st = (id: string) => LN[id].start;
 export const EMI_SEC = Math.ceil((T.duration + 1.7) * 10) / 10;
 
-const SANS = "PJS, PJSX, Inter, 'DejaVu Sans', sans-serif";
-const BEB = "BEB, BEBX, PJSX, sans-serif";
-const C = {
+export const SANS = "PJS, PJSX, Inter, 'DejaVu Sans', sans-serif";
+export const BEB = "BEB, BEBX, PJSX, sans-serif";
+export const C = {
   gold: "#F5B942",
   emerald: "#2DD4BF",
   coral: "#F87171",
@@ -111,7 +111,7 @@ const WIPE = K.next - 0.15;
 const isDark = (t: number) => t >= FLIP_MID && t < WIPE + 0.3;
 
 /* ===================================================================== BACKGROUNDS */
-const LightMesh: React.FC<{ t: number; base?: string }> = ({ t, base = C.mist }) => (
+export const LightMesh: React.FC<{ t: number; base?: string }> = ({ t, base = C.mist }) => (
   <AbsoluteFill style={{ background: base, overflow: "hidden" }}>
     {[
       [C.blue, 0.33, 260, 560, 720, 0],
@@ -181,14 +181,14 @@ const stageMask: React.CSSProperties = {
   WebkitMaskImage: "linear-gradient(to bottom, transparent 380px, black 440px, black 1440px, transparent 1500px)",
 };
 
-const glassDark = (r = 36): React.CSSProperties => ({
+export const glassDark = (r = 36): React.CSSProperties => ({
   background: "linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06))",
   backdropFilter: "blur(20px)",
   border: "1px solid rgba(255,255,255,0.18)",
   borderRadius: r,
   boxShadow: "0 40px 90px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.25)",
 });
-const glassLight = (r = 36): React.CSSProperties => ({
+export const glassLight = (r = 36): React.CSSProperties => ({
   background: "linear-gradient(160deg, rgba(255,255,255,0.78), rgba(255,255,255,0.42))",
   backdropFilter: "blur(20px)",
   border: "1.5px solid rgba(255,255,255,0.9)",
@@ -356,7 +356,7 @@ const Captions: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ===================================================================== SCENE 1 — HOOK (light mesh) */
-const PhoneMock: React.FC<{ w: number; h: number; dark?: boolean }> = ({ w: W, h: H }) => (
+export const PhoneMock: React.FC<{ w: number; h: number; dark?: boolean }> = ({ w: W, h: H }) => (
   <div style={{ width: W, height: H, borderRadius: W * 0.16, background: "linear-gradient(150deg,#2A3350,#0B1022)", padding: W * 0.035, boxShadow: "0 50px 100px rgba(0,38,153,0.35), inset 0 2px 0 rgba(255,255,255,0.3)" }}>
     <div style={{ width: "100%", height: "100%", borderRadius: W * 0.13, background: "linear-gradient(165deg,#3D6BFF 0%,#1A2E8A 55%,#0A1230 100%)", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", top: H * 0.025, left: "50%", width: W * 0.3, height: W * 0.08, marginLeft: -W * 0.15, borderRadius: 99, background: "#05081A" }} />
@@ -367,7 +367,7 @@ const PhoneMock: React.FC<{ w: number; h: number; dark?: boolean }> = ({ w: W, h
 );
 
 /** the glass "0% NO-COST EMI" price tag (hook + outro) */
-const EmiTag: React.FC<{ t: number; crack?: number; slash?: number }> = ({ t, crack = 0, slash = 0 }) => (
+export const EmiTag: React.FC<{ t: number; crack?: number; slash?: number }> = ({ t, crack = 0, slash = 0 }) => (
   <div style={{ position: "relative", width: 640, height: 330, transform: `rotateX(${8 + Math.sin(t * 1.3) * 4}deg) rotateY(${-10 + Math.sin(t * 0.9) * 6}deg) rotateZ(-4deg)`, transformStyle: "preserve-3d" }}>
     <div style={{ position: "absolute", inset: 0, ...glassLight(48), background: "linear-gradient(150deg, rgba(255,255,255,0.85), rgba(214,226,255,0.55))", overflow: "hidden" }}>
       <div style={{ position: "absolute", left: 40, top: "50%", width: 46, height: 46, marginTop: -23, borderRadius: 23, background: C.mist, boxShadow: "inset 0 4px 10px rgba(0,38,153,0.25)" }} />
