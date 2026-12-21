@@ -1041,7 +1041,9 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
       {/* the note splits: half its power is gone */}
       {noteU > 0 && (
         <div style={{ position: "absolute", left: NOTE_BIG.x, top: NOTE_BIG.y, transform: `translateY(${(1 - noteU) * 120}px) scale(${0.7 + 0.3 * noteU})`, opacity: Math.min(1, noteU * 1.5) }}>
-          <Note w={NOTE_BIG.w} h={NOTE_BIG.h} split={splitU} dimRight={p(t, K.aadhi, 0.5)} />
+          {/* from the data stage's first frame its identical note sits exactly on top — stop drawing this one so the
+              see-through right half is never stacked twice (it would turn visibly more solid for a moment) */}
+          {t < K.game - 0.02 ? <Note w={NOTE_BIG.w} h={NOTE_BIG.h} split={splitU} dimRight={p(t, K.aadhi, 0.5)} /> : <div style={{ width: NOTE_BIG.w, height: NOTE_BIG.h }} />}
           <div style={{ position: "absolute", left: NOTE_BIG.w * 0.55, top: NOTE_BIG.h + 26, transform: `scale(${0.7 + 0.3 * sp(t, K.aadhi + 0.3)})`, opacity: p(t, K.aadhi + 0.3, 0.2) }}>
             <Pill col={C.crimson} solid style={{ fontSize: 30 }}>
               50% POWER LOST
