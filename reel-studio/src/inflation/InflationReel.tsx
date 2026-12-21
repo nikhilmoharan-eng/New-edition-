@@ -419,13 +419,13 @@ const HookTop: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 380, opacity: 1 - out, transform: `translateY(${-24 * out}px)` }}>
       <div style={{ position: "absolute", top: 128, left: 0, width: 1080, display: "flex", justifyContent: "center" }}>
-        <div style={{ position: "absolute", opacity: 1 - swap, transform: `translateY(${-14 * swap}px)` }}>
+        <div style={{ position: "absolute", opacity: 1 - p(t, K.sec60 - 0.15, 0.15), transform: `translateY(${-14 * swap}px)` }}>
           <TopPill dark={false} dot={C.gold} pin={sp(t, 0.05)}>
             HOW A SAMOSA SELLER EXPLAINED
           </TopPill>
         </div>
         {swap > 0 && (
-          <div style={{ position: "absolute", opacity: swap, transform: `translateY(${14 * (1 - swap)}px) scale(${0.8 + 0.2 * sp(t, K.sec60 - 0.15)})` }}>
+          <div style={{ position: "absolute", opacity: p(t, K.sec60 + 0.0, 0.15), transform: `translateY(${14 * (1 - swap)}px) scale(${0.8 + 0.2 * sp(t, K.sec60 - 0.15)})` }}>
             <TopPill dark={false} dot={C.coral} pin={1}>
               <svg width={30} height={30} viewBox="-15 -15 30 30" style={{ marginLeft: -6 }}>
                 <circle r={11} fill="none" stroke="rgba(20,26,46,0.15)" strokeWidth={4} />
@@ -438,17 +438,8 @@ const HookTop: React.FC<{ t: number }> = ({ t }) => {
       </div>
       <div style={{ position: "absolute", top: 196, left: 0, width: 1080, fontFamily: BEB, fontSize: 168, lineHeight: 1, letterSpacing: "0.03em", textAlign: "center" }}>
         <div style={{ display: "inline-block", overflow: "hidden", padding: "0 10px" }}>
-          <div
-            style={{
-              transform: `translateY(${(1 - p(t, K.infl - 0.05, 0.6)) * 105}%)`,
-              background: `linear-gradient(100deg, #9C6A12 0%, #F5B942 30%, #FFF1C4 ${40 + 30 * ((t * 0.35) % 1)}%, #F5B942 70%, #A9741A 100%)`,
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              color: "transparent",
-              filter: "drop-shadow(0 6px 14px rgba(150,95,10,0.35))",
-            }}
-          >
-            INFLATION
+          <div style={{ transform: `translateY(${(1 - p(t, K.infl - 0.05, 0.6)) * 105}%)`, filter: "drop-shadow(0 6px 14px rgba(150,95,10,0.35))" }}>
+            <GoldText text="INFLATION" w={760} h={172} size={168} family={BEB} id="hookG" shine={(t * 0.35) % 1} y={150} spacing={5} />
           </div>
         </div>
       </div>
@@ -615,23 +606,27 @@ const Kadhai: React.FC<{ x: number; y: number; w: number; t: number; fry?: numbe
   </svg>
 );
 
+/** gradient text drawn in SVG (CSS background-clip:text is unreliable in the renderer) */
+const GoldText: React.FC<{ text: string; w: number; h: number; size: number; family: string; id: string; shine: number; y: number; weight?: number; spacing?: number }> = ({ text, w: W, h: H, size, family, id, shine, y, weight = 400, spacing = 0 }) => (
+  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ display: "block", overflow: "visible" }}>
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2="1" y2="0.25">
+        <stop offset="0" stopColor="#9C6A12" />
+        <stop offset={Math.max(0.01, 0.1 + 0.5 * shine)} stopColor="#F5B942" />
+        <stop offset={0.2 + 0.6 * shine} stopColor="#FFF1C4" />
+        <stop offset={Math.min(0.99, 0.35 + 0.6 * shine)} stopColor="#F5B942" />
+        <stop offset="1" stopColor="#A9741A" />
+      </linearGradient>
+    </defs>
+    <text x={W / 2} y={y} textAnchor="middle" fontFamily={family} fontWeight={weight} fontSize={size} letterSpacing={spacing} fill={`url(#${id})`}>
+      {text}
+    </text>
+  </svg>
+);
+
 const Signboard: React.FC<{ y: number; t: number }> = ({ y, t }) => (
   <div style={{ position: "absolute", left: 150, top: y, width: 780, height: 104, borderRadius: 18, background: "linear-gradient(180deg, #C8342B, #9E2219)", border: "5px solid #E9B949", boxShadow: "0 16px 40px rgba(120,30,10,0.35), inset 0 0 0 3px rgba(255,220,140,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-    <div
-      style={{
-        fontFamily: DEV,
-        fontWeight: 800,
-        fontSize: 64,
-        lineHeight: 1,
-        paddingTop: 6,
-        background: `linear-gradient(100deg, #E9B949 0%, #FFF1C4 ${30 + 40 * ((t * 0.25) % 1)}%, #E9B949 80%)`,
-        WebkitBackgroundClip: "text",
-        backgroundClip: "text",
-        color: "transparent",
-      }}
-    >
-      गरमा-गरम समोसा
-    </div>
+    <GoldText text="गरमा-गरम समोसा" w={740} h={96} size={64} family={DEV} weight={800} id="signG" shine={(t * 0.25) % 1} y={70} />
   </div>
 );
 
@@ -1029,7 +1024,7 @@ const SceneData: React.FC<{ t: number }> = ({ t }) => {
   const angle = flip * 180;
   const pipU = sp(t, K.lakh + 0.3);
   // whisper: everything behind goes soft
-  const wh = p(t, K.emerg - 0.05, 0.45, INOUT) * (1 - p(t, WIPE + 0.1, 0.3));
+  const wh = p(t, K.emerg - 0.05, 0.45, INOUT);
   const drift = 0.96 + 0.06 * p(t, K.emerg, WIPE - K.emerg, INOUT);
   // chart vs ledger rack
   const chartIn = p(t, K.lakh + 0.35, 0.6);
