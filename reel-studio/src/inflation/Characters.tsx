@@ -71,7 +71,6 @@ const Eye: React.FC<{ cx: number; cy: number; lx: number; ly: number; blink: num
       <circle cx={cx + lx * rx * 0.38} cy={cy + ly * ry * 0.3} r={rx * 0.56} fill="#2B1A12" />
       <circle cx={cx + lx * rx * 0.38 + 2} cy={cy + ly * ry * 0.3 - 2} r={rx * 0.17} fill="#FFFFFF" />
       {/* upper lid */}
-      <path d={`M${cx - rx - 2},${cy - 1} C${cx - rx - 2},${top - 4} ${cx + rx + 2},${top - 4} ${cx + rx + 2},${cy - 1} L${cx + rx + 2},${top - 6} L${cx - rx - 2},${top - 6} Z`} fill={skin} opacity={0} />
       <path d={`M${cx - rx - 2},${cy - ry * 0.2} C${cx - rx * 0.6},${top - 3} ${cx + rx * 0.6},${top - 3} ${cx + rx + 2},${cy - ry * 0.2} C${cx + rx * 0.6},${lidLow - 2} ${cx - rx * 0.6},${lidLow - 2} ${cx - rx - 2},${cy - ry * 0.2} Z`} fill={skin} />
       {/* lower lid (crescent / happy eyes) */}
       {sq > 0.01 && (
@@ -108,6 +107,7 @@ const ArmG: React.FC<{ side: 1 | -1; shX: number; shY: number; a: Arm; sleeve: s
         ) : (
           <>
             <path d={`M${-12 * k},0 C${-13 * k},24 ${-11 * k},48 ${-10 * k},62 L${10 * k},62 C${11 * k},48 ${13 * k},24 ${12 * k},0 Z`} fill={sleeve} stroke={sleeveD} strokeWidth={2} />
+            <circle cx={0} cy={0} r={12.6 * k} fill={sleeve} />
             <path d={`M${-11 * k},56 C${-4 * k},53 ${4 * k},53 ${11 * k},56 L${10 * k},66 C${4 * k},68 ${-4 * k},68 ${-10 * k},66 Z`} fill={sleeveD} />
             <path d={`M${-8 * k},64 C${-3 * k},63 ${3 * k},63 ${8 * k},64 L${8 * k},72 C${3 * k},73 ${-3 * k},73 ${-8 * k},72 Z`} fill={skin} />
           </>
@@ -222,6 +222,23 @@ export const Nikhil: React.FC<{ x: number; y: number; s: number; pose: CharPose;
 };
 
 /* ===================================================================== SAMOSA WALE BHAIYA (~45) */
+const GAMCHA_PANEL = "M22,-390 C28,-350 32,-310 34,-272 L64,-276 C62,-310 58,-350 50,-390 Z";
+
+/** forward kinematics for Bhaiya's arms (character space): where the hand and the held jhara bowl end up */
+const rotV = (len: number, deg: number) => {
+  const r = (deg * Math.PI) / 180;
+  return [-len * Math.sin(r), len * Math.cos(r)];
+};
+export const bhaiyaReach = (side: 1 | -1, a: Arm, tilt = 0, bob = 0, itemLen = 128) => {
+  const up = rotV(84, a.sh);
+  const fo = rotV(70, a.sh + a.el);
+  const hand = [84 * side + up[0] + fo[0], -392 + up[1] + fo[1]];
+  const it = rotV(itemLen, a.hr == null ? a.sh + a.el : a.hr);
+  const tip = [hand[0] + it[0], hand[1] + it[1]];
+  const r = (tilt * Math.PI) / 180;
+  const T = ([x, y]: number[]) => [x * Math.cos(r) - (y + 60) * Math.sin(r), x * Math.sin(r) + (y + 60) * Math.cos(r) - 60 + bob];
+  return { hand: T(hand), tip: T(tip) };
+};
 export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose; id: string; style?: React.CSSProperties }> = ({ x, y, s, pose, id, style }) => {
   const P = { breathe: 1, tilt: 0, bob: 0, head: 0, nod: 0, lookX: 0, lookY: 0, blink: 0, squint: 0, brow: 0, browTilt: 0, open: 0, smile: 0.4, mouthW: 15, shake: 0, ...pose };
   const aB = { ...D_ARM, ...(P.aB || {}) };
@@ -244,9 +261,14 @@ export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose;
           <stop offset="0" stopColor="#E07A52" />
           <stop offset="1" stopColor="#C55A35" />
         </linearGradient>
+        <clipPath id={`${id}gc`}>
+          <path d={GAMCHA_PANEL} />
+        </clipPath>
+        <filter id={`${id}as`} x="-40%" y="-20%" width="180%" height="150%">
+          <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#5A3A1E" floodOpacity="0.32" />
+        </filter>
       </defs>
       <g transform={`translate(0,${P.bob}) rotate(${P.tilt} 0 -60)`}>
-        <ArmG side={-1} shX={84} shY={-392} a={aB} sleeve={kurta} sleeveD={kurtaD} skin={skin} skinD={skinD} rolled thick={1.15} />
         {/* kurta + belly (breathing) */}
         <g transform={`translate(0,-150) scale(${b},${1 + (b - 1) * 0.4}) translate(0,150)`}>
           <path d="M-82,-402 C-108,-380 -116,-300 -116,-240 C-116,-180 -104,-120 -96,-40 L96,-40 C104,-120 116,-180 116,-240 C116,-300 108,-380 82,-402 C42,-418 -42,-418 -82,-402 Z" fill={kurta} stroke={kurtaD} strokeWidth={2.5} />
@@ -258,11 +280,23 @@ export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose;
         </g>
         {/* neck */}
         <path d="M-22,-430 C-22,-414 -20,-404 -18,-396 C-8,-388 8,-388 18,-396 C20,-404 22,-414 22,-430 Z" fill={skinD} />
-        {/* gamcha on his left shoulder (screen right) */}
-        <path d="M30,-410 C70,-416 98,-404 106,-376 C112,-336 108,-276 102,-226 L80,-230 C84,-280 86,-336 80,-366 C74,-386 56,-394 26,-396 Z" fill={`url(#${id}ga)`} stroke="#A94A2A" strokeWidth={2} />
-        {[0, 1, 2, 3].map((i) => (
-          <path key={i} d={`M${86 + i * 3},${-372 + i * 40} C${92 + i * 3},${-370 + i * 40} ${98 + i * 2},${-368 + i * 40} ${104},${-366 + i * 40}`} fill="none" stroke="#F6C9A6" strokeWidth={3} opacity={0.8} />
+        {/* gamcha, part 1: the checked panel hanging down his chest (screen right) — arms pass in front of it */}
+        <path d={GAMCHA_PANEL} fill={`url(#${id}ga)`} stroke="#A94A2A" strokeWidth={2} />
+        <g clipPath={`url(#${id}gc)`} fill="none" stroke="#FBE3C8" strokeWidth={3.2} opacity={0.85}>
+          <path d="M28,-400 L40,-262 M40,-400 L52,-262" />
+          <path d="M10,-352 L80,-356 M10,-322 L80,-326 M10,-292 L80,-296" />
+        </g>
+        {[37, 43, 49, 55, 61].map((fx, i) => (
+          <path key={fx} d={`M${fx},${-272 - i * 0.8} L${fx + 0.5},${-262 - i * 0.8}`} stroke="#C55A35" strokeWidth={2.6} strokeLinecap="round" />
         ))}
+        {/* arms in FRONT of the belly (drop shadow separates the cream sleeves from the cream kurta) */}
+        <g filter={`url(#${id}as)`}>
+          <ArmG side={-1} shX={84} shY={-392} a={aB} sleeve={kurta} sleeveD={kurtaD} skin={skin} skinD={skinD} rolled thick={1.15} />
+          <ArmG side={1} shX={84} shY={-392} a={aF} sleeve={kurta} sleeveD={kurtaD} skin={skin} skinD={skinD} rolled thick={1.15} />
+        </g>
+        {/* gamcha, part 2: the fold draped over his left shoulder, on top of the shoulder cap */}
+        <path d="M14,-408 C40,-421 84,-419 104,-398 C110,-390 109,-380 101,-375 C86,-384 66,-388 50,-386 L22,-386 C18,-393 14,-400 14,-408 Z" fill={`url(#${id}ga)`} stroke="#A94A2A" strokeWidth={2} />
+        <path d="M26,-404 C50,-412 80,-410 98,-394 M30,-396 C54,-402 78,-400 94,-386" fill="none" stroke="#FBE3C8" strokeWidth={3} opacity={0.75} />
         {/* head group */}
         <g transform={`translate(0,${P.nod}) rotate(${P.head} 0 -414)`}>
           <path d="M-57,-492 C-71,-496 -73,-466 -57,-460 Z" fill={skin} stroke={skinD} strokeWidth={2} />
@@ -298,7 +332,6 @@ export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose;
             <path d="M-26,-455 C-20,-459 -12,-460 -6,-456 M8,-456 C14,-460 22,-459 28,-455" fill="none" stroke="#B5B5BD" strokeWidth={2} opacity={0.9} />
           </g>
         </g>
-        <ArmG side={1} shX={84} shY={-392} a={aF} sleeve={kurta} sleeveD={kurtaD} skin={skin} skinD={skinD} rolled thick={1.15} />
       </g>
     </svg>
   );

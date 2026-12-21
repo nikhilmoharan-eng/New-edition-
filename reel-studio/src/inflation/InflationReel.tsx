@@ -3,7 +3,7 @@ import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/fonts";
 import { AbsoluteFill, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import tl from "../timelines/inflation.json";
-import { Bhaiya, bhaiBreath, bhaiSway, blinkAt, CharPose, Jhara, Nikhil, nikBreath, nikDrift } from "./Characters";
+import { Arm, Bhaiya, bhaiBreath, bhaiSway, bhaiyaReach, blinkAt, CharPose, Jhara, Nikhil, nikBreath, nikDrift } from "./Characters";
 
 /*
  * "Inflation vs. Savings Account — the Samosa Stall story" — @niks.finance
@@ -105,6 +105,7 @@ const K = {
   lose: st("lose"),
   l4k: w("lose", 6),
   emerg: st("emerg"),
+  badh: w("emerg", 3),
   emW: w("emerg", 8),
   beat: st("beat"),
   guide: st("guide"),
@@ -116,6 +117,10 @@ const K = {
 };
 const FLIP = K.game + 0.35;
 const WIPE = K.beat - 0.25;
+/** whip-pan from the split cards into the two-shot, landing on "Bhaiya," */
+const WHIP = w("ask", 2) - 0.15;
+const WHIP_D = 0.42;
+const whipU = (t: number) => p(t, WHIP, WHIP_D, Easing.bezier(0.7, 0, 0.2, 1));
 const isDark = (t: number) => t >= FLIP && t < WIPE + 0.3;
 const CLICK = K.follow + 0.45;
 
@@ -303,32 +308,30 @@ const Sparkles: React.FC<{ t: number; at: number; cx: number; cy: number; col?: 
   );
 };
 
-/** rolling odometer — every slot is a fixed 1.15 em tall window; digits carry only when the place below wraps */
-const Odo: React.FC<{ v: number; digits: number; commas: number[]; size: number; col: string; prefix?: string }> = ({ v, digits, commas, size, col, prefix = "₹" }) => {
+/**
+ * digit slots — every slot is a fixed 1.15 em window holding a 0…9,0 strip. Each slot gets its own position,
+ * so only the digit that actually changes rolls (₹1,00,000 → ₹1,03,000 rolls just the "0→3").
+ */
+const Slots: React.FC<{ slots: number[]; commas: number[]; size: number; col: string; prefix?: string }> = ({ slots, commas, size, col, prefix = "₹" }) => {
   const H = size * 1.15;
   const SW = size * 0.44;
   return (
     <div style={{ display: "flex", alignItems: "flex-start", fontFamily: BEB, fontSize: size, lineHeight: `${H}px`, height: H, color: col }}>
-      <span>{prefix}</span>
-      {Array.from({ length: digits }).map((_, i) => {
-        const P = Math.pow(10, digits - 1 - i);
-        const pos = P === 1 ? v % 10 : (Math.floor(v / P) % 10) + Math.min(1, Math.max(0, (v % P) - (P - 1)));
-        const lead = P > 1 && v < P - 0.5;
-        return (
-          <React.Fragment key={i}>
-            {commas.includes(i) && <span style={{ opacity: v >= Math.pow(10, digits - i) ? 1 : 0.15 }}>,</span>}
-            <span style={{ display: "inline-block", height: H, overflow: "hidden", position: "relative", width: SW, opacity: lead ? 0.15 : 1 }}>
-              <span style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${-pos * H}px)`, display: "flex", flexDirection: "column" }}>
-                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, k) => (
-                  <span key={k} style={{ height: H, width: SW, textAlign: "center" }}>
-                    {d}
-                  </span>
-                ))}
-              </span>
+      {prefix && <span>{prefix}</span>}
+      {slots.map((pos, i) => (
+        <React.Fragment key={i}>
+          {commas.includes(i) && <span>,</span>}
+          <span style={{ display: "inline-block", height: H, overflow: "hidden", position: "relative", width: SW }}>
+            <span style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${-pos * H}px)`, display: "flex", flexDirection: "column" }}>
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, k) => (
+                <span key={k} style={{ height: H, width: SW, textAlign: "center" }}>
+                  {d}
+                </span>
+              ))}
             </span>
-          </React.Fragment>
-        );
-      })}
+          </span>
+        </React.Fragment>
+      ))}
     </div>
   );
 };
@@ -352,24 +355,40 @@ const Bubble: React.FC<{ x: number; y: number; w: number; h: number; tail: [numb
 };
 
 /* ===================================================================== TOP ZONE (pill + headline only, 120–360) */
+/*
+ * Strictly sequential: an entry's headline is fully gone (0.25 s out) before the next one starts (next.a ≥ b + 0.28).
+ * Consecutive entries with the same pill text share ONE pill (no re-pop); only its dot changes colour.
+ */
 type Top = { a: number; b: number; pill: string; dot: string; l1: string; l2?: string; c2?: string; dark: boolean };
+const TOP_OUT = 0.25;
 const TOPS: Top[] = [
-  { a: K.past + 0.15, b: K.five - 0.1, pill: "THE SAMOSA TEST", dot: C.gold, l1: "ONE ₹100 NOTE,", l2: "TWO DIFFERENT DEALS", c2: C.blue, dark: false },
-  { a: K.five, b: K.ask - 0.05, pill: "THE SAMOSA TEST", dot: C.coral, l1: "SAME NOTE,", l2: "HALF THE SAMOSAS", c2: C.crimson, dark: false },
-  { a: K.ask + 0.15, b: K.laugh - 0.05, pill: "THE QUESTION", dot: C.blue, l1: "WHERE DID", l2: "5 SAMOSAS GO?", c2: C.blue, dark: false },
-  { a: K.laugh + 0.05, b: K.taakat - 0.1, pill: "BHAIYA'S ANSWER", dot: C.gold, l1: "IT'S NOT", l2: "THE PRICE…", c2: "#C47A12", dark: false },
-  { a: K.taakat, b: K.truth - 0.05, pill: "BHAIYA'S ANSWER", dot: C.coral, l1: "IT'S THE", l2: "NOTE'S POWER", c2: C.crimson, dark: false },
-  { a: K.truth + 0.05, b: K.game - 0.05, pill: "THE REAL LESSON", dot: C.coral, l1: "THIS IS", l2: "INFLATION", c2: C.crimson, dark: false },
-  { a: FLIP + 0.1, b: K.lakh - 0.08, pill: "THE HIDDEN REALITY", dot: C.gold, l1: "YOUR SAVINGS", l2: "ACCOUNT TRAP", c2: C.gold, dark: true },
-  { a: K.lakh, b: K.infl7 - 0.08, pill: "STEP 01 • WHAT BANK SHOWS", dot: C.emerald, l1: "3% SAVINGS", l2: "INTEREST", c2: C.emerald, dark: true },
-  { a: K.infl7, b: K.gave - 0.08, pill: "STEP 02 • REAL INFLATION", dot: C.coral, l1: "7% INFLATION", l2: "BEATS YOUR BANK", c2: C.coral, dark: true },
-  { a: K.gave, b: K.lose - 0.08, pill: "STEP 03 • THE REAL MATH", dot: C.gold, l1: "BANK GIVES,", l2: "INFLATION TAKES", c2: C.coral, dark: true },
-  { a: K.lose, b: K.emerg - 0.08, pill: "STEP 03 • THE REAL MATH", dot: C.coral, l1: "YOUR 'SAFE' MONEY", l2: "IS SHRINKING", c2: C.coral, dark: true },
+  { a: K.past + 0.45, b: K.five - 0.3, pill: "THE SAMOSA TEST", dot: C.gold, l1: "ONE ₹100 NOTE,", l2: "TWO DIFFERENT DEALS", c2: C.blue, dark: false },
+  { a: K.five, b: WHIP - 0.3, pill: "THE SAMOSA TEST", dot: C.coral, l1: "SAME NOTE,", l2: "HALF THE SAMOSAS", c2: C.crimson, dark: false },
+  { a: WHIP + 0.05, b: K.laugh - 0.25, pill: "THE QUESTION", dot: C.blue, l1: "WHERE DID", l2: "5 SAMOSAS GO?", c2: C.blue, dark: false },
+  { a: K.laugh + 0.05, b: K.taakat - 0.35, pill: "BHAIYA'S ANSWER", dot: C.gold, l1: "IT'S NOT", l2: "THE PRICE…", c2: "#C47A12", dark: false },
+  { a: K.taakat - 0.05, b: K.truth - 0.25, pill: "BHAIYA'S ANSWER", dot: C.coral, l1: "IT'S THE", l2: "NOTE'S POWER", c2: C.crimson, dark: false },
+  { a: K.truth + 0.05, b: K.game - 0.25, pill: "THE REAL LESSON", dot: C.coral, l1: "THIS IS", l2: "INFLATION", c2: C.crimson, dark: false },
+  { a: FLIP + 0.1, b: K.lakh - 0.3, pill: "THE HIDDEN REALITY", dot: C.gold, l1: "YOUR SAVINGS", l2: "ACCOUNT TRAP", c2: C.gold, dark: true },
+  { a: K.lakh, b: K.infl7 - 0.3, pill: "STEP 01 • WHAT BANK SHOWS", dot: C.emerald, l1: "3% SAVINGS", l2: "INTEREST", c2: C.emerald, dark: true },
+  { a: K.infl7, b: K.gave - 0.3, pill: "STEP 02 • REAL INFLATION", dot: C.coral, l1: "7% INFLATION", l2: "BEATS YOUR BANK", c2: C.coral, dark: true },
+  { a: K.gave, b: K.lose - 0.3, pill: "STEP 03 • THE REAL MATH", dot: C.gold, l1: "BANK GIVES,", l2: "INFLATION TAKES", c2: C.coral, dark: true },
+  { a: K.lose, b: K.emerg - 0.3, pill: "STEP 03 • THE REAL MATH", dot: C.coral, l1: "YOUR 'SAFE' MONEY", l2: "IS SHRINKING", c2: C.coral, dark: true },
   { a: K.emerg + 0.05, b: WIPE, pill: "REMEMBER", dot: C.gold, l1: "", dark: true },
-  { a: K.beat + 0.1, b: K.guide - 0.08, pill: "THE FIX", dot: C.emerald, l1: "PUT THE REST", l2: "TO WORK", c2: C.teal, dark: false },
-  { a: K.guide, b: K.cta - 0.08, pill: "FREE GUIDE", dot: C.gold, l1: "WANT THIS", l2: "GUIDE FREE?", c2: C.blue, dark: false },
+  { a: K.beat + 0.1, b: K.guide - 0.3, pill: "THE FIX", dot: C.emerald, l1: "PUT THE REST", l2: "TO WORK", c2: C.teal, dark: false },
+  { a: K.guide, b: K.cta - 0.3, pill: "FREE GUIDE", dot: C.gold, l1: "WANT THIS", l2: "GUIDE FREE?", c2: C.blue, dark: false },
   { a: K.cta + 0.05, b: 999, pill: "FOLLOW FOR MORE", dot: C.blue, l1: "MORE MONEY", l2: "TRUTHS AHEAD", c2: C.blue, dark: false },
 ];
+const PILL_GROUPS = (() => {
+  const g: { a: number; b: number; pill: string; dark: boolean; items: Top[] }[] = [];
+  for (const e of TOPS) {
+    const last = g[g.length - 1];
+    if (last && last.pill === e.pill) {
+      last.b = e.b;
+      last.items.push(e);
+    } else g.push({ a: e.a, b: e.b, pill: e.pill, dark: e.dark, items: [e] });
+  }
+  return g;
+})();
 const Masked: React.FC<{ text: string; t: number; at: number; color: string; size: number; stagger?: number; style?: React.CSSProperties }> = ({ text, t, at, color, size, stagger = 0.1, style }) => (
   <div style={{ display: "flex", justifyContent: "center", gap: size * 0.24, flexWrap: "nowrap", ...style }}>
     {text.split(" ").map((wd, i) => {
@@ -382,7 +401,7 @@ const Masked: React.FC<{ text: string; t: number; at: number; color: string; siz
     })}
   </div>
 );
-const TopPill: React.FC<{ dark: boolean; dot: string; pin: number; children: React.ReactNode }> = ({ dark, dot, pin, children }) => (
+const TopPill: React.FC<{ dark: boolean; dot: string; pin: number; pulse?: number; children: React.ReactNode }> = ({ dark, dot, pin, pulse = 0, children }) => (
   <div
     style={{
       height: 54,
@@ -404,7 +423,7 @@ const TopPill: React.FC<{ dark: boolean; dot: string; pin: number; children: Rea
       whiteSpace: "nowrap",
     }}
   >
-    <span style={{ width: 14, height: 14, borderRadius: 7, background: dot, boxShadow: `0 0 14px ${dot}` }} />
+    <span style={{ width: 14, height: 14, borderRadius: 7, background: dot, boxShadow: `0 0 14px ${dot}`, transform: `scale(${1 + 0.7 * pulse})` }} />
     {children}
   </div>
 );
@@ -450,25 +469,27 @@ const HookTop: React.FC<{ t: number }> = ({ t }) => {
 const TopZone: React.FC<{ t: number }> = ({ t }) => (
   <>
     <HookTop t={t} />
-    {TOPS.filter((e) => t > e.a - 0.05 && t < e.b + 0.4).map((e, k) => {
-      const out = p(t, e.b, 0.3, INOUT);
-      const pin = sp(t, e.a);
+    {PILL_GROUPS.filter((g) => t > g.a - 0.05 && t < g.b + TOP_OUT + 0.05).map((g) => {
+      const out = p(t, g.b, TOP_OUT, INOUT);
+      const cur = [...g.items].reverse().find((e) => t >= e.a) || g.items[0];
+      const pulse = cur !== g.items[0] ? Math.sin(p(t, cur.a, 0.35) * Math.PI) : 0;
+      return (
+        <div key={`p${g.a}`} style={{ position: "absolute", top: 128, left: 0, width: 1080, display: "flex", justifyContent: "center", opacity: 1 - out, transform: `translateY(${-24 * out}px)` }}>
+          <TopPill dark={g.dark} dot={cur.dot} pin={sp(t, g.a)} pulse={pulse}>
+            {g.pill}
+          </TopPill>
+        </div>
+      );
+    })}
+    {TOPS.filter((e) => e.l1 && t > e.a - 0.05 && t < e.b + TOP_OUT + 0.05).map((e) => {
+      const out = p(t, e.b, TOP_OUT, INOUT);
       const ink = e.dark ? C.white : C.ink;
       const long = Math.max(e.l1.length, (e.l2 || "").length);
       const size = long > 15 ? 64 : 72;
       return (
-        <div key={k} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 380, opacity: 1 - out, transform: `translateY(${-24 * out}px)` }}>
-          <div style={{ position: "absolute", top: 128, left: 0, width: 1080, display: "flex", justifyContent: "center" }}>
-            <TopPill dark={e.dark} dot={e.dot} pin={pin}>
-              {e.pill}
-            </TopPill>
-          </div>
-          {e.l1 && (
-            <div style={{ position: "absolute", top: 204, left: 40, width: 1000, fontFamily: SANS, fontWeight: 800, fontSize: size, letterSpacing: "-0.03em", lineHeight: 1.0, textAlign: "center" }}>
-              <Masked text={e.l1} t={t} at={e.a + 0.05} color={ink} size={size} />
-              {e.l2 && <Masked text={e.l2} t={t} at={e.a + 0.05 + e.l1.split(" ").length * 0.1} color={e.c2 || ink} size={size} />}
-            </div>
-          )}
+        <div key={`h${e.a}`} style={{ position: "absolute", top: 204, left: 40, width: 1000, fontFamily: SANS, fontWeight: 800, fontSize: size, letterSpacing: "-0.03em", lineHeight: 1.0, textAlign: "center", opacity: 1 - out, transform: `translateY(${-24 * out}px)` }}>
+          <Masked text={e.l1} t={t} at={e.a + 0.05} color={ink} size={size} />
+          {e.l2 && <Masked text={e.l2} t={t} at={e.a + 0.05 + e.l1.split(" ").length * 0.1} color={e.c2 || ink} size={size} />}
         </div>
       );
     })}
@@ -607,18 +628,19 @@ const Kadhai: React.FC<{ x: number; y: number; w: number; t: number; fry?: numbe
 );
 
 /** gradient text drawn in SVG (CSS background-clip:text is unreliable in the renderer) */
-const GoldText: React.FC<{ text: string; w: number; h: number; size: number; family: string; id: string; shine: number; y: number; weight?: number; spacing?: number }> = ({ text, w: W, h: H, size, family, id, shine, y, weight = 400, spacing = 0 }) => (
+const GoldText: React.FC<{ text: string; w: number; h: number; size: number; family: string; id: string; shine: number; y: number; weight?: number; spacing?: number; stroke?: number }> = ({ text, w: W, h: H, size, family, id, shine, y, weight = 400, spacing = 0, stroke = 4 }) => (
   <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ display: "block", overflow: "visible" }}>
     <defs>
       <linearGradient id={id} x1="0" y1="0" x2="1" y2="0.25">
         <stop offset="0" stopColor="#9C6A12" />
         <stop offset={Math.max(0.01, 0.1 + 0.5 * shine)} stopColor="#F5B942" />
-        <stop offset={0.2 + 0.6 * shine} stopColor="#FFF1C4" />
+        <stop offset={0.2 + 0.6 * shine} stopColor="#FFE7A3" />
         <stop offset={Math.min(0.99, 0.35 + 0.6 * shine)} stopColor="#F5B942" />
         <stop offset="1" stopColor="#A9741A" />
       </linearGradient>
     </defs>
-    <text x={W / 2} y={y} textAnchor="middle" fontFamily={family} fontWeight={weight} fontSize={size} letterSpacing={spacing} fill={`url(#${id})`}>
+    {/* dark outline under the fill (paint-order: stroke) keeps the letters readable where the shine is brightest */}
+    <text x={W / 2} y={y} textAnchor="middle" fontFamily={family} fontWeight={weight} fontSize={size} letterSpacing={spacing} fill={`url(#${id})`} stroke="#7A4E0E" strokeWidth={stroke} strokeLinejoin="round" paintOrder="stroke">
       {text}
     </text>
   </svg>
@@ -626,7 +648,7 @@ const GoldText: React.FC<{ text: string; w: number; h: number; size: number; fam
 
 const Signboard: React.FC<{ y: number; t: number }> = ({ y, t }) => (
   <div style={{ position: "absolute", left: 150, top: y, width: 780, height: 104, borderRadius: 18, background: "linear-gradient(180deg, #C8342B, #9E2219)", border: "5px solid #E9B949", boxShadow: "0 16px 40px rgba(120,30,10,0.35), inset 0 0 0 3px rgba(255,220,140,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-    <GoldText text="गरमा-गरम समोसा" w={740} h={96} size={64} family={DEV} weight={800} id="signG" shine={(t * 0.25) % 1} y={70} />
+    <GoldText text="गरमा-गरम समोसा" w={740} h={96} size={64} family={DEV} weight={800} id="signG" shine={(t * 0.25) % 1} y={70} stroke={3} />
   </div>
 );
 
@@ -665,62 +687,112 @@ const Counter: React.FC<{ top: number }> = ({ top }) => (
     </div>
   </>
 );
-const Tray: React.FC<{ x: number; y: number; n: number; t: number }> = ({ x, y, n }) => (
+/** samosa centres on the tray, relative to the tray anchor: bottom row of 3, middle row of 2, one on top */
+const TRAY_SLOTS: [number, number][] = [
+  [-70, -20.5],
+  [0, -20.5],
+  [70, -20.5],
+  [-35, -54.5],
+  [35, -54.5],
+  [0, -88.5],
+];
+const Tray: React.FC<{ x: number; y: number; n: number }> = ({ x, y, n }) => (
   <>
     <svg width={260} height={60} viewBox="-130 -20 260 60" style={{ position: "absolute", left: x - 130, top: y - 20 }}>
       <path d="M-128,-4 C-120,24 120,24 128,-4 C100,4 -100,4 -128,-4 Z" fill="#C9CED8" stroke="#8A93A3" strokeWidth={2} />
     </svg>
-    {Array.from({ length: n }).map((_, i) => (
-      <Samosa key={i} size={70} style={{ position: "absolute", left: x - 105 + (i % 3) * 70 + (i >= 3 ? 35 : 0), top: y - 52 - (i >= 3 ? 34 : 0) }} />
+    {TRAY_SLOTS.slice(0, n).map(([dx, dy], i) => (
+      <Samosa key={i} size={70} style={{ position: "absolute", left: x + dx - 35, top: y + dy - 31.5 }} />
     ))}
   </>
 );
 
 /* ===================================================================== SCENE 1 — HOOK (stall diorama) */
-const TOSS = [0.55, 0.95, 1.35];
+// the jhara stirs in the oil, lifts and flicks one samosa per toss onto the tray (release times below)
+const TOSS = [0.4, 0.88, 1.36];
+const FLIGHT = 0.55;
+const BH1 = { x: 690, y: 1300, s: 1.05 };
+const TRAY1 = { x: 880, y: 1138 };
+const SCOOP: Arm = { sh: 26, el: -46, hr: 53 }; // bowl in the middle of the kadhai
+const FLICK: Arm = { sh: 6, el: -96, hr: 73 }; // bowl lifted above the right rim, face turned to the tray
+const REST: Arm = { sh: 18, el: -70, hr: 30 }; // after he turns to camera: jhara parked in the kadhai
+const HOOK_TURN = 1.9;
+const hookTurn = (t: number) => p(t, HOOK_TURN, 0.45);
+const hookTilt = (t: number) => bhaiSway(t) * (1 - hookTurn(t)) + 0.8 * hookTurn(t);
+const hookArm = (t: number): Arm => {
+  let k = 0;
+  for (const a of TOSS) k = Math.max(k, p(t, a - 0.24, 0.24, E) * (1 - p(t, a + 0.06, 0.34, INOUT)));
+  const stir = Math.sin(t * 7.5) * (1 - k) * (1 - hookTurn(t));
+  const tu = hookTurn(t);
+  const sh = lerp(SCOOP.sh + 3 * stir, FLICK.sh, k);
+  const el = lerp(SCOOP.el - 4 * stir, FLICK.el, k);
+  const hr = lerp(SCOOP.hr! + 4 * stir, FLICK.hr!, k);
+  return { sh: lerp(sh, REST.sh, tu), el: lerp(el, REST.el, tu), hr: lerp(hr, REST.hr!, tu) };
+};
+/** where the jhara bowl is on screen (inside the dolly layer) */
+const bowlAt = (t: number) => {
+  const { tip } = bhaiyaReach(-1, hookArm(t), hookTilt(t));
+  return [BH1.x + tip[0] * BH1.s, BH1.y + tip[1] * BH1.s];
+};
+const bez = (a: number, b: number, c: number, d: number, u: number) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d;
 const SceneHook: React.FC<{ t: number }> = ({ t }) => {
   const dolly = 1 + 0.08 * p(t, 0, 5.6, INOUT);
-  const turn = p(t, 1.85, 0.45);
-  const scoop = t < 1.75 ? Math.sin(t * 7.5) : 0;
+  const turn = hookTurn(t);
   const bh: CharPose = {
     breathe: bhaiBreath(t),
-    tilt: bhaiSway(t) * (1 - turn) + 0.8 * turn,
+    tilt: hookTilt(t),
     head: lerp(-7, 0, turn) + nikDrift(t) * 0.5,
     lookX: lerp(-0.9, 0.1, turn),
     lookY: lerp(0.9, 0, turn),
     blink: blinkAt(t, 1.3),
-    smile: lerp(0.35, 1, p(t, 1.95, 0.35)),
-    open: 0.55 * p(t, 2.0, 0.3) * (1 - p(t, 4.6, 0.4)),
-    squint: 0.55 * p(t, 2.0, 0.3),
+    smile: lerp(0.35, 1, p(t, HOOK_TURN + 0.1, 0.35)),
+    open: 0.55 * p(t, HOOK_TURN + 0.15, 0.3) * (1 - p(t, 4.6, 0.4)),
+    squint: 0.55 * p(t, HOOK_TURN + 0.15, 0.3),
     brow: 0.4 * turn,
-    aB: { sh: lerp(28 + 6 * scoop, 18, turn), el: lerp(-48 - 10 * scoop, -70, turn), hand: "fist", hr: lerp(38 + 8 * scoop, 18, turn), item: <Jhara /> },
+    aB: { ...hookArm(t), hand: "fist", item: <Jhara /> },
     aF: { sh: -14, el: 42, hand: "open" },
   };
   // Nikhil walks in from the left (3/4 back view)
   const walk = p(t, 0.7, 2.0, Easing.bezier(0.33, 0, 0.25, 1));
   const nx = lerp(-180, 190, walk);
+  // steps are driven by distance covered (not time) and the stride matches it, so the feet don't skate:
+  // 370 px over 8 rad of gait phase ≈ 145 px per step ≈ 2·(leg 288 px)·sin 13°
   const moving = t > 0.7 && t < 2.6;
-  const ph = walk * 11;
-  const sw = moving ? Math.sin(ph) * 20 * (1 - p(t, 2.3, 0.3)) : 0;
-  const nk: CharPose = { back: true, breathe: nikBreath(t), legs: [sw, -sw], aB: { sh: -sw * 0.8, el: -8 }, aF: { sh: sw * 0.8, el: 8 }, bob: moving ? -Math.abs(Math.cos(ph)) * 6 : 0, head: nikDrift(t) * 0.6 + 4 };
+  const settle = 1 - p(t, 2.3, 0.3);
+  const ph = walk * 8;
+  const sw = moving ? Math.sin(ph) * 13 * settle : 0;
+  const nk: CharPose = { back: true, breathe: nikBreath(t), legs: [sw, -sw], aB: { sh: -sw * 0.9, el: -8 }, aF: { sh: sw * 0.9, el: 8 }, bob: moving ? -Math.abs(Math.cos(ph)) * 6 * settle : 0, head: nikDrift(t) * 0.6 + 4 };
   return (
     <AbsoluteFill style={stageMask}>
       <WarmBG t={t} />
       <AbsoluteFill style={{ transform: `scale(${dolly})`, transformOrigin: "540px 980px" }}>
         <StallBack t={t} />
-        <Bhaiya x={690} y={1300} s={1.05} id="bh1" pose={bh} />
+        <Bhaiya x={BH1.x} y={BH1.y} s={BH1.s} id="bh1" pose={bh} />
         <Counter top={1150} />
         <Kadhai x={470} y={1130} w={330} t={t} />
         <Steam x={470} y={1080} t={t} />
-        <Tray x={880} y={1138} n={3 + TOSS.filter((a) => t > a + 0.55).length} t={t} />
-        {/* the three tossed samosas */}
+        <Tray x={TRAY1.x} y={TRAY1.y} n={3 + TOSS.filter((a) => t >= a + FLIGHT).length} />
+        {/* three samosas: ride up in the jhara bowl, then arc onto the tray (peak ≈ y 950, well below his chin at ≈ 870) */}
         {TOSS.map((a, i) => {
-          if (t < a || t > a + 0.6) return null;
-          const u = p(t, a, 0.55, Easing.bezier(0.3, 0, 0.7, 1));
-          const tx = 880 - 105 + (i % 3) * 70 + 35 + (i >= 0 ? 35 : 0);
-          const x = lerp(470, tx, u);
-          const y = lerp(1100, 1060, u) - Math.sin(u * Math.PI) * 280;
-          return <Samosa key={i} size={70} style={{ position: "absolute", left: x - 35, top: y - 32, transform: `rotate(${u * 540}deg)` }} />;
+          if (t < a - 0.24 || t >= a + FLIGHT) return null;
+          const [sx, sy] = TRAY_SLOTS[3 + i];
+          const tx = TRAY1.x + sx;
+          const ty = TRAY1.y + sy;
+          let x: number;
+          let y: number;
+          let rot = 0;
+          if (t < a) {
+            [x, y] = bowlAt(t);
+            y -= 24;
+          } else {
+            const [lx, ly0] = bowlAt(a);
+            const ly = ly0 - 24;
+            const u = p(t, a, FLIGHT, Easing.bezier(0.3, 0, 0.6, 1));
+            x = bez(lx, lx + 70, tx - 70, tx, u);
+            y = bez(ly, ly - 80, ty - 130, ty, u);
+            rot = u * 360;
+          }
+          return <Samosa key={i} size={70} style={{ position: "absolute", left: x - 35, top: y - 31.5, transform: `rotate(${rot}deg)`, opacity: p(t, a - 0.24, 0.08) }} />;
         })}
         <Nikhil x={nx} y={1450} s={1.22} id="nk1" pose={nk} />
       </AbsoluteFill>
@@ -734,13 +806,15 @@ const CH = 790;
 const SplitCard: React.FC<{ t: number; today: boolean }> = ({ t, today }) => {
   const col = today ? C.crimson : C.teal;
   const a = today ? K.today : K.past;
-  const enter = sp(t, a - 0.1);
+  // the left card is already rising while the hook cross-fades out, so the stage is never empty
+  const enter = sp(t, a - (today ? 0.1 : 0.32));
   const noteAt = today ? K.note2 : K.note1;
   const flipU = today ? p(t, K.today + 0.35, 0.5, INOUT) : 0;
   const price = flipU < 0.5 ? 10 : 20;
   const popAt = today ? K.five : K.ten;
   const n = today ? 5 : 10;
-  const ghostAt = K.five + 0.45;
+  const ghostAt = K.five + 0.3;
+  const pillAt = today ? K.five + 0.55 : K.ten + 0.75;
   return (
     <div style={{ position: "absolute", width: CW, height: CH, ...glassLight(36), transform: `translateY(${(1 - enter) * 60}px)`, opacity: Math.min(1, enter * 1.5) }}>
       <div style={{ position: "absolute", top: 30, left: 0, width: CW, display: "flex", justifyContent: "center" }}>
@@ -756,20 +830,24 @@ const SplitCard: React.FC<{ t: number; today: boolean }> = ({ t, today }) => {
         </div>
       </div>
       {/* the same ₹100 note */}
-      <div style={{ position: "absolute", top: 206, left: (CW - 320) / 2, transform: `translateX(${(1 - p(t, noteAt - 0.1, 0.5)) * (today ? 400 : -400)}px) rotate(${(1 - p(t, noteAt - 0.1, 0.6)) * (today ? 12 : -12)}deg)`, opacity: p(t, noteAt - 0.1, 0.2) }}>
+      <div style={{ position: "absolute", top: 192, left: (CW - 320) / 2, transform: `translateX(${(1 - p(t, noteAt - 0.1, 0.5)) * (today ? 400 : -400)}px) rotate(${(1 - p(t, noteAt - 0.1, 0.6)) * (today ? 12 : -12)}deg)`, opacity: p(t, noteAt - 0.1, 0.2) }}>
         <Note w={320} h={150} />
       </div>
-      <div style={{ position: "absolute", top: 366, left: 0, width: CW, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 24, color: C.inkSub, opacity: p(t, noteAt, 0.3) }}>
-        ₹100 ÷ ₹{price} =
+      {/* the maths, big enough to read: ₹100 ÷ ₹10 = 10 */}
+      <div style={{ position: "absolute", top: 350, left: 0, width: CW, height: 62, display: "flex", justifyContent: "center", alignItems: "center", gap: 12, fontFamily: SANS, fontWeight: 800, fontSize: 40, letterSpacing: "-0.01em", color: C.ink, opacity: p(t, noteAt + 0.15, 0.3) }}>
+        <span>
+          ₹100 ÷ ₹{price} =
+        </span>
+        <span style={{ display: "inline-block", minWidth: 50, fontFamily: BEB, fontSize: 64, lineHeight: 1, color: col, transform: `scale(${sp(t, popAt + n * 0.07, { damping: 10, stiffness: 220 })})` }}>{n}</span>
       </div>
       {/* plate */}
-      <svg width={420} height={70} viewBox="-210 -20 420 70" style={{ position: "absolute", left: 25, top: 600 }}>
+      <svg width={420} height={70} viewBox="-210 -20 420 70" style={{ position: "absolute", left: 25, top: 604 }}>
         <path d="M-205,-2 C-190,40 190,40 205,-2 C160,10 -160,10 -205,-2 Z" fill="#E7E2D6" stroke="#B9B2A0" strokeWidth={2} />
       </svg>
       {Array.from({ length: 10 }).map((_, i) => {
         const row = i < 5 ? 1 : 0;
         const x = 30 + (i % 5) * 82;
-        const y = 410 + row * 98;
+        const y = 424 + row * 94;
         const real = i < n;
         const at = real ? popAt + i * 0.07 : ghostAt + (i - 5) * 0.06;
         const u = sp(t, at, { damping: 11, stiffness: 220 });
@@ -780,14 +858,14 @@ const SplitCard: React.FC<{ t: number; today: boolean }> = ({ t, today }) => {
           </div>
         );
       })}
-      <div style={{ position: "absolute", top: 680, left: 0, width: CW, display: "flex", justifyContent: "center", opacity: p(t, today ? ghostAt + 0.3 : popAt + 0.6, 0.3), transform: `scale(${0.7 + 0.3 * sp(t, today ? ghostAt + 0.3 : popAt + 0.6)})` }}>
+      <div style={{ position: "absolute", top: 684, left: 0, width: CW, display: "flex", justifyContent: "center", opacity: p(t, pillAt, 0.25), transform: `scale(${0.7 + 0.3 * sp(t, pillAt)})` }}>
         {today ? (
           <Pill col={C.crimson} style={{ fontSize: 30 }}>
             5 MISSING
           </Pill>
         ) : (
           <Pill col={C.teal} style={{ fontSize: 30 }}>
-            10 SAMOSAS ✓
+            FULL PLATE ✓
           </Pill>
         )}
       </div>
@@ -796,19 +874,20 @@ const SplitCard: React.FC<{ t: number; today: boolean }> = ({ t, today }) => {
 };
 
 const SceneSplit: React.FC<{ t: number }> = ({ t }) => {
-  // camera: wide → push on the left card → whip-pan to the right card → pull back + rack onto Nikhil
-  const push = p(t, K.past + 0.9, 1.0, INOUT);
+  // camera: framed on the left card from the first frame → whip-pan to the right card → pull back wide + rack onto Nikhil
   const whip = p(t, K.today - 0.15, 0.45, Easing.bezier(0.7, 0, 0.2, 1));
   const back = p(t, K.five + 0.55, 0.6, INOUT);
-  const leftC = [45 + CW / 2, 960];
-  const rightC = [565 + CW / 2, 960];
-  const target = whip < 1 ? [lerp(leftC[0], rightC[0], whip), 960] : rightC;
-  const z = lerp(1, 1.12, push) * (1 - back) + 1 * back;
-  const cx = lerp(540, target[0], push * (1 - back));
+  const leftX = 45 + CW / 2;
+  const rightX = 565 + CW / 2;
+  const z = lerp(1.2, 1, back);
+  const cx = lerp(lerp(leftX, rightX, whip), 540, back);
   const blurWhip = Math.sin(whip * Math.PI) * 14;
-  const nikIn = p(t, K.five + 0.6, 0.5);
-  const r = rack(t, [[K.five + 0.6, 99]]);
-  const shrug = p(t, K.five + 0.8, 0.35, POPE) * (1 - p(t, K.ask - 0.15, 0.3));
+  // Nikhil rises into frame from below the stage (fully opaque), then shrugs on "Maine poochha"
+  const rise = p(t, K.five + 1.0, 0.45, E);
+  const r = rack(t, [[K.five + 1.0, 99]]);
+  const shrug = p(t, K.five + 1.25, 0.35, POPE);
+  // whip-pan out to the left into the two-shot
+  const wu = whipU(t);
   const nk: CharPose = {
     breathe: nikBreath(t),
     head: nikDrift(t) + 6 * shrug,
@@ -824,7 +903,7 @@ const SceneSplit: React.FC<{ t: number }> = ({ t }) => {
     aF: { sh: -40 * shrug - 4, el: -92 * shrug + 6 },
   };
   return (
-    <AbsoluteFill style={stageMask}>
+    <AbsoluteFill style={{ ...stageMask, transform: `translateX(${-1080 * wu}px)`, filter: wu > 0.02 && wu < 0.98 ? `blur(${Math.sin(wu * Math.PI) * 16}px)` : undefined }}>
       <WarmBG t={t} />
       <AbsoluteFill style={{ ...focus(r, 12, 0.8) }}>
         <AbsoluteFill style={{ transform: `translateX(${(540 - cx) * z}px) scale(${z})`, transformOrigin: "540px 960px", filter: blurWhip > 0.5 ? `blur(${blurWhip}px)` : undefined }}>
@@ -841,11 +920,11 @@ const SceneSplit: React.FC<{ t: number }> = ({ t }) => {
         </AbsoluteFill>
       </AbsoluteFill>
       {/* Nikhil, confused: kya hua? */}
-      {nikIn > 0 && (
-        <AbsoluteFill style={{ opacity: Math.min(1, nikIn * 1.4), transform: `translateY(${(1 - nikIn) * 160}px)` }}>
+      {rise > 0 && (
+        <AbsoluteFill style={{ transform: `translateY(${(1 - rise) * 720}px)` }}>
           <Nikhil x={540} y={1760} s={1.75} id="nk2" pose={nk} />
           {[0, 1, 2].map((i) => {
-            const u = sp(t, K.five + 0.95 + i * 0.12, { damping: 9, stiffness: 200 });
+            const u = sp(t, K.five + 1.3 + i * 0.1, { damping: 9, stiffness: 200 });
             return (
               <div key={i} style={{ position: "absolute", left: [690, 760, 820][i], top: [740, 680, 760][i] + Math.sin(t * 3 + i) * 8, fontFamily: BEB, fontSize: [96, 72, 60][i], color: [C.crimson, C.gold, C.blue][i], transform: `scale(${u}) rotate(${[-10, 12, -4][i]}deg)` }}>
                 ?
@@ -883,8 +962,10 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
     browTilt: 0.35 * p(t, K.aadhe - 0.3, 0.3) * (1 - p(t, K.laugh, 0.4)),
     open: talkOpen(t, askTalk),
     smile: t > K.laugh + 0.3 ? 0.3 : 0,
-    aF: { sh: lerp(-4, -58, holdUp), el: lerp(6, -64, holdUp), hand: "fist", hr: 0, item: holdUp > 0.05 ? <g transform="translate(-60,-78) scale(1)"><foreignObject x={0} y={0} width={120} height={58}><div style={{ transform: "scale(0.2)", transformOrigin: "0 0" }}><Note w={600} h={290} /></div></foreignObject></g> : undefined },
+    // the fist grips the note's lower-left corner (note drawn under the fist)
+    aF: { sh: lerp(-4, -58, holdUp), el: lerp(6, -64, holdUp), hand: "fist", hr: 0, item: holdUp > 0.02 ? <g transform="translate(-20,-50)" opacity={t > K.laugh ? Math.min(1, holdUp * 1.6) : 1}><foreignObject x={0} y={0} width={120} height={58}><div style={{ transform: "scale(0.2)", transformOrigin: "0 0" }}><Note w={600} h={290} /></div></foreignObject></g> : undefined },
   };
+  // laughing: both hands come up to hold the belly
   const bh: CharPose = {
     breathe: bhaiBreath(t),
     tilt: bhaiSway(t),
@@ -897,13 +978,14 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
     smile: Math.max(0.45, laughU, 0.8 * finger),
     open: Math.max(0.85 * laughU * (0.75 + 0.25 * Math.abs(Math.sin(t * 13))), talkOpen(t, bhTalk)),
     brow: 0.3 + 0.5 * finger,
-    aB: { sh: 10, el: -40, hand: "open" },
-    aF: { sh: lerp(-12, -150, finger), el: lerp(40, 22, finger), hand: finger > 0.3 ? "point" : "open", hr: finger > 0.3 ? 0 : null },
+    aB: { sh: lerp(10, 18, laughU), el: lerp(-40, -70, laughU), hand: "open" },
+    aF: { sh: lerp(lerp(-12, -18, laughU), -150, finger), el: lerp(lerp(40, 70, laughU), 22, finger), hand: finger > 0.3 ? "point" : "open", hr: finger > 0.3 ? 0 : null },
   };
-  const bubN = sp(t, K.ask + 0.2) * (1 - p(t, K.laugh + 0.2, 0.3));
+  const bubN = sp(t, WHIP + 0.38) * (1 - p(t, K.laugh + 0.2, 0.3));
   const bubB = sp(t, K.power + 0.05) * (1 - p(t, K.truth - 0.1, 0.3));
+  const wu = whipU(t);
   return (
-    <AbsoluteFill style={stageMask}>
+    <AbsoluteFill style={{ ...stageMask, transform: `translateX(${1080 * (1 - wu)}px)`, filter: wu > 0.02 && wu < 0.98 ? `blur(${Math.sin(wu * Math.PI) * 16}px)` : undefined }}>
       <WarmBG t={t} />
       <AbsoluteFill style={{ transform: `scale(${dolly})`, transformOrigin: "540px 960px" }}>
         <AbsoluteFill style={{ filter: "blur(7px) brightness(0.92)" }}>
@@ -912,7 +994,7 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
         <AbsoluteFill style={focus(rB, 10, 0.82)}>
           <Bhaiya x={770} y={1330} s={1.12} id="bh3" pose={bh} />
           <Counter top={1190} />
-          <Tray x={830} y={1178} n={5} t={t} />
+          <Tray x={830} y={1178} n={5} />
           <Steam x={830} y={1130} t={t} n={3} h={200} />
         </AbsoluteFill>
         <AbsoluteFill style={focus(rN, 10, 0.82)}>
@@ -951,7 +1033,7 @@ const SceneTalk: React.FC<{ t: number }> = ({ t }) => {
 /* ===================================================================== SCENES 4–7 — DATA STAGE (one continuous dark stage) */
 const POWER_FINAL = 103000 / 107000; // ≈ 0.963 → 9.6 samosas
 const BankCard: React.FC<{ t: number; W: number }> = ({ t, W }) => {
-  const v = lerp(100000, 103000, p(t, K.b103 - 0.6, 1.4, INOUT));
+  const g = p(t, K.b103 - 0.5, 1.1, INOUT);
   const drop = p(t, K.c107 + 0.1, 0.7);
   const shrink = 1 - 0.1 * drop;
   return (
@@ -967,7 +1049,7 @@ const BankCard: React.FC<{ t: number; W: number }> = ({ t, W }) => {
       <div style={{ position: "absolute", right: 26, top: 22, padding: "6px 14px", borderRadius: 999, border: "1.5px solid rgba(245,185,66,0.7)", color: C.gold, fontFamily: SANS, fontWeight: 800, fontSize: 18, letterSpacing: "0.1em" }}>EXAMPLE</div>
       <div style={{ position: "absolute", left: 30, top: 80, fontFamily: SANS, fontWeight: 700, fontSize: 22, color: C.sub, letterSpacing: "0.12em" }}>BALANCE</div>
       <div style={{ position: "absolute", left: 26, top: 106 }}>
-        <Odo v={v} digits={6} commas={[1, 3]} size={92} col={v > 100100 ? C.emerald : C.white} />
+        <Slots slots={[1, 0, 3 * g, 0, 0, 0]} commas={[1, 3]} size={92} col={g > 0.04 ? C.emerald : C.white} />
       </div>
       <div style={{ position: "absolute", left: 30, top: 230, fontFamily: SANS, fontWeight: 700, fontSize: 20, color: C.sub, letterSpacing: "0.12em" }}>PURCHASING POWER</div>
       <div style={{ position: "absolute", left: 24, top: 262, display: "flex", gap: (W - 60 - 10 * 46) / 9 }}>
@@ -984,11 +1066,15 @@ const BankCard: React.FC<{ t: number; W: number }> = ({ t, W }) => {
   );
 };
 
+/** a quick jolt: up in 0.08 s, settles over d */
+const bump = (t: number, a: number, d: number) => (t < a ? 0 : p(t, a, 0.08) * (1 - p(t, a + 0.08, d, INOUT)));
+const SHOCK = K.p7 + 0.25;
 const PiP: React.FC<{ t: number }> = ({ t }) => {
   const nodU = p(t, K.good - 0.05, 0.3) * (1 - p(t, K.infl7 - 0.1, 0.3));
-  const shock = p(t, K.c107 - 0.1, 0.25, POPE) * (1 - p(t, K.gave + 0.6, 0.5));
+  // shocked on "7%", jolted again on "₹1,07,000", sad once the ledger lands
+  const shock = p(t, SHOCK, 0.25, POPE) * (1 - p(t, K.gave + 0.6, 0.5));
   const sad = p(t, K.gave + 0.6, 0.5);
-  const sh = shock > 0.05 ? Math.sin(t * 70) * 4 * shock : 0;
+  const sh = Math.sin(t * 70) * 5 * Math.max(bump(t, SHOCK, 0.6), 0.8 * bump(t, K.c107 - 0.1, 0.5));
   const nk: CharPose = {
     breathe: nikBreath(t),
     head: nikDrift(t),
@@ -1012,6 +1098,28 @@ const PiP: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+const SafeLock: React.FC<{ t: number }> = ({ t }) => {
+  const u = sp(t, K.savings, { damping: 12, stiffness: 170 });
+  const out = p(t, K.lakh - 0.3, 0.3, INOUT);
+  if (u <= 0 || out >= 1) return null;
+  const wob = Math.sin((t - K.savings) * 6) * 5 * (1 - p(t, K.savings + 0.4, 1.2));
+  return (
+    <div style={{ position: "absolute", left: 0, width: 1080, top: 1104, display: "flex", justifyContent: "center", opacity: Math.min(1, u * 1.4) * (1 - out), transform: `translateY(${(1 - u) * 40 - 20 * out}px)` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "16px 40px 16px 26px", ...glassDark(999) }}>
+        <svg width={64} height={76} viewBox="-32 -42 64 76" style={{ transform: `rotate(${wob}deg)`, transformOrigin: "50% 20%" }}>
+          <path d="M-15,-10 L-15,-20 C-15,-38 15,-38 15,-20 L15,-10" fill="none" stroke={C.gold} strokeWidth={7} strokeLinecap="round" />
+          <path d="M-26,-8 C-26,-12 -22,-14 -18,-14 L18,-14 C22,-14 26,-12 26,-8 L26,24 C26,28 22,32 18,32 L-18,32 C-22,32 -26,28 -26,24 Z" fill={C.gold} />
+          <circle cx={0} cy={6} r={6} fill="#0B1636" />
+          <path d="M0,8 L0,20" stroke="#0B1636" strokeWidth={5} strokeLinecap="round" />
+        </svg>
+        <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 48, color: C.white, letterSpacing: "0.01em" }}>
+          FEELS SAFE<span style={{ color: C.gold }}>?</span>
+        </span>
+      </div>
+    </div>
+  );
+};
+
 const SceneData: React.FC<{ t: number }> = ({ t }) => {
   const bgIn = p(t, K.game, 0.4);
   // bank card: note (light) → flip → centre → shrink-left beside the PiP
@@ -1022,6 +1130,9 @@ const SceneData: React.FC<{ t: number }> = ({ t }) => {
   const ccx = lerp(lerp(540, 540, flip), 370, toTop);
   const ccy = lerp(lerp(NOTE_BIG.y + NOTE_BIG.h / 2, 880, flip), 616, toTop);
   const angle = flip * 180;
+  // once parked top-left, the card floats with a slight 3-D tilt
+  const tiltX = (4.5 + 0.8 * Math.sin(t * 0.8)) * toTop;
+  const tiltY = (-7 + 1.2 * Math.sin(t * 0.6)) * toTop;
   const pipU = sp(t, K.lakh + 0.3);
   // whisper: everything behind goes soft
   const wh = p(t, K.emerg - 0.05, 0.45, INOUT);
@@ -1037,7 +1148,7 @@ const SceneData: React.FC<{ t: number }> = ({ t }) => {
       <AbsoluteFill style={{ ...stageMask, ...(wh > 0.005 ? { filter: `blur(${24 * wh}px) brightness(${1 - 0.68 * wh})` } : {}) }}>
         {/* card / note flip */}
         <div style={{ position: "absolute", left: ccx - cw / 2, top: ccy - chh / 2, width: cw, height: chh, perspective: 1600 }}>
-          <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `rotateY(${angle}deg)` }}>
+          <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `rotateX(${tiltX}deg) rotateY(${angle + tiltY}deg)` }}>
             <div style={{ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>
               <div style={{ transform: `scale(${cw / NOTE_BIG.w}, ${chh / NOTE_BIG.h})`, transformOrigin: "0 0" }}>
                 <Note w={NOTE_BIG.w} h={NOTE_BIG.h} split={1 - flip} dimRight={1 - flip} />
@@ -1048,6 +1159,8 @@ const SceneData: React.FC<{ t: number }> = ({ t }) => {
             </div>
           </div>
         </div>
+        {/* "feels safe?" — the padlock under the card while the voice says "savings account" */}
+        <SafeLock t={t} />
         {/* PiP: Nikhil reacts */}
         {pipU > 0 && (
           <div style={{ position: "absolute", left: 750, top: 470, width: 290, height: 290, transform: `scale(${pipU})` }}>
@@ -1072,20 +1185,32 @@ const SceneData: React.FC<{ t: number }> = ({ t }) => {
 const PLOT = { x0: 220, x1: 940, base: 500, top: 80 };
 const yOf = (v: number) => PLOT.base - ((v - 100000) / 8000) * (PLOT.base - PLOT.top);
 const Chart: React.FC<{ t: number }> = ({ t }) => {
-  const g = p(t, K.b103 - 0.6, 1.4, INOUT);
-  const c = p(t, K.c107 - 0.6, 1.3, INOUT);
-  const colIn = p(t, K.p3 - 0.1, 0.4);
+  const g = p(t, K.b103 - 0.5, 1.1, INOUT); // emerald grows with "₹1,03,000" (same curve as the card's digit)
+  const c = p(t, K.cost, K.c107 - K.cost, Easing.bezier(0.33, 0, 0.25, 1)); // coral climbs through "Yaani … aaj ₹1,07,000"
+  const colIn = p(t, K.lakhW, 0.4); // empty emerald column on "₹1 lakh"
+  const pct3 = p(t, K.p3, 0.3);
   const coralIn = p(t, K.infl7 + 0.2, 0.4);
-  const line = p(t, K.c107 + 0.7, 0.7, INOUT);
+  const pct7 = p(t, K.p7, 0.3);
+  const line = p(t, K.c107 - 0.1, 0.7, INOUT);
   const balTop = yOf(lerp(100000, 103000, g));
   const costTop = yOf(lerp(100000, 107000, c));
   const intPill = sp(t, K.b103 + 0.7);
+  const costPill = sp(t, K.p7);
+  // MONTH 01 → 12 on "saal bhar baad"
+  const mm = 1 + 11 * p(t, K.interest - 0.02, 1.08, INOUT);
   const bar = (cx: number, top: number, col: string, op: number) => (
     <div style={{ position: "absolute", left: cx - 75, top, width: 150, height: Math.max(0, PLOT.base - top), borderRadius: "16px 16px 4px 4px", background: `linear-gradient(180deg, ${col}, ${col}88)`, boxShadow: `0 0 30px ${col}55`, opacity: op }} />
+  );
+  const slot = (cx: number, col: string, op: number) => (
+    <div style={{ position: "absolute", left: cx - 85, top: PLOT.top, width: 170, height: PLOT.base - PLOT.top, borderRadius: 18, border: `2.5px dashed ${col}`, background: col.replace(/[\d.]+\)$/, "0.07)"), opacity: op }} />
   );
   return (
     <div style={{ position: "absolute", inset: 0, ...glassDark(32) }}>
       <div style={{ position: "absolute", left: 32, top: 22, fontFamily: SANS, fontWeight: 700, fontSize: 22, letterSpacing: "0.1em", color: C.sub }}>AFTER 1 YEAR · ₹1,00,000 EXAMPLE</div>
+      <div style={{ position: "absolute", right: 26, top: 12, height: 50, display: "flex", alignItems: "center", gap: 10, padding: "0 18px", borderRadius: 999, background: "rgba(45,212,191,0.12)", border: "1.5px solid rgba(45,212,191,0.5)", opacity: p(t, K.interest - 0.2, 0.25) * (1 - p(t, K.infl7, 0.3, INOUT)), transform: `scale(${0.8 + 0.2 * sp(t, K.interest - 0.2)})` }}>
+        <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 20, letterSpacing: "0.12em", color: C.emerald }}>MONTH</span>
+        <Slots slots={[Math.min(1, Math.max(0, mm - 9)), mm < 10 ? mm : mm - 10]} commas={[]} size={34} col={C.white} prefix="" />
+      </div>
       {[100000, 102000, 104000, 106000, 108000].map((v) => (
         <React.Fragment key={v}>
           <div style={{ position: "absolute", left: 24, width: 180, top: yOf(v) - 14, textAlign: "right", fontFamily: SANS, fontWeight: 700, fontSize: 20, color: "rgba(245,247,255,0.5)" }}>{inr(v)}</div>
@@ -1093,10 +1218,12 @@ const Chart: React.FC<{ t: number }> = ({ t }) => {
         </React.Fragment>
       ))}
       {/* emerald: your balance */}
-      <div style={{ position: "absolute", left: 380 - 85, top: PLOT.top, width: 170, height: PLOT.base - PLOT.top, borderRadius: 18, border: "2px dashed rgba(45,212,191,0.35)", opacity: colIn * (1 - g) }} />
+      {slot(380, "rgba(45,212,191,0.65)", colIn * (1 - g))}
       {bar(380, balTop, C.emerald, colIn)}
       <div style={{ position: "absolute", left: 380 - 120, width: 240, top: balTop - 46, textAlign: "center", fontFamily: BEB, fontSize: 40, color: C.emerald, opacity: p(t, K.b103 + 0.5, 0.3) }}>₹1,03,000</div>
-      <div style={{ position: "absolute", left: 380 - 160, width: 320, top: PLOT.base + 14, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 22, color: C.emerald, letterSpacing: "0.06em", opacity: colIn }}>YOUR BALANCE · 3%</div>
+      <div style={{ position: "absolute", left: 380 - 160, width: 320, top: PLOT.base + 14, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 22, color: C.emerald, letterSpacing: "0.06em", opacity: colIn, whiteSpace: "nowrap" }}>
+        YOUR BALANCE<span style={{ opacity: pct3 }}> · 3%</span>
+      </div>
       {intPill > 0 && (
         <div style={{ position: "absolute", left: 380 - 175, width: 350, top: balTop - 118, display: "flex", justifyContent: "center", transform: `scale(${0.7 + 0.3 * intPill})`, opacity: Math.min(1, intPill * 1.5) * (1 - 0.55 * p(t, K.infl7, 0.4)) }}>
           <Pill col={C.emerald} style={{ fontSize: 26, background: "rgba(8,40,40,0.9)" }}>
@@ -1105,23 +1232,28 @@ const Chart: React.FC<{ t: number }> = ({ t }) => {
         </div>
       )}
       <Sparkles t={t} at={K.b103 + 0.7} cx={380} cy={balTop - 90} />
-      {/* coral: cost of the same stuff */}
+      {/* coral: cost of the same stuff — the +7% pill lands on "7%" at the height the bar will reach */}
       {coralIn > 0 && (
         <>
+          {slot(700, "rgba(248,113,113,0.65)", coralIn * (1 - c))}
           {bar(700, costTop, C.coral, coralIn)}
-          <div style={{ position: "absolute", left: 700 - 170, width: 340, top: PLOT.base + 14, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 22, color: C.coral, letterSpacing: "0.06em", opacity: coralIn }}>COST OF SAME STUFF · 7%</div>
-          <div style={{ position: "absolute", left: 700 - 170, width: 340, top: costTop - 62, display: "flex", justifyContent: "center", transform: `scale(${0.7 + 0.3 * sp(t, K.c107 + 0.6)})`, opacity: p(t, K.c107 + 0.6, 0.25) }}>
-            <Pill col={C.coral} style={{ fontSize: 24, background: "rgba(60,10,10,0.9)", padding: "8px 18px" }}>
-              +7% COST OF LIVING
-            </Pill>
+          <div style={{ position: "absolute", left: 700 - 175, width: 350, top: PLOT.base + 14, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 22, color: C.coral, letterSpacing: "0.06em", opacity: coralIn, whiteSpace: "nowrap" }}>
+            COST OF SAME STUFF<span style={{ opacity: pct7 }}> · 7%</span>
           </div>
+          {costPill > 0 && (
+            <div style={{ position: "absolute", left: 700 - 170, width: 340, top: yOf(107000) - 62, display: "flex", justifyContent: "center", transform: `scale(${0.7 + 0.3 * costPill})`, opacity: Math.min(1, costPill * 1.5) }}>
+              <Pill col={C.coral} style={{ fontSize: 24, background: "rgba(60,10,10,0.9)", padding: "8px 18px" }}>
+                +7% COST OF LIVING
+              </Pill>
+            </div>
+          )}
         </>
       )}
       {/* inflation line */}
       {line > 0 && (
         <>
           <div style={{ position: "absolute", left: PLOT.x0, top: yOf(107000) - 2, width: (PLOT.x1 - PLOT.x0) * line, height: 0, borderTop: `4px dashed ${C.crimson}`, filter: `drop-shadow(0 0 8px ${C.crimson})` }} />
-          <div style={{ position: "absolute", left: PLOT.x0 + 8, top: yOf(107000) + 10, fontFamily: SANS, fontWeight: 800, fontSize: 21, color: C.coral, opacity: p(t, K.c107 + 1.1, 0.3), whiteSpace: "nowrap" }}>INFLATION LINE: ₹1,07,000</div>
+          <div style={{ position: "absolute", left: PLOT.x0 + 8, top: yOf(107000) + 10, fontFamily: SANS, fontWeight: 800, fontSize: 21, color: C.coral, opacity: p(t, K.c107 + 0.4, 0.3), whiteSpace: "nowrap" }}>INFLATION LINE: ₹1,07,000</div>
         </>
       )}
     </div>
@@ -1131,8 +1263,9 @@ const Chart: React.FC<{ t: number }> = ({ t }) => {
 const Ledger: React.FC<{ t: number; u: number }> = ({ t, u }) => {
   const r1 = sp(t, K.g3k - 0.1);
   const r2 = sp(t, K.t7k - 0.1);
-  const tot = p(t, K.l4k - 0.45, 0.9, INOUT);
-  const v = lerp(0, 4000, tot);
+  // the total only exists once it starts rolling (no "−₹0,000" placeholder); only the thousands digit moves
+  const tot = p(t, K.l4k - 0.4, 0.75, INOUT);
+  const totIn = p(t, K.l4k - 0.45, 0.15);
   const row = (k: number, label: string, val: string, col: string, uu: number) => (
     <div style={{ position: "absolute", left: 36, right: 36, top: 92 + k * 104, height: 86, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 26px", borderRadius: 22, background: `${col}14`, border: `1.5px solid ${col}55`, opacity: Math.min(1, uu * 1.4), transform: `translateX(${(1 - uu) * 80}px)` }}>
       <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 32, color: C.white }}>{label}</span>
@@ -1148,21 +1281,30 @@ const Ledger: React.FC<{ t: number; u: number }> = ({ t, u }) => {
         {row(0, "Bank Interest (3%)", "+₹3,000", C.emerald, r1)}
         {row(1, "Real Inflation (7%)", "−₹7,000", C.coral, r2)}
         <div style={{ position: "absolute", left: 36, right: 36, top: 312, height: 3, background: "rgba(255,255,255,0.18)", opacity: p(t, K.lose, 0.3) }} />
-        <div style={{ position: "absolute", left: 0, right: 0, top: 336, display: "flex", justifyContent: "center", alignItems: "flex-start", opacity: p(t, K.lose + 0.2, 0.4) }}>
-          <span style={{ fontFamily: BEB, fontSize: 130, lineHeight: `${130 * 1.15}px`, color: C.coral }}>−</span>
-          <Odo v={v} digits={4} commas={[1]} size={130} col={C.coral} />
-        </div>
+        {totIn > 0 && (
+          <div style={{ position: "absolute", left: 0, right: 0, top: 336, display: "flex", justifyContent: "center", alignItems: "flex-start", opacity: totIn, transform: `scale(${0.9 + 0.1 * totIn})` }}>
+            <span style={{ fontFamily: BEB, fontSize: 130, lineHeight: `${130 * 1.15}px`, color: C.coral }}>−</span>
+            <Slots slots={[4 * tot, 0, 0, 0]} commas={[1]} size={130} col={C.coral} />
+          </div>
+        )}
         <div style={{ position: "absolute", left: 0, right: 0, top: 506, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 28, letterSpacing: "0.14em", color: C.white, opacity: p(t, K.l4k + 0.5, 0.4) }}>REAL VALUE LOST / YEAR</div>
       </div>
     </>
   );
 };
 
+/** voice order: "Savings account" → "paisa badhaane ke liye nahi" → "sirf emergency fund" */
 const Whisper: React.FC<{ t: number; u: number; drift: number }> = ({ t, u, drift }) => {
   const shield = sp(t, K.emerg + 0.1, { damping: 12, stiffness: 150 });
-  const l1 = p(t, K.emerg + 0.3, 0.6);
-  const l2 = p(t, K.emW - 0.05, 0.6);
-  const l3 = p(t, K.emW + 0.9, 0.6);
+  const l1 = p(t, K.emerg + 0.3, 0.5);
+  const l2 = p(t, K.badh - 0.05, 0.5);
+  const l3 = p(t, K.emW - 0.05, 0.6);
+  const mark = (ok: boolean, size: number) => (
+    <svg width={size} height={size} viewBox="-20 -20 40 40" style={{ flexShrink: 0 }}>
+      <circle r={18} fill={ok ? "rgba(245,185,66,0.18)" : "rgba(248,113,113,0.16)"} stroke={ok ? C.gold : C.coral} strokeWidth={3} />
+      {ok ? <path d="M-9,1 L-3,7 L9,-6" fill="none" stroke={C.gold} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" /> : <path d="M-7,-7 L7,7 M7,-7 L-7,7" stroke={C.coral} strokeWidth={4.5} strokeLinecap="round" />}
+    </svg>
+  );
   return (
     <AbsoluteFill style={{ opacity: Math.min(1, u * 1.3) }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${drift})`, transformOrigin: "540px 920px" }}>
@@ -1182,10 +1324,16 @@ const Whisper: React.FC<{ t: number; u: number; drift: number }> = ({ t, u, drif
             <path d="M0,-20 L0,-26" stroke="#0B1636" strokeWidth={4} strokeLinecap="round" />
           </svg>
         </div>
-        <div style={{ position: "absolute", left: 40, width: 1000, top: 820, textAlign: "center", fontFamily: SANS, fontWeight: 800, letterSpacing: "-0.02em" }}>
-          <div style={{ fontSize: 66, color: C.white, opacity: l1, transform: `translateY(${(1 - l1) * 30}px)` }}>Savings Account =</div>
-          <div style={{ fontSize: 76, color: C.gold, opacity: l2, transform: `translateY(${(1 - l2) * 30}px)`, marginTop: 8, filter: "drop-shadow(0 0 24px rgba(245,185,66,0.35))" }}>Emergency Fund Only.</div>
-          <div style={{ fontSize: 48, color: C.sub, opacity: l3, transform: `translateY(${(1 - l3) * 30}px)`, marginTop: 34, fontWeight: 700 }}>Not For Growing Wealth.</div>
+        <div style={{ position: "absolute", left: 40, width: 1000, top: 816, display: "flex", flexDirection: "column", alignItems: "center", fontFamily: SANS, fontWeight: 800, letterSpacing: "-0.02em" }}>
+          <div style={{ fontSize: 68, color: C.white, opacity: l1, transform: `translateY(${(1 - l1) * 30}px)` }}>Savings Account</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 22, fontSize: 48, color: C.coral, opacity: l2, transform: `translateY(${(1 - l2) * 30}px)` }}>
+            {mark(false, 54)}
+            <span style={{ textDecoration: "line-through", textDecorationThickness: "4px" }}>For Growing Wealth</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 20, fontSize: 74, color: C.gold, opacity: l3, transform: `translateY(${(1 - l3) * 30}px) scale(${0.92 + 0.08 * sp(t, K.emW - 0.05)})`, filter: "drop-shadow(0 0 24px rgba(245,185,66,0.35))" }}>
+            {mark(true, 76)}
+            <span>Emergency Fund Only</span>
+          </div>
         </div>
       </div>
     </AbsoluteFill>
@@ -1241,36 +1389,75 @@ const Book: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+/** perspective floor: converging lines + receding rows that scroll toward the camera */
+const Floor: React.FC<{ t: number; op: number }> = ({ t, op }) => {
+  const VX = 540;
+  const VY = 880; // vanishing point (just behind the book)
+  const TOP = 1030;
+  const BOT = 1460;
+  const H0 = BOT - VY;
+  const rows = Array.from({ length: 9 }).map((_, k) => {
+    const z = 1 + (k + 1 - ((t * 0.45) % 1)) * 0.55;
+    return { y: VY + H0 / z, o: Math.min(1, 1.6 / z) };
+  });
+  return (
+    <svg width={1080} height={BOT - TOP} viewBox={`0 ${TOP} 1080 ${BOT - TOP}`} style={{ position: "absolute", left: 0, top: TOP, opacity: op }}>
+      <defs>
+        <linearGradient id="floorFade" x1="0" y1={TOP} x2="0" y2={BOT} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.35" stopColor="#fff" stopOpacity="1" />
+          <stop offset="1" stopColor="#fff" stopOpacity="1" />
+        </linearGradient>
+        <mask id="floorMask">
+          <rect x={0} y={TOP} width={1080} height={BOT - TOP} fill="url(#floorFade)" />
+        </mask>
+      </defs>
+      <g mask="url(#floorMask)" stroke="rgba(59,130,246,0.38)" strokeWidth={2.2} fill="none">
+        {Array.from({ length: 17 }).map((_, i) => {
+          const bx = VX + (i - 8) * 150;
+          const k = (TOP - VY) / H0;
+          return <path key={i} d={`M${VX + (bx - VX) * k},${TOP} L${bx},${BOT}`} />;
+        })}
+        {rows.filter((r) => r.y >= TOP && r.y <= BOT).map((r, i) => (
+          <path key={i} d={`M0,${r.y} L1080,${r.y}`} opacity={r.o} />
+        ))}
+      </g>
+    </svg>
+  );
+};
+
+const PROF = { x: 140, y: 1000, w: 800, h: 420 };
+const FOLLOW_BTN = { x: 210, y: 296, w: 380, h: 96 }; // inside the profile card
 const SceneOutro: React.FC<{ t: number }> = ({ t }) => {
   const wipe = p(t, WIPE, 0.6, Easing.bezier(0.7, 0, 0.2, 1));
   const bookU = sp(t, K.beat + 0.15, { damping: 13, stiffness: 120 });
   const fl = Math.sin(t * 1.6) * 14;
   const barU = sp(t, K.comment - 0.2);
-  const typed = Math.round(lerp(0, 9, p(t, K.kw - 0.25, 0.75, Easing.bezier(0.45, 0, 0.55, 1))));
-  const sent = p(t, K.kw + 0.65, 0.3);
+  const barOut = p(t, K.cta - 0.1, 0.3, INOUT);
+  const typed = Math.round(lerp(0, 9, p(t, K.kw - 0.2, 0.6, Easing.bezier(0.45, 0, 0.55, 1))));
+  const sent = p(t, K.kw + 0.45, 0.3);
   const r = rack(t, [[K.cta - 0.05, 99]]);
-  const prof = sp(t, K.cta + 0.05, { damping: 13, stiffness: 150 });
+  const prof = sp(t, K.cta + 0.1, { damping: 13, stiffness: 150 });
   const press = p(t, CLICK - 0.06, 0.06) * (1 - p(t, CLICK + 0.04, 0.12));
   const followed = t >= CLICK + 0.02;
   const curIn = p(t, K.follow - 0.25, 0.6);
-  const curX = lerp(980, 760, curIn);
-  const curY = lerp(1420, 1048, curIn);
+  const btnX = PROF.x + FOLLOW_BTN.x + FOLLOW_BTN.w * 0.55;
+  const btnY = PROF.y + FOLLOW_BTN.y + FOLLOW_BTN.h * 0.55;
+  const curX = lerp(1000, btnX, curIn);
+  const curY = lerp(1500, btnY, curIn);
   return (
     <AbsoluteFill style={{ clipPath: `inset(${(1 - wipe) * 100}% 0 0 0)` }}>
       <WarmBG t={t} />
-      {/* perspective floor */}
-      <div style={{ position: "absolute", left: -540, top: 1060, width: 2160, height: 700, perspective: 700, overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, transform: "rotateX(68deg)", transformOrigin: "50% 0", backgroundImage: "linear-gradient(rgba(59,130,246,0.22) 2px, transparent 2px), linear-gradient(90deg, rgba(59,130,246,0.22) 2px, transparent 2px)", backgroundSize: "90px 90px", backgroundPosition: `0 ${(t * 40) % 90}px`, maskImage: "linear-gradient(to bottom, black, transparent 85%)" }} />
-      </div>
+      <Floor t={t} op={p(t, K.beat, 0.6)} />
       <AbsoluteFill style={{ ...stageMask, ...focus(r, 14, 0.85) }}>
         {/* book */}
         <div style={{ position: "absolute", left: 540 - 180, top: 470 + fl + (1 - bookU) * 300, opacity: Math.min(1, bookU * 1.5), transform: `scale(${0.85 + 0.15 * bookU})` }}>
           <Book t={t} />
         </div>
         <div style={{ position: "absolute", left: 540 - 170, top: 1010, width: 340, height: 40, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(20,30,70,0.28), rgba(20,30,70,0) 70%)", transform: `scale(${1 - fl / 80})`, opacity: bookU }} />
-        {/* comment bar */}
-        {barU > 0 && (
-          <div style={{ position: "absolute", left: 90, top: 1130, width: 900, height: 120, ...glassLight(60), display: "flex", alignItems: "center", gap: 20, padding: "0 20px 0 26px", transform: `translateY(${(1 - barU) * 80}px)`, opacity: Math.min(1, barU * 1.5) }}>
+        {/* comment bar — hands over to the profile card on "aur abhi follow karo" */}
+        {barU > 0 && barOut < 1 && (
+          <div style={{ position: "absolute", left: 90, top: 1130, width: 900, height: 120, ...glassLight(60), display: "flex", alignItems: "center", gap: 20, padding: "0 20px 0 26px", transform: `translateY(${(1 - barU) * 80 + 40 * barOut}px)`, opacity: Math.min(1, barU * 1.5) * (1 - barOut) }}>
             <div style={{ width: 72, height: 72, borderRadius: 36, background: "linear-gradient(135deg, #F5B942, #E07A2C)", flexShrink: 0 }} />
             <div style={{ flex: 1, fontFamily: SANS, fontWeight: 800, fontSize: 44, color: typed ? C.ink : "rgba(20,26,46,0.35)", letterSpacing: typed ? "0.04em" : 0 }}>
               {typed ? "INFLATION".slice(0, typed) : "Add a comment…"}
@@ -1290,20 +1477,20 @@ const SceneOutro: React.FC<{ t: number }> = ({ t }) => {
           </div>
         )}
       </AbsoluteFill>
-      {/* profile card (rack focus) */}
+      {/* profile card, below the book (rack focus pulls to it) */}
       {prof > 0 && (
-        <div style={{ position: "absolute", left: 110, top: 640, width: 860, height: 520, ...glassLight(44), transform: `scale(${0.7 + 0.3 * prof})`, opacity: Math.min(1, prof * 1.5) }}>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 44, display: "flex", justifyContent: "center" }}>
-            <div style={{ width: 150, height: 150, borderRadius: 75, padding: 6, background: `conic-gradient(${C.gold}, #E07A2C, ${C.blue}, ${C.gold})` }}>
-              <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "linear-gradient(135deg, #0E2160, #1C3A94)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BEB, fontSize: 84, color: C.gold }}>N</div>
+        <div style={{ position: "absolute", left: PROF.x, top: PROF.y, width: PROF.w, height: PROF.h, ...glassLight(44), transform: `translateY(${(1 - prof) * 60}px) scale(${0.8 + 0.2 * prof})`, opacity: Math.min(1, prof * 1.5) }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 30, display: "flex", justifyContent: "center" }}>
+            <div style={{ width: 132, height: 132, borderRadius: 66, padding: 6, background: `conic-gradient(${C.gold}, #E07A2C, ${C.blue}, ${C.gold})` }}>
+              <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "linear-gradient(135deg, #0E2160, #1C3A94)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BEB, fontSize: 74, color: C.gold }}>N</div>
             </div>
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 214, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 52, color: C.ink, letterSpacing: "-0.02em" }}>@niks.finance</div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 284, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 30, color: C.inkSub }}>Smart Money · Zero Traps</div>
-          <div style={{ position: "absolute", left: 230, top: 360, width: 400, height: 104, borderRadius: 52, background: followed ? C.emerald : C.blue, boxShadow: followed ? "0 16px 40px rgba(45,212,191,0.45)" : "0 16px 40px rgba(59,130,246,0.45)", display: "flex", alignItems: "center", justifyContent: "center", gap: 14, fontFamily: SANS, fontWeight: 800, fontSize: 44, color: followed ? "#053B35" : "#fff", transform: `scale(${1 - 0.06 * press + (followed ? 0.06 * Math.sin(p(t, CLICK, 0.35) * Math.PI) : 0)})` }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 176, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 48, color: C.ink, letterSpacing: "-0.02em" }}>@niks.finance</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 240, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 28, color: C.inkSub }}>Smart Money · Zero Traps</div>
+          <div style={{ position: "absolute", left: FOLLOW_BTN.x, top: FOLLOW_BTN.y, width: FOLLOW_BTN.w, height: FOLLOW_BTN.h, borderRadius: FOLLOW_BTN.h / 2, background: followed ? C.emerald : C.blue, boxShadow: followed ? "0 16px 40px rgba(45,212,191,0.45)" : "0 16px 40px rgba(59,130,246,0.45)", display: "flex", alignItems: "center", justifyContent: "center", gap: 14, fontFamily: SANS, fontWeight: 800, fontSize: 42, color: followed ? "#053B35" : "#fff", transform: `scale(${1 - 0.06 * press + (followed ? 0.06 * Math.sin(p(t, CLICK, 0.35) * Math.PI) : 0)})` }}>
             {followed ? "Following ✓" : "Follow"}
           </div>
-          <Ripple x={430} y={412} t={t} at={CLICK} col={C.emerald} />
+          <Ripple x={FOLLOW_BTN.x + FOLLOW_BTN.w * 0.55} y={FOLLOW_BTN.y + FOLLOW_BTN.h * 0.55} t={t} at={CLICK} col={C.emerald} />
         </div>
       )}
       {t > K.follow - 0.3 && <Cursor x={curX} y={curY} press={press} op={curIn * (1 - p(t, CLICK + 0.9, 0.4))} />}
@@ -1324,16 +1511,30 @@ const Grain: React.FC<{ f: number; dark: boolean }> = ({ f, dark }) => (
 /* ===================================================================== THE REEL */
 const SCENES: [number, number, React.FC<{ t: number }>, number][] = [
   [0, K.past + 0.3, SceneHook, 0.3],
-  [K.past - 0.28, K.ask + 0.3, SceneSplit, 0.3],
-  [K.ask - 0.28, K.game + 0.5, SceneTalk, 0.3],
+  [K.past - 0.28, WHIP + WHIP_D + 0.05, SceneSplit, 0.3],
+  [WHIP, K.game + 0.5, SceneTalk, 0.01], // enters by whip-pan, not a crossfade
   [K.game - 0.02, WIPE + 0.8, SceneData, 0.01],
   [WIPE, 999, SceneOutro, 0.01],
 ];
 
+/** times at which an eased roll of `steps` digits lands on each whole digit (one tick per digit) */
+const solveEase = (e: (x: number) => number, y: number) => {
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const m = (lo + hi) / 2;
+    if (e(m) < y) lo = m;
+    else hi = m;
+  }
+  return (lo + hi) / 2;
+};
+const ticks = (a: number, d: number, steps: number, vol: number) =>
+  Array.from({ length: steps }).map((_, k) => [a + d * solveEase(INOUT, Math.min(0.985, (k + 1) / steps)), "tick", vol] as [number, string, number]);
+
 const SFX: [number, string, number, number?][] = [
   [0.0, "sizzle", 0.16, 5.4],
   [0.02, "whoosh", 0.35],
-  ...TOSS.map((a) => [a + 0.5, "pop", 0.35] as [number, string, number]),
+  ...TOSS.map((a) => [a + FLIGHT, "pop", 0.35] as [number, string, number]),
   [K.infl - 0.05, "impact", 0.5],
   [K.samjhaya, "chime", 0.35],
   [K.sec60 - 0.15, "tick", 0.45],
@@ -1347,10 +1548,11 @@ const SFX: [number, string, number, number?][] = [
   [K.today + 0.6, "stamp", 0.35],
   [K.note2 - 0.1, "cash", 0.3],
   ...Array.from({ length: 5 }).map((_, i) => [K.five + i * 0.07, "pop", 0.25] as [number, string, number]),
-  [K.five + 0.45, "buzz", 0.35],
-  [K.five + 0.95, "pop", 0.3],
-  [K.ask - 0.25, "whoosh2", 0.4],
-  [K.ask + 0.2, "pop", 0.4],
+  [K.five + 0.3, "buzz", 0.35],
+  [K.five + 1.0, "whoosh", 0.22],
+  [K.five + 1.3, "pop", 0.3],
+  [WHIP - 0.02, "whoosh2", 0.5],
+  [WHIP + 0.38, "pop", 0.4],
   [K.laugh - 0.05, "whoosh", 0.25],
   [K.power + 0.05, "pop", 0.4],
   [K.taakat - 0.05, "glass", 0.45],
@@ -1359,34 +1561,38 @@ const SFX: [number, string, number, number?][] = [
   [K.truth, "swell", 0.3],
   [K.game, "whoosh2", 0.45],
   [K.game + 0.25, "subdrop", 0.5],
+  [K.savings + 0.05, "click", 0.3],
   [K.lakh - 0.2, "whoosh", 0.35],
   [K.lakh + 0.3, "pop", 0.35],
+  [K.lakhW, "pop", 0.2],
+  [K.interest - 0.2, "pop", 0.22],
+  ...ticks(K.interest - 0.02, 1.08, 11, 0.22),
   [K.p3 - 0.05, "ding", 0.4],
-  [K.b103 - 0.6, "counter", 0.3, 1.4],
+  ...ticks(K.b103 - 0.5, 1.1, 3, 0.4),
   [K.b103 + 0.7, "coin", 0.45],
   [K.b103 + 0.75, "chime", 0.35],
   [K.good, "pop", 0.35],
   [K.infl7, "riser", 0.35],
   [K.p7, "alarm", 0.3],
-  [K.c107 - 0.6, "counter", 0.3, 1.3],
+  [K.cost, "counter", 0.14, K.c107 - K.cost],
   [K.c107 - 0.1, "impact", 0.5],
-  [K.c107 + 0.7, "whoosh", 0.3],
   [K.gave - 0.1, "whoosh2", 0.4],
   [K.g3k - 0.1, "pop", 0.4],
   [K.t7k - 0.1, "stamp", 0.5],
   [K.t7k, "thump", 0.45],
-  [K.l4k - 0.45, "counter", 0.35, 0.9],
+  ...ticks(K.l4k - 0.4, 0.75, 4, 0.42),
   [K.l4k + 0.5, "lowhit", 0.55],
   [K.emerg - 0.05, "subdrop", 0.6],
   [K.emerg + 0.1, "swell", 0.3],
+  [K.badh, "thump", 0.4],
   [K.emW, "chime", 0.35],
   [WIPE, "whoosh", 0.45],
   [WIPE + 0.1, "swell", 0.35],
   [K.beat + 0.15, "powerup", 0.35],
   [K.comment - 0.2, "pop", 0.35],
-  ...Array.from({ length: 9 }).map((_, i) => [K.kw - 0.25 + i * 0.083, "key", 0.3] as [number, string, number]),
-  [K.kw + 0.65, "ding", 0.4],
-  [K.cta - 0.05, "whoosh2", 0.4],
+  ...Array.from({ length: 9 }).map((_, i) => [K.kw - 0.2 + i * 0.067, "key", 0.3] as [number, string, number]),
+  [K.kw + 0.45, "ding", 0.4],
+  [K.cta, "whoosh2", 0.4],
   [CLICK, "click", 0.6],
   [CLICK + 0.1, "bell", 0.45],
 ];
