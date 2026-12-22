@@ -11,6 +11,7 @@ import { LiquidityReel, LIQ_SEC } from "./liquidity/LiquidityReel";
 import { NoCostEmiReel, EMI_SEC } from "./emi/NoCostEmiReel";
 import { EmiCover } from "./emi/EmiCover";
 import { MinDueReel, MIN_DUE_SEC } from "./cc/MinDueReel";
+import { InflationCover } from "./inflation/InflationCover";
 import { InflationReel, INFLATION_SEC } from "./inflation/InflationReel";
 import { StarterReel, STARTER_SEC } from "./storykit/StarterReel";
 import { Ep1Board, Ep1BoardSheet } from "./storyboard/Ep1Board";
@@ -53,6 +54,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="StoryStarter9x16" component={StarterReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(STARTER_SEC * 60)} />
     </Folder>
     <Folder name="Inflation-Samosa">
+      <Still id="InflationCover" component={InflationCover} width={1080} height={1920} />
       <Composition id="Inflation9x16" component={InflationReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(INFLATION_SEC * 60)} />
     </Folder>
     <Folder name="Min-Due">

@@ -75,3 +75,8 @@ Drop beats for a shorter reel; keep hook, dialogue, proof and call to action.
 `Nikhil` (young customer, the channel's host) and `Bhaiya` (vendor, about 45) take `look` to change shirt, scarf and hair colours:
 `<Bhaiya look={{ scarf: ["#5FB58A", "#2F7D57", "#1F5A3D"], hair: "#3A3A40" }} … />`. For someone structurally different
 (a woman, a child), copy a rig in `Characters.tsx` and redraw head, hair and clothes; keep the bones and the pose API.
+
+## Cover (when asked)
+Copy `src/inflation/InflationCover.tsx` (a `Still`, 1080x1920): brand pill, two-line Bebas headline with the twist, both characters
+with a clear reaction, one dark card with the before/after numbers, Hinglish tagline. Keep the essentials inside y 285–1635
+(the 4:5 grid crop) and check it at 270 px wide. `npx remotion still <Name>Cover ../renders/<slug>-cover.png --browser-executable=$REMOTION_CHROME`

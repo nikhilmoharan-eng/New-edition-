@@ -222,7 +222,7 @@ const glassLight = (r = 32): React.CSSProperties => ({
 });
 
 /* ===================================================================== SMALL PIECES */
-const Samosa: React.FC<{ size: number; ghost?: boolean; dim?: number; style?: React.CSSProperties; crop?: number }> = ({ size, ghost, dim = 0, style, crop = 1 }) => (
+export const Samosa: React.FC<{ size: number; ghost?: boolean; dim?: number; style?: React.CSSProperties; crop?: number }> = ({ size, ghost, dim = 0, style, crop = 1 }) => (
   <svg width={size} height={size * 0.9} viewBox="0 0 100 90" style={{ overflow: "visible", ...style }}>
     <defs>
       <linearGradient id="samG" x1="0.3" y1="0" x2="0.6" y2="1">
@@ -669,7 +669,7 @@ const Signboard: React.FC<{ y: number; t: number }> = ({ y, t }) => (
 );
 
 /** back wall + awning + sign + bulbs + counter of the stall (story scenes) */
-const StallBack: React.FC<{ t: number; sign?: boolean }> = ({ t, sign = true }) => (
+export const StallBack: React.FC<{ t: number; sign?: boolean; bulbs?: number[] }> = ({ t, sign = true, bulbs = [260, 540, 820] }) => (
   <>
     <div style={{ position: "absolute", left: 90, top: 470, width: 900, height: 760, borderRadius: "28px 28px 0 0", background: "linear-gradient(180deg, #6E3F24, #5A3119)", boxShadow: "inset 0 30px 60px rgba(0,0,0,0.25)" }}>
       {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -687,12 +687,12 @@ const StallBack: React.FC<{ t: number; sign?: boolean }> = ({ t, sign = true }) 
       ))}
     </svg>
     {sign && <Signboard y={540} t={t} />}
-    {[260, 540, 820].map((x, i) => (
-      <Bulb key={x} x={x} y={i === 1 ? 760 : 720} t={t} i={i} />
+    {bulbs.map((x, i) => (
+      <Bulb key={x} x={x} y={x === 540 ? 760 : 720} t={t} i={i} />
     ))}
   </>
 );
-const Counter: React.FC<{ top: number }> = ({ top }) => (
+export const Counter: React.FC<{ top: number }> = ({ top }) => (
   <>
     <div style={{ position: "absolute", left: 30, top, width: 1020, height: 34, borderRadius: 10, background: "linear-gradient(180deg, #B7774C, #9A5F38)", boxShadow: "0 10px 20px rgba(60,30,10,0.35)" }} />
     <div style={{ position: "absolute", left: 50, top: top + 30, width: 980, height: 560, background: `linear-gradient(180deg, ${C.wood}, #6E3E22)` }}>
