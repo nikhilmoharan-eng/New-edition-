@@ -1,0 +1,219 @@
+{
+ "title": "Story starter (demo)",
+ "duration": 13.039,
+ "lines": [
+  {
+   "id": "hook",
+   "show": "Ek chai wale ne mujhe budget samjhaya.",
+   "start": 0.05,
+   "end": 2.444,
+   "words": [
+    {
+     "text": "Ek",
+     "start": 0.05,
+     "end": 0.28
+    },
+    {
+     "text": "chai",
+     "start": 0.3,
+     "end": 0.608
+    },
+    {
+     "text": "wale",
+     "start": 0.628,
+     "end": 0.937
+    },
+    {
+     "text": "ne",
+     "start": 0.957,
+     "end": 1.187
+    },
+    {
+     "text": "mujhe",
+     "start": 1.207,
+     "end": 1.554
+    },
+    {
+     "text": "budget",
+     "start": 1.574,
+     "end": 1.96
+    },
+    {
+     "text": "samjhaya.",
+     "start": 1.98,
+     "end": 2.444
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "show": "Bhaiya, roz ki chai ka mahine mein kitna?",
+   "start": 2.714,
+   "end": 5.572,
+   "words": [
+    {
+     "text": "Bhaiya,",
+     "start": 2.714,
+     "end": 3.125
+    },
+    {
+     "text": "roz",
+     "start": 3.265,
+     "end": 3.547
+    },
+    {
+     "text": "ki",
+     "start": 3.567,
+     "end": 3.805
+    },
+    {
+     "text": "chai",
+     "start": 3.825,
+     "end": 4.15
+    },
+    {
+     "text": "ka",
+     "start": 4.17,
+     "end": 4.409
+    },
+    {
+     "text": "mahine",
+     "start": 4.429,
+     "end": 4.84
+    },
+    {
+     "text": "mein",
+     "start": 4.86,
+     "end": 5.184
+    },
+    {
+     "text": "kitna?",
+     "start": 5.204,
+     "end": 5.572
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "show": "₹20 roz, gin lo!",
+   "start": 5.842,
+   "end": 7.322,
+   "words": [
+    {
+     "text": "₹20",
+     "start": 5.842,
+     "end": 6.133
+    },
+    {
+     "text": "roz,",
+     "start": 6.153,
+     "end": 6.512
+    },
+    {
+     "text": "gin",
+     "start": 6.652,
+     "end": 7.011
+    },
+    {
+     "text": "lo!",
+     "start": 7.031,
+     "end": 7.322
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "show": "30 din mein ₹600!",
+   "start": 7.592,
+   "end": 8.951,
+   "words": [
+    {
+     "text": "30",
+     "start": 7.592,
+     "end": 7.859
+    },
+    {
+     "text": "din",
+     "start": 7.879,
+     "end": 8.204
+    },
+    {
+     "text": "mein",
+     "start": 8.224,
+     "end": 8.606
+    },
+    {
+     "text": "₹600!",
+     "start": 8.626,
+     "end": 8.951
+    }
+   ]
+  },
+  {
+   "id": "guide",
+   "show": "Guide chahiye toh comment karo \"BUDGET\",",
+   "start": 9.221,
+   "end": 11.27,
+   "words": [
+    {
+     "text": "Guide",
+     "start": 9.221,
+     "end": 9.535
+    },
+    {
+     "text": "chahiye",
+     "start": 9.555,
+     "end": 9.934
+    },
+    {
+     "text": "toh",
+     "start": 9.954,
+     "end": 10.203
+    },
+    {
+     "text": "comment",
+     "start": 10.223,
+     "end": 10.602
+    },
+    {
+     "text": "karo",
+     "start": 10.622,
+     "end": 10.904
+    },
+    {
+     "text": "\"BUDGET\",",
+     "start": 10.924,
+     "end": 11.27
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "show": "aur abhi follow karo.",
+   "start": 11.66,
+   "end": 13.019,
+   "words": [
+    {
+     "text": "aur",
+     "start": 11.66,
+     "end": 11.934
+    },
+    {
+     "text": "abhi",
+     "start": 11.954,
+     "end": 12.269
+    },
+    {
+     "text": "follow",
+     "start": 12.289,
+     "end": 12.685
+    },
+    {
+     "text": "karo.",
+     "start": 12.705,
+     "end": 13.019
+    }
+   ]
+  }
+ ]
+}

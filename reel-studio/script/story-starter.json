@@ -1,0 +1,12 @@
+{
+ "title": "Story starter (demo)",
+ "lang": "hi",
+ "lines": [
+  { "id": "hook", "say": "एक चाय वाले ने मुझे बजट समझाया।", "show": "Ek chai wale ne mujhe budget samjhaya." },
+  { "id": "ask", "say": "भैया, रोज़ की चाय का महीने में कितना?", "show": "Bhaiya, roz ki chai ka mahine mein kitna?" },
+  { "id": "answer", "say": "बीस रुपये रोज़, गिन लो!", "show": "₹20 roz, gin lo!" },
+  { "id": "data", "say": "तीस दिन में छह सौ रुपये!", "show": "30 din mein ₹600!" },
+  { "id": "guide", "say": "गाइड चाहिए तो कमेंट करो बजट,", "show": "Guide chahiye toh comment karo \"BUDGET\"," },
+  { "id": "cta", "say": "और अभी फॉलो करो।", "show": "aur abhi follow karo." }
+ ]
+}

@@ -7,6 +7,7 @@ See `../PLAYBOOK.md` for the script formula, voice choice and the asset checklis
 | Path | What it is |
 |---|---|
 | `script/<name>.json` | One script per reel (`whatsapp`, `meta-scale`). Each line has `say` (spoken text), `show` (caption text) and `pauseAfter` |
+| `src/storykit/` | Shared kit + silent starter for animated character reels (skill: `animated-story-reels`) |
 | `scripts/gen_vo.py` | Voices each line (local Kokoro, or ElevenLabs lines via `--from-wavs`), joins the lines and aligns every caption word with Whisper → `public/<name>/vo.wav` + `src/timelines/<name>.json` |
 | `scripts/eleven_lines.py` | Voices each line with ElevenLabs (needs `ELEVENLABS_API_KEY`) |
 | `scripts/gen_sfx.py` | Synthesizes the music bed and SFX into `public/` |

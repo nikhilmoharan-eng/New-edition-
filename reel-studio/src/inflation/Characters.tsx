@@ -138,16 +138,19 @@ const ArmG: React.FC<{ side: 1 | -1; shX: number; shY: number; a: Arm; sleeve: s
 
 const D_ARM: Arm = { sh: 4, el: -6 };
 
+/** wardrobe overrides, so the same rigs can play other people: [light, dark, outline] per garment */
+export type Look = { shirt?: [string, string, string]; scarf?: [string, string, string]; hair?: string; hairHi?: string };
+
 /* ===================================================================== NIKHIL (customer, 22–26) */
-export const Nikhil: React.FC<{ x: number; y: number; s: number; pose: CharPose; id: string; flip?: boolean; style?: React.CSSProperties }> = ({ x, y, s, pose, id, flip, style }) => {
+export const Nikhil: React.FC<{ x: number; y: number; s: number; pose: CharPose; id: string; flip?: boolean; look?: Look; style?: React.CSSProperties }> = ({ x, y, s, pose, id, flip, look = {}, style }) => {
   const P = { breathe: 1, tilt: 0, bob: 0, head: 0, nod: 0, lookX: 0, lookY: 0, blink: 0, squint: 0, brow: 0, browTilt: 0, open: 0, smile: 0.2, mouthW: 13, legs: [0, 0] as [number, number], shake: 0, ...pose };
   const aB = { ...D_ARM, ...(P.aB || {}) };
   const aF = { ...D_ARM, sh: -4, el: 6, ...(P.aF || {}) };
   const skin = `url(#${id}sk)`;
   const skinFlat = "#DFA27C";
   const skinD = "#B9785A";
-  const hair = "#1C1F26";
-  const cobD = "#2563EB";
+  const hair = look.hair ?? "#1C1F26";
+  const [shA, shB, cobD] = look.shirt ?? ["#4F91FA", "#2F6FE0", "#2563EB"];
   return (
     <svg width={340 * s} height={640 * s} viewBox="-170 -600 340 640" style={{ position: "absolute", left: x - 170 * s + P.shake, top: y - 600 * s, overflow: "visible", ...style }}>
       <defs>
@@ -156,8 +159,8 @@ export const Nikhil: React.FC<{ x: number; y: number; s: number; pose: CharPose;
           <stop offset="1" stopColor="#D29269" />
         </linearGradient>
         <linearGradient id={`${id}cb`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4F91FA" />
-          <stop offset="1" stopColor="#2F6FE0" />
+          <stop offset="0" stopColor={shA} />
+          <stop offset="1" stopColor={shB} />
         </linearGradient>
       </defs>
       <g transform={`scale(${flip ? -1 : 1},1) translate(0,${P.bob})`}>
@@ -210,7 +213,7 @@ export const Nikhil: React.FC<{ x: number; y: number; s: number; pose: CharPose;
                 <Mouth cx={2} cy={-446} hw={P.mouthW} open={P.open} smile={P.smile} lip="#9A4A3A" />
                 {/* hair-front: side part */}
                 <path d="M-52,-478 C-60,-536 -30,-566 4,-564 C40,-562 62,-532 52,-478 C50,-498 46,-510 40,-518 C24,-508 0,-512 -16,-526 C-30,-514 -42,-502 -48,-476 Z" fill={hair} />
-                <path d="M-16,-526 C2,-548 34,-548 48,-520 C36,-530 12,-532 -16,-526 Z" fill="#2E3440" />
+                <path d="M-16,-526 C2,-548 34,-548 48,-520 C36,-530 12,-532 -16,-526 Z" fill={look.hairHi ?? "#2E3440"} />
               </g>
             )}
           </g>
@@ -239,15 +242,15 @@ export const bhaiyaReach = (side: 1 | -1, a: Arm, tilt = 0, bob = 0, itemLen = 1
   const T = ([x, y]: number[]) => [x * Math.cos(r) - (y + 60) * Math.sin(r), x * Math.sin(r) + (y + 60) * Math.cos(r) - 60 + bob];
   return { hand: T(hand), tip: T(tip) };
 };
-export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose; id: string; style?: React.CSSProperties }> = ({ x, y, s, pose, id, style }) => {
+export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose; id: string; look?: Look; style?: React.CSSProperties }> = ({ x, y, s, pose, id, look = {}, style }) => {
   const P = { breathe: 1, tilt: 0, bob: 0, head: 0, nod: 0, lookX: 0, lookY: 0, blink: 0, squint: 0, brow: 0, browTilt: 0, open: 0, smile: 0.4, mouthW: 15, shake: 0, ...pose };
   const aB = { ...D_ARM, ...(P.aB || {}) };
   const aF = { ...D_ARM, sh: -4, el: 6, ...(P.aF || {}) };
   const skin = `url(#${id}sk)`;
   const skinFlat = "#CF946D";
   const skinD = "#A56A47";
-  const kurta = "#F8F2E4";
-  const kurtaD = "#DDD2BA";
+  const [kurta, , kurtaD] = look.shirt ?? ["#F8F2E4", "#F8F2E4", "#DDD2BA"];
+  const [gaA, gaB, gaD] = look.scarf ?? ["#E07A52", "#C55A35", "#A94A2A"];
   const sm = Math.max(0, P.smile);
   const b = P.breathe;
   return (
@@ -258,8 +261,8 @@ export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose;
           <stop offset="1" stopColor="#BF7E55" />
         </linearGradient>
         <linearGradient id={`${id}ga`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#E07A52" />
-          <stop offset="1" stopColor="#C55A35" />
+          <stop offset="0" stopColor={gaA} />
+          <stop offset="1" stopColor={gaB} />
         </linearGradient>
         <clipPath id={`${id}gc`}>
           <path d={GAMCHA_PANEL} />
@@ -281,13 +284,13 @@ export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose;
         {/* neck */}
         <path d="M-22,-430 C-22,-414 -20,-404 -18,-396 C-8,-388 8,-388 18,-396 C20,-404 22,-414 22,-430 Z" fill={skinD} />
         {/* gamcha, part 1: the checked panel hanging down his chest (screen right) — arms pass in front of it */}
-        <path d={GAMCHA_PANEL} fill={`url(#${id}ga)`} stroke="#A94A2A" strokeWidth={2} />
+        <path d={GAMCHA_PANEL} fill={`url(#${id}ga)`} stroke={gaD} strokeWidth={2} />
         <g clipPath={`url(#${id}gc)`} fill="none" stroke="#FBE3C8" strokeWidth={3.2} opacity={0.85}>
           <path d="M28,-400 L40,-262 M40,-400 L52,-262" />
           <path d="M10,-352 L80,-356 M10,-322 L80,-326 M10,-292 L80,-296" />
         </g>
         {[37, 43, 49, 55, 61].map((fx, i) => (
-          <path key={fx} d={`M${fx},${-272 - i * 0.8} L${fx + 0.5},${-262 - i * 0.8}`} stroke="#C55A35" strokeWidth={2.6} strokeLinecap="round" />
+          <path key={fx} d={`M${fx},${-272 - i * 0.8} L${fx + 0.5},${-262 - i * 0.8}`} stroke={gaB} strokeWidth={2.6} strokeLinecap="round" />
         ))}
         {/* arms in FRONT of the belly (drop shadow separates the cream sleeves from the cream kurta) */}
         <g filter={`url(#${id}as)`}>
@@ -295,7 +298,7 @@ export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose;
           <ArmG side={1} shX={84} shY={-392} a={aF} sleeve={kurta} sleeveD={kurtaD} skin={skin} skinD={skinD} rolled thick={1.15} />
         </g>
         {/* gamcha, part 2: the fold draped over his left shoulder, on top of the shoulder cap */}
-        <path d="M14,-408 C40,-421 84,-419 104,-398 C110,-390 109,-380 101,-375 C86,-384 66,-388 50,-386 L22,-386 C18,-393 14,-400 14,-408 Z" fill={`url(#${id}ga)`} stroke="#A94A2A" strokeWidth={2} />
+        <path d="M14,-408 C40,-421 84,-419 104,-398 C110,-390 109,-380 101,-375 C86,-384 66,-388 50,-386 L22,-386 C18,-393 14,-400 14,-408 Z" fill={`url(#${id}ga)`} stroke={gaD} strokeWidth={2} />
         <path d="M26,-404 C50,-412 80,-410 98,-394 M30,-396 C54,-402 78,-400 94,-386" fill="none" stroke="#FBE3C8" strokeWidth={3} opacity={0.75} />
         {/* head group */}
         <g transform={`translate(0,${P.nod}) rotate(${P.head} 0 -414)`}>
@@ -303,9 +306,9 @@ export const Bhaiya: React.FC<{ x: number; y: number; s: number; pose: CharPose;
           <path d="M57,-492 C71,-496 73,-466 57,-460 Z" fill={skin} stroke={skinD} strokeWidth={2} />
           <path d="M-58,-480 C-60,-528 -30,-552 0,-552 C30,-552 60,-528 58,-480 C57,-440 34,-412 0,-410 C-34,-412 -57,-440 -58,-480 Z" fill={skin} stroke={skinD} strokeWidth={2} />
           {/* salt-pepper hair, receding */}
-          <path d="M-58,-484 C-63,-520 -50,-540 -34,-546 C-44,-530 -50,-510 -52,-486 Z" fill="#6B6B72" />
-          <path d="M58,-484 C63,-520 50,-540 34,-546 C44,-530 50,-510 52,-486 Z" fill="#6B6B72" />
-          <path d="M-36,-546 C-18,-560 18,-560 36,-546 C18,-552 -18,-552 -36,-546 Z" fill="#7C7C84" />
+          <path d="M-58,-484 C-63,-520 -50,-540 -34,-546 C-44,-530 -50,-510 -52,-486 Z" fill={look.hair ?? "#6B6B72"} />
+          <path d="M58,-484 C63,-520 50,-540 34,-546 C44,-530 50,-510 52,-486 Z" fill={look.hair ?? "#6B6B72"} />
+          <path d="M-36,-546 C-18,-560 18,-560 36,-546 C18,-552 -18,-552 -36,-546 Z" fill={look.hairHi ?? "#7C7C84"} />
           <path d="M-56,-500 C-55,-512 -52,-522 -46,-530 M56,-500 C55,-512 52,-522 46,-530" fill="none" stroke="#C8C8CE" strokeWidth={2} opacity={0.8} />
           {/* face-base: cheeks lift on smile */}
           <g transform={`translate(0,${-3 * sm})`}>
