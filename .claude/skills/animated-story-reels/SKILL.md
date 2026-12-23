@@ -31,6 +31,7 @@ label it EXAMPLE on screen, and check the arithmetic. No real brands, no copied 
      Read the printed word list; fix any word that is clearly off in the JSON.
    - No voice yet: `python3 $SK/scripts/draft_timeline.py script/<slug>.json src/timelines/<slug>.json`.
      Align later; scene code reads times by line id and word index, so it follows the real voice.
+   - Voiceover with long pauses: `python3 scripts/tighten_vo.py <in.mp3> public/<slug>/vo.mp3 --speed 1.08 --keep 0.68` first (shortens silences, keeps pitch), then align.
 3. **Storyboard.** Before coding, list per scene: lines covered, setting, who acts, the one prop, the headline, the number shown.
    Use the arc below. Show it to the user only if they asked for a storyboard.
 4. **Scaffold.** `python3 $SK/scripts/new_reel.py <slug> <Name>` copies the starter to `src/<slug>/<Name>Reel.tsx` and
