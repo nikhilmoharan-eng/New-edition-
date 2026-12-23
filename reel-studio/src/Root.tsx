@@ -11,6 +11,7 @@ import { LiquidityReel, LIQ_SEC } from "./liquidity/LiquidityReel";
 import { NoCostEmiReel, EMI_SEC } from "./emi/NoCostEmiReel";
 import { EmiCover } from "./emi/EmiCover";
 import { MinDueReel, MIN_DUE_SEC } from "./cc/MinDueReel";
+import { FlatRateReel, FLAT_RATE_SEC } from "./flatrate/FlatRateReel";
 import { InflationCover } from "./inflation/InflationCover";
 import { InflationReel, INFLATION_SEC } from "./inflation/InflationReel";
 import { StarterReel, STARTER_SEC } from "./storykit/StarterReel";
@@ -48,6 +49,9 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="MsftHi16x9" component={MSFT_HI.Reel} width={1920} height={1080} fps={30} durationInFrames={MSFT_HI.totalFrames} />
       {/* reference "house" style: fast noun-cut hook, centred captions, yellow-marker press inserts */}
       <Composition id="MsftHiHouse16x9" component={MSFT_HI_HOUSE.Reel} width={1920} height={1080} fps={30} durationInFrames={MSFT_HI_HOUSE.totalFrames} />
+    </Folder>
+    <Folder name="Flat-Rate">
+      <Composition id="FlatRate9x16" component={FlatRateReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(FLAT_RATE_SEC * 60)} />
     </Folder>
     <Folder name="Story-Starter">
       {/* silent demo of the animated story kit (skill: animated-story-reels) */}

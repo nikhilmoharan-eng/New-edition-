@@ -1,0 +1,1215 @@
+{
+ "title": "Flat Rate vs Reducing Balance (4-Room Landlord)",
+ "duration": 72.962,
+ "lines": [
+  {
+   "id": "hook1",
+   "show": "Mujhe loan ka sabse bada khel ek makaan maalik ne samjhaya tha,",
+   "start": 0.0,
+   "end": 3.758,
+   "words": [
+    {
+     "text": "Mujhe",
+     "start": 0.025,
+     "end": 0.33
+    },
+    {
+     "text": "loan",
+     "start": 0.355,
+     "end": 0.645
+    },
+    {
+     "text": "ka",
+     "start": 0.66,
+     "end": 0.8
+    },
+    {
+     "text": "sabse",
+     "start": 0.793,
+     "end": 1.147
+    },
+    {
+     "text": "bada",
+     "start": 1.12,
+     "end": 1.38
+    },
+    {
+     "text": "khel",
+     "start": 1.4,
+     "end": 1.74
+    },
+    {
+     "text": "ek",
+     "start": 1.825,
+     "end": 2.215
+    },
+    {
+     "text": "makaan",
+     "start": 2.263,
+     "end": 2.657
+    },
+    {
+     "text": "maalik",
+     "start": 2.627,
+     "end": 2.953
+    },
+    {
+     "text": "ne",
+     "start": 2.92,
+     "end": 3.06
+    },
+    {
+     "text": "samjhaya",
+     "start": 3.025,
+     "end": 3.435
+    },
+    {
+     "text": "tha,",
+     "start": 3.597,
+     "end": 3.738
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "show": "aur agle 60 second mein main tumhe bhi samjha doonga.",
+   "start": 4.02,
+   "end": 6.645,
+   "words": [
+    {
+     "text": "aur",
+     "start": 4.08,
+     "end": 4.32
+    },
+    {
+     "text": "agle",
+     "start": 4.24,
+     "end": 4.54
+    },
+    {
+     "text": "60",
+     "start": 4.5,
+     "end": 4.753
+    },
+    {
+     "text": "second",
+     "start": 4.727,
+     "end": 5.165
+    },
+    {
+     "text": "mein",
+     "start": 5.23,
+     "end": 5.37
+    },
+    {
+     "text": "main",
+     "start": 5.6,
+     "end": 5.74
+    },
+    {
+     "text": "tumhe",
+     "start": 5.737,
+     "end": 6.023
+    },
+    {
+     "text": "bhi",
+     "start": 5.98,
+     "end": 6.12
+    },
+    {
+     "text": "samjha",
+     "start": 6.077,
+     "end": 6.382
+    },
+    {
+     "text": "doonga.",
+     "start": 6.335,
+     "end": 6.625
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "show": "Mere 4 doston ne 4 kamron ka flat ₹40,000 kiraye par liya.",
+   "start": 7.075,
+   "end": 10.765,
+   "words": [
+    {
+     "text": "Mere",
+     "start": 7.135,
+     "end": 7.425
+    },
+    {
+     "text": "4",
+     "start": 7.42,
+     "end": 7.68
+    },
+    {
+     "text": "doston",
+     "start": 7.665,
+     "end": 8.065
+    },
+    {
+     "text": "ne",
+     "start": 8.055,
+     "end": 8.195
+    },
+    {
+     "text": "4",
+     "start": 8.2,
+     "end": 8.5
+    },
+    {
+     "text": "kamron",
+     "start": 8.487,
+     "end": 8.813
+    },
+    {
+     "text": "ka",
+     "start": 8.8,
+     "end": 8.94
+    },
+    {
+     "text": "flat",
+     "start": 8.93,
+     "end": 9.27
+    },
+    {
+     "text": "₹40,000",
+     "start": 9.32,
+     "end": 10.13
+    },
+    {
+     "text": "kiraye",
+     "start": 10.08,
+     "end": 10.38
+    },
+    {
+     "text": "par",
+     "start": 10.32,
+     "end": 10.54
+    },
+    {
+     "text": "liya.",
+     "start": 10.495,
+     "end": 10.745
+    }
+   ]
+  },
+  {
+   "id": "left",
+   "show": "Kuch mahino mein 3 dost chale gaye,",
+   "start": 11.203,
+   "end": 13.384,
+   "words": [
+    {
+     "text": "Kuch",
+     "start": 11.263,
+     "end": 11.658
+    },
+    {
+     "text": "mahino",
+     "start": 11.748,
+     "end": 12.088
+    },
+    {
+     "text": "mein",
+     "start": 12.088,
+     "end": 12.228
+    },
+    {
+     "text": "3",
+     "start": 12.175,
+     "end": 12.402
+    },
+    {
+     "text": "dost",
+     "start": 12.348,
+     "end": 12.696
+    },
+    {
+     "text": "chale",
+     "start": 12.623,
+     "end": 12.894
+    },
+    {
+     "text": "gaye,",
+     "start": 12.848,
+     "end": 13.364
+    }
+   ]
+  },
+  {
+   "id": "one",
+   "show": "ab sirf 1 kamra istemaal ho raha tha,",
+   "start": 13.538,
+   "end": 15.218,
+   "words": [
+    {
+     "text": "ab",
+     "start": 13.598,
+     "end": 13.818
+    },
+    {
+     "text": "sirf",
+     "start": 13.758,
+     "end": 14.058
+    },
+    {
+     "text": "1",
+     "start": 14.023,
+     "end": 14.294
+    },
+    {
+     "text": "kamra",
+     "start": 14.262,
+     "end": 14.575
+    },
+    {
+     "text": "istemaal",
+     "start": 14.505,
+     "end": 14.906
+    },
+    {
+     "text": "ho",
+     "start": 14.838,
+     "end": 14.978
+    },
+    {
+     "text": "raha",
+     "start": 14.918,
+     "end": 15.128
+    },
+    {
+     "text": "tha,",
+     "start": 15.058,
+     "end": 15.198
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "show": "lekin makaan maalik phir bhi poore ₹40,000 maangne aa gaya!",
+   "start": 15.699,
+   "end": 18.938,
+   "words": [
+    {
+     "text": "lekin",
+     "start": 15.759,
+     "end": 16.032
+    },
+    {
+     "text": "makaan",
+     "start": 16.095,
+     "end": 16.462
+    },
+    {
+     "text": "maalik",
+     "start": 16.428,
+     "end": 16.768
+    },
+    {
+     "text": "phir",
+     "start": 16.728,
+     "end": 16.968
+    },
+    {
+     "text": "bhi",
+     "start": 16.968,
+     "end": 17.108
+    },
+    {
+     "text": "poore",
+     "start": 17.124,
+     "end": 17.393
+    },
+    {
+     "text": "₹40,000",
+     "start": 17.394,
+     "end": 18.008
+    },
+    {
+     "text": "maangne",
+     "start": 17.969,
+     "end": 18.308
+    },
+    {
+     "text": "aa",
+     "start": 18.258,
+     "end": 18.398
+    },
+    {
+     "text": "gaya!",
+     "start": 18.458,
+     "end": 18.918
+    }
+   ]
+  },
+  {
+   "id": "ask0",
+   "show": "Dost ne poocha,",
+   "start": 19.041,
+   "end": 20.068,
+   "words": [
+    {
+     "text": "Dost",
+     "start": 19.102,
+     "end": 19.452
+    },
+    {
+     "text": "ne",
+     "start": 19.405,
+     "end": 19.545
+    },
+    {
+     "text": "poocha,",
+     "start": 19.564,
+     "end": 20.048
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "show": "\"Uncle, 3 kamre toh khaali hain, poora kiraya kyun?\"",
+   "start": 20.367,
+   "end": 23.213,
+   "words": [
+    {
+     "text": "\"Uncle,",
+     "start": 20.427,
+     "end": 20.833
+    },
+    {
+     "text": "3",
+     "start": 21.108,
+     "end": 21.378
+    },
+    {
+     "text": "kamre",
+     "start": 21.346,
+     "end": 21.659
+    },
+    {
+     "text": "toh",
+     "start": 21.613,
+     "end": 21.753
+    },
+    {
+     "text": "khaali",
+     "start": 21.743,
+     "end": 22.043
+    },
+    {
+     "text": "hain,",
+     "start": 22.063,
+     "end": 22.203
+    },
+    {
+     "text": "poora",
+     "start": 22.468,
+     "end": 22.738
+    },
+    {
+     "text": "kiraya",
+     "start": 22.713,
+     "end": 23.053
+    },
+    {
+     "text": "kyun?\"",
+     "start": 22.993,
+     "end": 23.193
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "show": "Woh hanse aur bole,",
+   "start": 23.723,
+   "end": 24.633,
+   "words": [
+    {
+     "text": "Woh",
+     "start": 23.783,
+     "end": 23.923
+    },
+    {
+     "text": "hanse",
+     "start": 23.983,
+     "end": 24.243
+    },
+    {
+     "text": "aur",
+     "start": 24.17,
+     "end": 24.378
+    },
+    {
+     "text": "bole,",
+     "start": 24.333,
+     "end": 24.613
+    }
+   ]
+  },
+  {
+   "id": "agree",
+   "show": "\"Agreement 4 kamron ka tha, khaali ho ya bhare, kiraya poora hi lagega!\"",
+   "start": 25.086,
+   "end": 29.609,
+   "words": [
+    {
+     "text": "\"Agreement",
+     "start": 25.146,
+     "end": 25.705
+    },
+    {
+     "text": "4",
+     "start": 25.628,
+     "end": 25.898
+    },
+    {
+     "text": "kamron",
+     "start": 25.866,
+     "end": 26.179
+    },
+    {
+     "text": "ka",
+     "start": 26.163,
+     "end": 26.303
+    },
+    {
+     "text": "tha,",
+     "start": 26.333,
+     "end": 26.473
+    },
+    {
+     "text": "khaali",
+     "start": 27.068,
+     "end": 27.378
+    },
+    {
+     "text": "ho",
+     "start": 27.403,
+     "end": 27.543
+    },
+    {
+     "text": "ya",
+     "start": 27.563,
+     "end": 27.703
+    },
+    {
+     "text": "bhare,",
+     "start": 27.708,
+     "end": 27.978
+    },
+    {
+     "text": "kiraya",
+     "start": 28.056,
+     "end": 28.809
+    },
+    {
+     "text": "poora",
+     "start": 28.888,
+     "end": 29.158
+    },
+    {
+     "text": "hi",
+     "start": 29.133,
+     "end": 29.273
+    },
+    {
+     "text": "lagega!\"",
+     "start": 29.236,
+     "end": 29.589
+    }
+   ]
+  },
+  {
+   "id": "truth",
+   "show": "Bas wahin asli sach samajh aa gaya.",
+   "start": 30.054,
+   "end": 32.074,
+   "words": [
+    {
+     "text": "Bas",
+     "start": 30.114,
+     "end": 30.354
+    },
+    {
+     "text": "wahin",
+     "start": 30.374,
+     "end": 30.634
+    },
+    {
+     "text": "asli",
+     "start": 30.589,
+     "end": 30.91
+    },
+    {
+     "text": "sach",
+     "start": 30.869,
+     "end": 31.119
+    },
+    {
+     "text": "samajh",
+     "start": 31.054,
+     "end": 31.454
+    },
+    {
+     "text": "aa",
+     "start": 31.414,
+     "end": 31.554
+    },
+    {
+     "text": "gaya.",
+     "start": 31.514,
+     "end": 32.054
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "show": "Yahi khel bank tumhare saath \"flat interest rate\" ke naam par khelte hain.",
+   "start": 32.139,
+   "end": 36.494,
+   "words": [
+    {
+     "text": "Yahi",
+     "start": 32.199,
+     "end": 32.509
+    },
+    {
+     "text": "khel",
+     "start": 32.524,
+     "end": 32.804
+    },
+    {
+     "text": "bank",
+     "start": 32.794,
+     "end": 33.054
+    },
+    {
+     "text": "tumhare",
+     "start": 33.019,
+     "end": 33.429
+    },
+    {
+     "text": "saath",
+     "start": 33.414,
+     "end": 33.714
+    },
+    {
+     "text": "\"flat",
+     "start": 33.804,
+     "end": 34.449
+    },
+    {
+     "text": "interest",
+     "start": 34.514,
+     "end": 35.136
+    },
+    {
+     "text": "rate\"",
+     "start": 35.054,
+     "end": 35.314
+    },
+    {
+     "text": "ke",
+     "start": 35.314,
+     "end": 35.454
+    },
+    {
+     "text": "naam",
+     "start": 35.439,
+     "end": 35.669
+    },
+    {
+     "text": "par",
+     "start": 35.609,
+     "end": 35.819
+    },
+    {
+     "text": "khelte",
+     "start": 35.767,
+     "end": 36.12
+    },
+    {
+     "text": "hain.",
+     "start": 36.334,
+     "end": 36.474
+    }
+   ]
+  },
+  {
+   "id": "loan",
+   "show": "Maan lo tumne 10% flat rate par 3 saal ke liye ₹1,00,000 ka loan liya.",
+   "start": 36.691,
+   "end": 41.074,
+   "words": [
+    {
+     "text": "Maan",
+     "start": 36.751,
+     "end": 37.074
+    },
+    {
+     "text": "lo",
+     "start": 37.094,
+     "end": 37.234
+    },
+    {
+     "text": "tumne",
+     "start": 37.207,
+     "end": 37.56
+    },
+    {
+     "text": "10%",
+     "start": 37.5,
+     "end": 38.037
+    },
+    {
+     "text": "flat",
+     "start": 37.977,
+     "end": 38.364
+    },
+    {
+     "text": "rate",
+     "start": 38.344,
+     "end": 38.584
+    },
+    {
+     "text": "par",
+     "start": 38.544,
+     "end": 38.784
+    },
+    {
+     "text": "3",
+     "start": 39.038,
+     "end": 39.378
+    },
+    {
+     "text": "saal",
+     "start": 39.403,
+     "end": 39.674
+    },
+    {
+     "text": "ke",
+     "start": 39.668,
+     "end": 39.808
+    },
+    {
+     "text": "liye",
+     "start": 39.784,
+     "end": 40.013
+    },
+    {
+     "text": "₹1,00,000",
+     "start": 39.978,
+     "end": 40.468
+    },
+    {
+     "text": "ka",
+     "start": 40.448,
+     "end": 40.588
+    },
+    {
+     "text": "loan",
+     "start": 40.568,
+     "end": 40.768
+    },
+    {
+     "text": "liya.",
+     "start": 40.744,
+     "end": 41.054
+    }
+   ]
+  },
+  {
+   "id": "shrink",
+   "show": "Har mahine tumhara loan kam hota jaata hai...",
+   "start": 41.709,
+   "end": 43.729,
+   "words": [
+    {
+     "text": "Har",
+     "start": 41.769,
+     "end": 42.009
+    },
+    {
+     "text": "mahine",
+     "start": 42.012,
+     "end": 42.365
+    },
+    {
+     "text": "tumhara",
+     "start": 42.316,
+     "end": 42.681
+    },
+    {
+     "text": "loan",
+     "start": 42.638,
+     "end": 42.898
+    },
+    {
+     "text": "kam",
+     "start": 42.864,
+     "end": 43.094
+    },
+    {
+     "text": "hota",
+     "start": 43.058,
+     "end": 43.318
+    },
+    {
+     "text": "jaata",
+     "start": 43.304,
+     "end": 43.573
+    },
+    {
+     "text": "hai...",
+     "start": 43.568,
+     "end": 43.708
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "show": "lekin bank aakhri din tak poore ₹1,00,000 par byaaj kaatta rehta hai!",
+   "start": 44.151,
+   "end": 48.298,
+   "words": [
+    {
+     "text": "lekin",
+     "start": 44.211,
+     "end": 44.562
+    },
+    {
+     "text": "bank",
+     "start": 44.653,
+     "end": 44.944
+    },
+    {
+     "text": "aakhri",
+     "start": 44.945,
+     "end": 45.352
+    },
+    {
+     "text": "din",
+     "start": 45.323,
+     "end": 45.554
+    },
+    {
+     "text": "tak",
+     "start": 45.514,
+     "end": 45.764
+    },
+    {
+     "text": "poore",
+     "start": 45.854,
+     "end": 46.344
+    },
+    {
+     "text": "₹1,00,000",
+     "start": 46.448,
+     "end": 46.996
+    },
+    {
+     "text": "par",
+     "start": 46.984,
+     "end": 47.213
+    },
+    {
+     "text": "byaaj",
+     "start": 47.176,
+     "end": 47.525
+    },
+    {
+     "text": "kaatta",
+     "start": 47.502,
+     "end": 47.895
+    },
+    {
+     "text": "rehta",
+     "start": 47.862,
+     "end": 48.175
+    },
+    {
+     "text": "hai!",
+     "start": 48.138,
+     "end": 48.278
+    }
+   ]
+  },
+  {
+   "id": "ten",
+   "show": "Yaani jo loan tumhe sasta 10% lag raha tha,",
+   "start": 49.044,
+   "end": 51.625,
+   "words": [
+    {
+     "text": "Yaani",
+     "start": 49.104,
+     "end": 49.344
+    },
+    {
+     "text": "jo",
+     "start": 49.465,
+     "end": 49.605
+    },
+    {
+     "text": "loan",
+     "start": 49.635,
+     "end": 49.915
+    },
+    {
+     "text": "tumhe",
+     "start": 49.892,
+     "end": 50.218
+    },
+    {
+     "text": "sasta",
+     "start": 50.188,
+     "end": 50.582
+    },
+    {
+     "text": "10%",
+     "start": 50.565,
+     "end": 51.175
+    },
+    {
+     "text": "lag",
+     "start": 51.128,
+     "end": 51.355
+    },
+    {
+     "text": "raha",
+     "start": 51.302,
+     "end": 51.523
+    },
+    {
+     "text": "tha,",
+     "start": 51.465,
+     "end": 51.605
+    }
+   ]
+  },
+  {
+   "id": "eighteen",
+   "show": "woh asal mein lagbhag 18% hai!",
+   "start": 52.185,
+   "end": 54.495,
+   "words": [
+    {
+     "text": "woh",
+     "start": 52.245,
+     "end": 52.385
+    },
+    {
+     "text": "asal",
+     "start": 52.358,
+     "end": 52.632
+    },
+    {
+     "text": "mein",
+     "start": 52.595,
+     "end": 52.735
+    },
+    {
+     "text": "lagbhag",
+     "start": 52.713,
+     "end": 53.153
+    },
+    {
+     "text": "18%",
+     "start": 53.123,
+     "end": 54.23
+    },
+    {
+     "text": "hai!",
+     "start": 54.335,
+     "end": 54.475
+    }
+   ]
+  },
+  {
+   "id": "sixteen",
+   "show": "₹16,000 ki jagah tum chupchaap ₹30,000 byaaj de aaye,",
+   "start": 54.69,
+   "end": 58.14,
+   "words": [
+    {
+     "text": "₹16,000",
+     "start": 54.75,
+     "end": 55.455
+    },
+    {
+     "text": "ki",
+     "start": 55.425,
+     "end": 55.565
+    },
+    {
+     "text": "jagah",
+     "start": 55.532,
+     "end": 55.868
+    },
+    {
+     "text": "tum",
+     "start": 55.83,
+     "end": 56.1
+    },
+    {
+     "text": "chupchaap",
+     "start": 56.08,
+     "end": 56.733
+    },
+    {
+     "text": "₹30,000",
+     "start": 56.731,
+     "end": 57.424
+    },
+    {
+     "text": "byaaj",
+     "start": 57.422,
+     "end": 57.793
+    },
+    {
+     "text": "de",
+     "start": 57.78,
+     "end": 57.92
+    },
+    {
+     "text": "aaye,",
+     "start": 57.9,
+     "end": 58.12
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "show": "seedha double!",
+   "start": 58.522,
+   "end": 59.383,
+   "words": [
+    {
+     "text": "seedha",
+     "start": 58.582,
+     "end": 58.822
+    },
+    {
+     "text": "double!",
+     "start": 58.785,
+     "end": 59.363
+    }
+   ]
+  },
+  {
+   "id": "whisper",
+   "show": "Sasta dikhne wala flat rate, asal mein sabse mehnga jaal hota hai.",
+   "start": 59.847,
+   "end": 63.61,
+   "words": [
+    {
+     "text": "Sasta",
+     "start": 59.907,
+     "end": 60.313
+    },
+    {
+     "text": "dikhne",
+     "start": 60.293,
+     "end": 60.647
+    },
+    {
+     "text": "wala",
+     "start": 60.62,
+     "end": 60.88
+    },
+    {
+     "text": "flat",
+     "start": 60.843,
+     "end": 61.157
+    },
+    {
+     "text": "rate,",
+     "start": 61.13,
+     "end": 61.41
+    },
+    {
+     "text": "asal",
+     "start": 61.753,
+     "end": 62.107
+    },
+    {
+     "text": "mein",
+     "start": 62.08,
+     "end": 62.22
+    },
+    {
+     "text": "sabse",
+     "start": 62.295,
+     "end": 62.62
+    },
+    {
+     "text": "mehnga",
+     "start": 62.617,
+     "end": 62.983
+    },
+    {
+     "text": "jaal",
+     "start": 62.955,
+     "end": 63.205
+    },
+    {
+     "text": "hota",
+     "start": 63.18,
+     "end": 63.44
+    },
+    {
+     "text": "hai.",
+     "start": 63.45,
+     "end": 63.59
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "show": "Agli baar loan se pehle poochna, \"Reducing rate hai ya flat?\"",
+   "start": 64.03,
+   "end": 67.433,
+   "words": [
+    {
+     "text": "Agli",
+     "start": 64.09,
+     "end": 64.43
+    },
+    {
+     "text": "baar",
+     "start": 64.385,
+     "end": 64.615
+    },
+    {
+     "text": "loan",
+     "start": 64.58,
+     "end": 64.84
+    },
+    {
+     "text": "se",
+     "start": 64.83,
+     "end": 64.97
+    },
+    {
+     "text": "pehle",
+     "start": 64.933,
+     "end": 65.207
+    },
+    {
+     "text": "poochna,",
+     "start": 65.167,
+     "end": 65.573
+    },
+    {
+     "text": "\"Reducing",
+     "start": 65.896,
+     "end": 66.574
+    },
+    {
+     "text": "rate",
+     "start": 66.518,
+     "end": 66.768
+    },
+    {
+     "text": "hai",
+     "start": 66.773,
+     "end": 66.913
+    },
+    {
+     "text": "ya",
+     "start": 66.878,
+     "end": 67.018
+    },
+    {
+     "text": "flat?\"",
+     "start": 67.073,
+     "end": 67.413
+    }
+   ]
+  },
+  {
+   "id": "guide",
+   "show": "Free loan guide chahiye? Comment karo \"LOAN\",",
+   "start": 67.882,
+   "end": 70.398,
+   "words": [
+    {
+     "text": "Free",
+     "start": 67.942,
+     "end": 68.182
+    },
+    {
+     "text": "loan",
+     "start": 68.235,
+     "end": 68.428
+    },
+    {
+     "text": "guide",
+     "start": 68.34,
+     "end": 68.737
+    },
+    {
+     "text": "chahiye?",
+     "start": 68.726,
+     "end": 69.359
+    },
+    {
+     "text": "Comment",
+     "start": 69.423,
+     "end": 69.883
+    },
+    {
+     "text": "karo",
+     "start": 69.863,
+     "end": 70.083
+    },
+    {
+     "text": "\"LOAN\",",
+     "start": 70.068,
+     "end": 70.378
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "show": "aur abhi follow karo @niks.finance ko!",
+   "start": 70.383,
+   "end": 72.853,
+   "words": [
+    {
+     "text": "aur",
+     "start": 70.443,
+     "end": 70.823
+    },
+    {
+     "text": "abhi",
+     "start": 70.843,
+     "end": 71.063
+    },
+    {
+     "text": "follow",
+     "start": 71.038,
+     "end": 71.328
+    },
+    {
+     "text": "karo",
+     "start": 71.313,
+     "end": 71.553
+    },
+    {
+     "text": "@niks.finance",
+     "start": 71.549,
+     "end": 72.719
+    },
+    {
+     "text": "ko!",
+     "start": 72.693,
+     "end": 72.833
+    }
+   ]
+  }
+ ]
+}

@@ -40,7 +40,7 @@ const mouthPath = (cx: number, cy: number, hw: number, open: number, smile: numb
   return `M${cx - hw},${cyC} C${cx - hw * 0.45},${up} ${cx + hw * 0.45},${up} ${cx + hw},${cyC} C${cx + hw * 0.5},${lo} ${cx - hw * 0.5},${lo} ${cx - hw},${cyC} Z`;
 };
 
-const Mouth: React.FC<{ cx: number; cy: number; hw: number; open: number; smile: number; lip: string }> = ({ cx, cy, hw, open, smile, lip }) => {
+export const Mouth: React.FC<{ cx: number; cy: number; hw: number; open: number; smile: number; lip: string }> = ({ cx, cy, hw, open, smile, lip }) => {
   if (open < 0.06) {
     const cyC = cy - smile * 5;
     const mid = cy + smile * 4;
@@ -59,7 +59,7 @@ const Mouth: React.FC<{ cx: number; cy: number; hw: number; open: number; smile:
 };
 
 /** one eye: white, pupil (look), upper lid (blink) and lower lid (squint) in skin colour */
-const Eye: React.FC<{ cx: number; cy: number; lx: number; ly: number; blink: number; squint: number; skin: string; rx?: number; lash: string }> = ({ cx, cy, lx, ly, blink, squint, skin, rx = 9, lash }) => {
+export const Eye: React.FC<{ cx: number; cy: number; lx: number; ly: number; blink: number; squint: number; skin: string; rx?: number; lash: string }> = ({ cx, cy, lx, ly, blink, squint, skin, rx = 9, lash }) => {
   const ry = rx * 0.82;
   const b = Math.min(1, blink + squint * 0.35);
   const top = cy - ry - 2;
@@ -89,7 +89,7 @@ const HAND = {
   point: "M-6,-10 C-7,-24 -6,-38 -2,-42 C2,-44 5,-40 4,-34 C4,-24 4,-16 4,-8 Z",
 };
 
-const ArmG: React.FC<{ side: 1 | -1; shX: number; shY: number; a: Arm; sleeve: string; sleeveD: string; skin: string; skinD: string; rolled?: boolean; watch?: boolean; thick?: number }> = ({ side, shX, shY, a, sleeve, sleeveD, skin, skinD, rolled, watch, thick = 1 }) => {
+export const ArmG: React.FC<{ side: 1 | -1; shX: number; shY: number; a: Arm; sleeve: string; sleeveD: string; skin: string; skinD: string; rolled?: boolean; watch?: boolean; thick?: number }> = ({ side, shX, shY, a, sleeve, sleeveD, skin, skinD, rolled, watch, thick = 1 }) => {
   const total = a.sh + a.el;
   const hr = a.hr == null ? 0 : a.hr - total;
   const k = thick;

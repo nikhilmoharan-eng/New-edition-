@@ -1,0 +1,29 @@
+{
+ "title": "Flat Rate vs Reducing Balance (4-Room Landlord)",
+ "lang": "hi",
+ "lines": [
+  { "id": "hook1", "say": "मुझे लोन का सबसे बड़ा खेल एक मकान मालिक ने समझाया था,", "show": "Mujhe loan ka sabse bada khel ek makaan maalik ne samjhaya tha," },
+  { "id": "hook2", "say": "और अगले साठ सेकंड में मैं तुम्हें भी समझा दूँगा।", "show": "aur agle 60 second mein main tumhe bhi samjha doonga." },
+  { "id": "flat", "say": "मेरे चार दोस्तों ने चार कमरों का फ़्लैट चालीस हज़ार किराये पर लिया।", "showAlign": "मेरे चार दोस्तों ने चार कमरों का फ़्लैट चालीस-हज़ार किराये पर लिया।", "show": "Mere 4 doston ne 4 kamron ka flat ₹40,000 kiraye par liya." },
+  { "id": "left", "say": "कुछ महीनों में तीन दोस्त चले गए—", "show": "Kuch mahino mein 3 dost chale gaye," },
+  { "id": "one", "say": "अब सिर्फ़ एक कमरा इस्तेमाल हो रहा था,", "show": "ab sirf 1 kamra istemaal ho raha tha," },
+  { "id": "demand", "say": "लेकिन मकान मालिक फिर भी पूरे चालीस हज़ार माँगने आ गया!", "showAlign": "लेकिन मकान मालिक फिर भी पूरे चालीस-हज़ार माँगने आ गया!", "show": "lekin makaan maalik phir bhi poore ₹40,000 maangne aa gaya!" },
+  { "id": "ask0", "say": "दोस्त ने पूछा,", "show": "Dost ne poocha," },
+  { "id": "ask", "say": "\"अंकल, तीन कमरे तो खाली हैं, पूरा किराया क्यों?\"", "show": "\"Uncle, 3 kamre toh khaali hain, poora kiraya kyun?\"" },
+  { "id": "laugh", "say": "वो हँसे और बोले,", "show": "Woh hanse aur bole," },
+  { "id": "agree", "say": "\"एग्रीमेंट चार कमरों का था, खाली हों या भरे, किराया पूरा ही लगेगा!\"", "show": "\"Agreement 4 kamron ka tha, khaali ho ya bhare, kiraya poora hi lagega!\"" },
+  { "id": "truth", "say": "बस वहीं असली सच समझ आ गया।", "show": "Bas wahin asli sach samajh aa gaya." },
+  { "id": "game", "say": "यही खेल बैंक तुम्हारे साथ \"फ़्लैट इंटरेस्ट रेट\" के नाम पर खेलते हैं।", "show": "Yahi khel bank tumhare saath \"flat interest rate\" ke naam par khelte hain." },
+  { "id": "loan", "say": "मान लो तुमने दस परसेंट फ़्लैट रेट पर तीन साल के लिए एक लाख का लोन लिया।", "showAlign": "मान लो तुमने दस-परसेंट फ़्लैट रेट पर तीन साल के लिए एक-लाख का लोन लिया।", "show": "Maan lo tumne 10% flat rate par 3 saal ke liye ₹1,00,000 ka loan liya." },
+  { "id": "shrink", "say": "हर महीने तुम्हारा लोन कम होता जाता है...", "show": "Har mahine tumhara loan kam hota jaata hai..." },
+  { "id": "full", "say": "लेकिन बैंक आख़िरी दिन तक पूरे एक लाख पर ब्याज काटता रहता है!", "showAlign": "लेकिन बैंक आख़िरी दिन तक पूरे एक-लाख पर ब्याज काटता रहता है!", "show": "lekin bank aakhri din tak poore ₹1,00,000 par byaaj kaatta rehta hai!" },
+  { "id": "ten", "say": "यानी जो लोन तुम्हें सस्ता दस परसेंट लग रहा था,", "showAlign": "यानी जो लोन तुम्हें सस्ता दस-परसेंट लग रहा था,", "show": "Yaani jo loan tumhe sasta 10% lag raha tha," },
+  { "id": "eighteen", "say": "वो असल में लगभग अठारह परसेंट है!", "showAlign": "वो असल में लगभग अठारह-परसेंट है!", "show": "woh asal mein lagbhag 18% hai!" },
+  { "id": "sixteen", "say": "सोलह हज़ार की जगह तुम चुपचाप तीस हज़ार ब्याज दे आए—", "showAlign": "सोलह-हज़ार की जगह तुम चुपचाप तीस-हज़ार ब्याज दे आए—", "show": "₹16,000 ki jagah tum chupchaap ₹30,000 byaaj de aaye," },
+  { "id": "double", "say": "सीधा डबल!", "show": "seedha double!" },
+  { "id": "whisper", "say": "सस्ता दिखने वाला फ़्लैट रेट, असल में सबसे महँगा जाल होता है।", "show": "Sasta dikhne wala flat rate, asal mein sabse mehnga jaal hota hai." },
+  { "id": "next", "say": "अगली बार लोन से पहले पूछना— \"रेड्यूसिंग रेट है या फ़्लैट?\"", "show": "Agli baar loan se pehle poochna, \"Reducing rate hai ya flat?\"" },
+  { "id": "guide", "say": "फ्री लोन गाइड चाहिए? कमेंट करो \"लोन\",", "show": "Free loan guide chahiye? Comment karo \"LOAN\"," },
+  { "id": "cta", "say": "और अभी फ़ॉलो करो निक्स डॉट फाइनेंस को!", "showAlign": "और अभी फ़ॉलो करो निक्स-डॉट-फाइनेंस को!", "show": "aur abhi follow karo @niks.finance ko!" }
+ ]
+}
