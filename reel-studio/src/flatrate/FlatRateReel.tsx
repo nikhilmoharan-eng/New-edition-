@@ -160,14 +160,17 @@ const Room: React.FC<{ i: number; t: number }> = ({ i, t }) => {
   const home = 215;
   const walk: WalkPlan | undefined = i < 3 ? { x0: home, x1: 66, t0: leave, t1: leave + 0.95, steps: 4, ramp: 0.25 } : undefined;
   const gone = i < 3 ? p(t, leave + 0.72, 0.2, INOUT) : 0;
-  // everyday life before the move: tea, book, wave, laptop
+  // everyday life before the move: tea, book, wave, laptop. Hands are back at rest, prop gone, before the first step.
+  const settle = i < 3 ? p(t, leave - 0.45, 0.42, INOUT) : 0;
+  const rest = (s: 1 | -1, x: number, y: number): [number, number] => [lerp(x, s * 74, settle), lerp(y, -240, settle)];
+  const prop = (n: React.ReactNode) => <g opacity={1 - Math.min(1, settle * 1.8)}>{n}</g>;
   const act: Acting =
     i === 0
-      ? { ...idle, R: { path: reach([[0, 40, -300], [K.flat + 0.9, 20, -416], [K.flat + 1.9, 40, -300]]), bend: -1, hand: "fist", hr: 0, item: <Mug /> } }
+      ? { ...idle, R: { path: (tt) => rest(1, ...reach([[0, 40, -300], [K.flat + 0.9, 20, -416], [K.flat + 1.9, 40, -300]])(tt)), bend: -1, hand: "fist", hr: 0, item: prop(<Mug />) } }
       : i === 1
-        ? { ...idle, lookY: 0.8, nod: 3, L: { path: () => [-34, -300], bend: 1, hand: "fist", hr: 0 }, R: { path: () => [34, -300], bend: -1, hand: "fist", hr: 0, item: <OpenBook /> } }
+        ? { ...idle, lookY: 0.8, nod: 3, L: { path: () => rest(-1, -34, -300), bend: 1, hand: "fist", hr: 0 }, R: { path: () => rest(1, 34, -300), bend: -1, hand: "fist", hr: 0, item: prop(<OpenBook />) } }
         : i === 2
-          ? { ...idle, smile: 0.9, open: 0.2, R: { path: (tt) => [118 + 22 * Math.sin(tt * 7), -500], hand: "open", hr: 180 } }
+          ? { ...idle, smile: 0.9, open: 0.2, R: { path: (tt) => rest(1, 118 + 22 * Math.sin(tt * 7), -500), hand: "open", hr: 180 * (1 - settle) } }
           : (() => {
               const look = gaze(t, [[0, -0.2, 0.8], [K.demand + 1.25, 0.1, 0.9], [K.rent + 0.35, -0.5, 1]], 1.4);
               const shock = p(t, K.rent + 0.4, 0.25, INOUT);
@@ -343,11 +346,11 @@ const SceneBuilding: React.FC<{ t: number }> = ({ t }) => {
               id="unc2"
               t={t}
               walk={UNCLE_RENT}
-              a={{ ...u2, smile: 0.35, brow: 0.5 * palm, open: 0, L: t > K.rent - 0.3 ? { path: reach([[0, -86, -238], [K.rent - 0.28, -158, -352]], 0.4), hand: "open", hr: lerp(10, 96, palm) } : undefined }}
+              a={{ ...u2, smile: 0.35, brow: 0.5 * palm, open: 0, L: t > UNCLE_RENT.t1 ? { path: reach([[0, -86, -238], [UNCLE_RENT.t1, -158, -352]], 0.4), hand: "open", hr: lerp(10, 96, palm) } : undefined }}
             />
           )}
           {bill > 0 && (
-            <div style={{ position: "absolute", left: 588 - 150, top: 1096, width: 300, display: "flex", justifyContent: "center", transform: `translateY(${(1 - bill) * 40 + 4 * Math.sin(t * 2.4)}px) scale(${0.5 + 0.5 * bill})`, transformOrigin: "50% 100%", opacity: Math.min(1, bill * 1.6) }}>
+            <div style={{ position: "absolute", left: 566 - 150, top: 1096, width: 300, display: "flex", justifyContent: "center", transform: `translateY(${(1 - bill) * 40 + 4 * Math.sin(t * 2.4)}px) scale(${0.5 + 0.5 * bill})`, transformOrigin: "50% 100%", opacity: Math.min(1, bill * 1.6) }}>
               <div style={{ padding: "8px 26px 10px", borderRadius: 22, textAlign: "center", background: "linear-gradient(150deg, #FFE7A3, #F5B942 55%, #C98A2E)", border: "3px solid #FFF3CF", boxShadow: "0 16px 34px rgba(120,70,0,0.4), 0 0 30px rgba(245,185,66,0.5)", color: "#3A2404" }}>
                 <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 20, letterSpacing: "0.12em" }}>RENT DUE</div>
                 <div style={{ fontFamily: BEB, fontSize: 62, lineHeight: 0.95 }}>₹40,000</div>
@@ -372,7 +375,7 @@ const SceneBuilding: React.FC<{ t: number }> = ({ t }) => {
                 ...u1,
                 smile: lerp(0.4, 0.95, p(t, K.sec60 - 0.4, 0.4, INOUT)),
                 squint: 0.25 * p(t, K.sec60 - 0.4, 0.4, INOUT),
-                L: t > 2.0 ? { path: reach([[0, -86, -240], [2.05, -124, -296]], 0.5), hand: "fist", hr: -6, item: <g opacity={p(t, 2.15, 0.25, INOUT)} transform={`scale(${0.7 + 0.3 * p(t, 2.15, 0.35, INOUT)})`}><Agreement flex={0.8 * tapA} /></g> } : undefined,
+                L: t > UNCLE_IN.t1 ? { path: reach([[0, -86, -240], [UNCLE_IN.t1, -124, -296]], 0.5), hand: "fist", hr: -6, item: <g opacity={p(t, 2.45, 0.22, INOUT)} transform={`scale(${0.7 + 0.3 * p(t, 2.45, 0.32, INOUT)})`}><Agreement flex={0.8 * tapA} /></g> } : undefined,
                 R: t > K.sec60 - 0.3 ? { path: (tt) => { const b = bump(tt, K.sec60 + 0.35, 0.25) + bump(tt, K.sec60 + 0.75, 0.25); const [x, y] = reach([[0, 86, -240], [K.sec60 - 0.1, -8, -352]], 0.42)(tt); return [x - 26 * b, y - 10 * b]; }, bend: -1, hand: "point", hr: -70 } : undefined,
               }}
             />
@@ -405,7 +408,7 @@ const Hook: React.FC<{ t: number }> = ({ t }) => {
     <div style={{ position: "absolute", inset: 0, opacity: 1 - out, transform: `translateY(${-24 * out}px)` }}>
       <div style={{ position: "absolute", top: 116, left: 0, width: 1080, display: "flex", justifyContent: "center" }}>
         <div style={{ position: "absolute", opacity: 1 - p(t, K.sec60 - 0.15, 0.15, INOUT), transform: `translateY(${-14 * swap}px)` }}>
-          <TopPill dark={false} dot={C.gold} pin={sp(t, 0.02)}>HOW A LANDLORD EXPLAINED</TopPill>
+          <TopPill dark={false} dot={C.gold} pin={sp(t, -0.8)}>HOW A LANDLORD EXPLAINED</TopPill>
         </div>
         {swap > 0 && (
           <div style={{ position: "absolute", opacity: p(t, K.sec60, 0.15, INOUT), transform: `translateY(${14 * (1 - swap)}px) scale(${0.8 + 0.2 * sp(t, K.sec60 - 0.15)})` }}>
@@ -419,8 +422,8 @@ const Hook: React.FC<{ t: number }> = ({ t }) => {
           </div>
         )}
       </div>
-      {line("FLAT RATE", 178, 0.12, "hk1")}
-      {line("LOAN TRAP", 280, 0.26, "hk2")}
+      {line("FLAT RATE", 178, -0.5, "hk1")}
+      {line("LOAN TRAP", 280, -0.4, "hk2")}
     </div>
   );
 };
@@ -593,7 +596,7 @@ const SceneLoan: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 34% at 92% 6%, rgba(26,75,255,0.26), rgba(26,75,255,0) 70%)" }} />
       </AbsoluteFill>
       <AbsoluteFill style={{ ...stageMask, opacity: p(t, K.truth - 0.1, 0.25, INOUT) }}>
-        <div style={{ position: "absolute", left: cx - CARD.w / 2 + shake, top: cy - CARD.h / 2, width: CARD.w, height: CARD.h, transform: `perspective(1500px) scale(${k * zoom * (1 - 0.1 * Math.sin(fl * Math.PI))}) rotateX(${7 * tilt * fl}deg) rotateY(${(front ? a : a - 180) - 7 * tilt * fl}deg)`, transformOrigin: "50% 45%" }}>
+        <div style={{ position: "absolute", left: cx - CARD.w / 2 + shake, top: cy - CARD.h / 2, width: CARD.w, height: CARD.h, transform: `perspective(1500px) scale(${k * zoom * (1 - 0.2 * Math.sin(fl * Math.PI))}) rotateX(${7 * tilt * fl}deg) rotateY(${(front ? a : a - 180) - 7 * tilt * fl}deg)`, transformOrigin: "50% 45%" }}>
           {front ? (
             <div style={{ ...face, background: "linear-gradient(150deg, #FFFDF8, #FAF0DA)", border: "3px solid #E6D2B5", boxShadow: "0 40px 90px rgba(60,40,10,0.35)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 34 }}>
               <div style={{ fontFamily: BEB, fontSize: 72, letterSpacing: "0.06em", color: C.ink }}>4-ROOM AGREEMENT</div>
@@ -961,7 +964,7 @@ const SFX: Sfx[] = [
   [0.02, "whoosh", 0.35],
   [0.15, "impact", 0.4],
   ...steps(UNCLE_IN, 0.16),
-  [2.2, "pop", 0.25],
+  [2.5, "pop", 0.25],
   [K.sec60 - 0.15, "tick", 0.45],
   [K.sec60 + 0.37, "tick", 0.35],
   [K.sec60 + 0.77, "tick", 0.35],
