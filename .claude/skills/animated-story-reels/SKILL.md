@@ -9,6 +9,11 @@ An everyday Indian scene explains a money idea, then the lights go down and the 
 
 - Reference render: `renders/inflation-samosa-9x16.mp4`
 - Reference code: `reel-studio/src/inflation/InflationReel.tsx` (all scenes), `Characters.tsx` (the rigs)
+- **Characters: use `reel-studio/src/storykit/rig.tsx` (`Person`) for new reels.** It is the smooth rig: every joint is
+  low-pass filtered, feet stay planted, turns are gradual, hands are placed with `glide`/`reach`. Worked example:
+  `src/brokertrap/BrokerTrapReel.tsx`. Before rendering, run `scripts/smooth_check.tsx` (command in its header; point `runs`
+  at the new reel's act functions): fix any arm jolt above about 3 degrees per frame unless it is a deliberate hit, and any
+  jump in `root`.
 - Building blocks: `reel-studio/src/storykit/kit.tsx`; runnable example: `storykit/StarterReel.tsx` (composition `StoryStarter9x16`, silent)
 - Read before building scenes: `references/motion-rules.md`. Component and pose lookup: `references/kit.md`.
 
