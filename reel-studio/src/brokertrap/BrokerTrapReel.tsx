@@ -81,7 +81,7 @@ const arc = lightArc(FLIP + 0.12, WIPE);
 
 /* ===================================================================== STAGING (world px) */
 const GROUND = 1405;
-const INSIDE = 1352;
+const INSIDE = 1338;
 const DOOR = { x: 90, y: 672, w: 340, h: 673 };
 const BS = 1.1; // broker scale
 const BX = 760; // where he does the deal
@@ -171,7 +171,7 @@ export const brokerAct = (t: number): Acting => {
     brow: 0.35 + 0.7 * pitch + 1.1 * startle,
     smile: 0.75 + 0.2 * pitch - 0.9 * startle,
     squint: 0.2 * pitch,
-    open: Math.max(speak, 0.55 * startle),
+    open: Math.max(speak, 0.55 * startle, 0.4 * hold(t, K.broker - 0.3, K.sec60 + 0.6, 0.35), 0.4 * hold(t, K.comm - 0.1, K.khatam + 0.2, 0.35), 0.42 * hold(t, w("again", 12) + 0.35, K.hans, 0.3)),
     L: {
       to: [x0 - 34 * kn, y0 + shake(t) - 4 * kn],
       w: Math.max(hold(t, K.broker - 0.55, K.comm + 1.0), p(t, IN2.t1 - 0.35, 0.55, INOUT)),
@@ -199,8 +199,8 @@ export const nikhilOut = (t: number): Acting => {
   const path = glide([
     [0, 84, -250],
     [K.ghar - 0.55, hx, hy], // takes the key
-    [K.ghar + 0.42, 112, -404], // admires it
-    [K.ghar + 1.05, 60, -236], // pocket
+    [K.ghar + 0.42, 136, -388], // admires it
+    [K.ghar + 1.0, 92, -240], // pocket
     [K.comm - 0.6, hx, hy],
     [K.comm + 0.95, 84, -250],
   ], 0.55);
@@ -233,7 +233,7 @@ export const nikhilIn = (t: number): Acting => {
   const [x, y] = glide([[0, 84, -250], [K.reply - 0.05, 134, -344], [SLAM - 0.4, 96, -270]])(t);
   // the other hand rests on the edge of the door and then pushes it shut
   const e = edgeX(doorAt(t));
-  const [ex, ey] = toChar(e + 6, 1020, 255, INSIDE, 1.02);
+  const [ex, ey] = toChar(e + 4, 1092, 255, INSIDE, 1.02);
   return {
     ...g,
     smile: 0.45 - 0.55 * puzzled + 0.5 * laugh + 0.15 * p(t, K.reply, 0.4, INOUT),
@@ -429,7 +429,7 @@ const Lapse: React.FC<{ t: number }> = ({ t }) => {
 const camAt = (t: number) => {
   const hook = 0.06 * p(t, 0, K.deal, INOUT) * (1 - p(t, K.deal - 0.35, 0.9, INOUT));
   const hand = 0.07 * hold(t, K.ghar - 0.9, K.khatam - 0.2, 0.9);
-  const talk = 0.05 * hold(t, K.ghar2 - 0.4, SLAM - 0.1, 1.0);
+  const talk = 0.05 * hold(t, K.ghar2 - 0.4, SLAM - 0.55, 1.0);
   const knock = 0.012 * knockAt(t);
   return 1 + hook + hand + talk + knock;
 };
@@ -454,8 +454,10 @@ const ScenePorch: React.FC<{ t: number }> = ({ t }) => {
           <div style={{ position: "absolute", inset: 0, ...focus(rackN * (1 - p(t, SLAM - 0.2, 0.4, INOUT)), 2.5, 0.96) }}>
             <HouseBack t={t} />
           </div>
+          <div style={{ position: "absolute", inset: 0, clipPath: inside ? "inset(0 0 575px 0)" : undefined }}>
           {inside && t < SLAM + 0.5 && t > OPEN2 - 0.1 && <Person who="nikhil" x={255} y={INSIDE} s={1.02} id="nk2" t={t} ph={0.3} act={nikhilIn} />}
           {inside && t < N2.t1 + 0.7 && nod}
+          </div>
           <DoorLeaf t={t} />
           {!inside && nod}
           <Rings t={t} />
@@ -568,7 +570,7 @@ const SceneFund: React.FC<{ t: number }> = ({ t }) => {
       <AbsoluteFill style={stageMask}>
         <div style={{ position: "absolute", left: x, top: y, width: W, height: H, transform: `perspective(1700px) scale(${zoom * (1 - 0.14 * Math.sin(fl * Math.PI))}) rotateX(${6 * tilt * fl}deg) rotateY(${(front ? a : a - 180) - 6 * tilt * fl}deg)`, transformOrigin: `${lerp(50, 88, p(t, K.pct - 1, 0.4))}% 62%` }}>
           {front ? (
-            <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: 40 * grow, boxShadow: "0 40px 90px rgba(30,15,5,0.5)" }}><DoorArt /></div>
+            <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: 40 * grow, opacity: p(t, FLIP, 0.2, INOUT), boxShadow: `0 40px 90px rgba(30,15,5,${0.5 * Math.min(1, grow * 5)})` }}><DoorArt /></div>
           ) : (
             <div style={{ position: "absolute", inset: 0, borderRadius: 40, boxSizing: "border-box", ...glassDark(40), background: "linear-gradient(160deg, rgba(20,32,66,0.96), rgba(8,13,32,0.96))", overflow: "hidden" }}>
               <div style={{ position: "absolute", top: -100, left: -300 + ((t * 190) % 1800), width: 150, height: 1300, background: "rgba(255,255,255,0.06)", transform: "skewX(-25deg)", filter: "blur(12px)" }} />
