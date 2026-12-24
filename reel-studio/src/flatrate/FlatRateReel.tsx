@@ -73,7 +73,7 @@ const CLICK = K.follow + 0.5;
 const arc = lightArc(K.game + 0.1, WIPE);
 
 /* ===================================================================== LIGHT + DEPTH */
-const Shafts: React.FC<{ t: number; op?: number }> = ({ t, op = 1 }) => (
+export const Shafts: React.FC<{ t: number; op?: number }> = ({ t, op = 1 }) => (
   <div style={{ position: "absolute", inset: 0, mixBlendMode: "screen", opacity: op, pointerEvents: "none" }}>
     {[0, 1, 2].map((i) => (
       <div key={i} style={{ position: "absolute", left: -260 + i * 210, top: 250, width: 110 + i * 26, height: 1500, transform: "rotate(-32deg)", transformOrigin: "0 0", background: "linear-gradient(180deg, rgba(255,227,179,0.62), rgba(255,227,179,0.10) 75%, rgba(255,227,179,0))", filter: "blur(14px)", opacity: 0.5 + 0.08 * Math.sin(t * 0.7 + i) }} />
@@ -86,7 +86,7 @@ const Shafts: React.FC<{ t: number; op?: number }> = ({ t, op = 1 }) => (
   </div>
 );
 /** blurred foreground leaves: the plane closest to the lens */
-const Leaves: React.FC<{ x: number; y: number; s: number; t: number; flip?: boolean }> = ({ x, y, s, t, flip }) => (
+export const Leaves: React.FC<{ x: number; y: number; s: number; t: number; flip?: boolean }> = ({ x, y, s, t, flip }) => (
   <svg width={360 * s} height={360 * s} viewBox="-180 -340 360 360" style={{ position: "absolute", left: x - 180 * s, top: y - 340 * s, overflow: "visible", filter: "blur(6px)", transform: flip ? "scaleX(-1)" : undefined }}>
     {[-62, -34, -8, 20, 48].map((r, i) => (
       <g key={r} transform={`rotate(${r + 2.2 * Math.sin(t * 0.9 + i)})`}>
@@ -809,7 +809,7 @@ const Whisper: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ===================================================================== SCENE 8 — LENS, BOOK, FOLLOW */
-const Book: React.FC<{ t: number }> = ({ t }) => {
+export const Book: React.FC<{ t: number; l1?: string; l2?: string; sub?: string }> = ({ t, l1 = "SMART LOAN", l2 = "GUIDE", sub = "FLAT VS REDUCING" }) => {
   const W = 360;
   const H = 480;
   const D = 60;
@@ -820,7 +820,7 @@ const Book: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: "relative", width: W, height: H, transformStyle: "preserve-3d", transform: `rotateY(${-26 + 8 * Math.sin(t * 0.9)}deg) rotateX(${6 + 2 * Math.sin(t * 1.3)}deg)` }}>
         <div style={{ ...face, left: W - D / 2 - 6, top: 8, width: D - 6, height: H - 16, transform: "rotateY(90deg)", background: "repeating-linear-gradient(90deg, #FFF8E8 0 3px, #E9DFC8 3px 5px)" }} />
         <div style={{ ...face, left: -D / 2, top: 0, width: D, height: H, transform: "rotateY(-90deg)", background: "linear-gradient(90deg, #0A1A4A, #13286B)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div style={{ transform: "rotate(90deg)", whiteSpace: "nowrap", fontFamily: BEB, fontSize: 28, color: C.gold, letterSpacing: "0.1em" }}>SMART LOAN GUIDE</div>
+          <div style={{ transform: "rotate(90deg)", whiteSpace: "nowrap", fontFamily: BEB, fontSize: 28, color: C.gold, letterSpacing: "0.1em" }}>{l1} {l2}</div>
         </div>
         <div style={{ ...face, inset: 0, transform: `translateZ(${-D / 2}px) rotateY(180deg)`, background: "#0A1A4A", borderRadius: "4px 14px 14px 4px" }} />
         <div style={{ ...face, inset: 0, transform: `translateZ(${D / 2}px)`, borderRadius: "4px 14px 14px 4px", background: "linear-gradient(150deg, #1C3A94 0%, #0E2160 55%, #0A1A4A 100%)", boxShadow: "inset 8px 0 0 rgba(0,0,0,0.25)", overflow: "hidden" }}>
@@ -834,10 +834,10 @@ const Book: React.FC<{ t: number }> = ({ t }) => {
             ))}
           </svg>
           <div style={{ position: "absolute", left: 0, top: 246 }}>
-            <GoldText text="SMART LOAN" w={360} h={66} size={66} family={BEB} id="bk1" shine={(t * 0.3) % 1} y={58} stroke={2} />
-            <GoldText text="GUIDE" w={360} h={76} size={78} family={BEB} id="bk2" shine={(t * 0.3 + 0.2) % 1} y={66} stroke={2} />
+            <GoldText text={l1} w={360} h={66} size={66} family={BEB} id="bk1" shine={(t * 0.3) % 1} y={58} stroke={2} />
+            <GoldText text={l2} w={360} h={76} size={78} family={BEB} id="bk2" shine={(t * 0.3 + 0.2) % 1} y={66} stroke={2} />
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 412, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 19, letterSpacing: "0.12em", color: C.white }}>FLAT VS REDUCING</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 412, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 19, letterSpacing: "0.12em", color: C.white }}>{sub}</div>
           <div style={{ position: "absolute", top: -60, left: sheen, width: 90, height: 640, background: "rgba(255,255,255,0.14)", transform: "skewX(-25deg)", filter: "blur(8px)" }} />
         </div>
       </div>

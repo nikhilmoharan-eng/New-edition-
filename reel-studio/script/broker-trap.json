@@ -1,0 +1,29 @@
+{
+ "title": "Direct vs Regular Mutual Fund (Property Broker 1% Trap)",
+ "lang": "hi",
+ "lines": [
+  { "id": "hook1", "say": "मुझे म्यूचुअल फंड का सबसे बड़ा कमीशन ट्रैप एक प्रॉपर्टी ब्रोकर ने समझाया था,", "show": "Mujhe mutual fund ka sabse bada commission trap ek property broker ne samjhaya tha," },
+  { "id": "hook2", "say": "और अगले साठ सेकंड में मैं तुम्हें भी समझा दूँगा।", "show": "aur agle 60 second mein main tumhe bhi samjha doonga." },
+  { "id": "deal", "say": "सोचो, एक ब्रोकर ने तुम्हें घर दिलवाया।", "show": "Socho, ek broker ne tumhe ghar dilwaya." },
+  { "id": "once", "say": "तुमने उसे एक बार कमीशन दिया— बात खत्म!", "show": "Tumne use ek baar commission diya, baat khatam!" },
+  { "id": "years", "say": "लेकिन अगर वही ब्रोकर अगले बीस साल तक हर साल तुम्हारे दरवाज़े पर आए...", "show": "Lekin agar wahi broker agle 20 saal tak har saal tumhare darwaze par aaye..." },
+  { "id": "again", "say": "और बोले, \"घर की कीमत बढ़ गई है, चलो एक परसेंट फिर से दो!\"", "showAlign": "और बोले, \"घर की कीमत बढ़ गई है, चलो एक-परसेंट फिर से दो!\"", "show": "aur bole, \"Ghar ki keemat badh gayi hai, chalo 1% phir se do!\"" },
+  { "id": "door", "say": "तुम हँसकर दरवाज़ा बंद कर दोगे ना?", "show": "Tum hanskar darwaza band kar doge na?" },
+  { "id": "reply", "say": "बोलोगे, \"भाई, काम एक बार किया था, हर साल पैसे किस बात के?\"", "show": "Bologe, \"Bhai, kaam ek baar kiya tha, har saal paise kis baat ke?\"" },
+  { "id": "game", "say": "पर यही खेल तुम्हारे \"रेगुलर म्यूचुअल फंड\" में हर साल चुपचाप चल रहा है।", "show": "Par yahi khel tumhare \"regular mutual fund\" mein har saal chupchaap chal raha hai." },
+  { "id": "plan", "say": "जब तुम बैंक या एजेंट से रेगुलर प्लान लेते हो,", "show": "Jab tum bank ya agent se regular plan lete ho," },
+  { "id": "cut", "say": "तो वो हर साल तुम्हारे पूरे बढ़ते हुए पैसे का करीब एक परसेंट कमीशन काटते रहते हैं।", "showAlign": "तो वो हर साल तुम्हारे पूरे बढ़ते हुए पैसे का करीब एक-परसेंट कमीशन काटते रहते हैं।", "show": "toh woh har saal tumhare poore badhte hue paise ka kareeb 1% commission kaatte rehte hain." },
+  { "id": "small", "say": "एक परसेंट सुनने में छोटा लगता है ना?", "showAlign": "एक-परसेंट सुनने में छोटा लगता है ना?", "show": "1% sunne mein chhota lagta hai na?" },
+  { "id": "sip", "say": "लेकिन बीस साल तक हर महीने दस हज़ार की एस-आई-पी करने पर—", "showAlign": "लेकिन बीस साल तक हर महीने दस-हज़ार की एस-आई-पी करने पर—", "show": "Lekin 20 saal tak har mahine ₹10,000 ki SIP karne par," },
+  { "id": "direct", "say": "डायरेक्ट प्लान में बनते हैं लगभग एक करोड़,", "show": "Direct plan mein bante hain lagbhag ₹1 crore," },
+  { "id": "regular", "say": "और उसी फंड के रेगुलर प्लान में सिर्फ़ सत्तासी लाख!", "show": "aur usi fund ke regular plan mein sirf ₹87 lakh!" },
+  { "id": "word", "say": "मतलब सिर्फ़ एक शब्द \"रेगुलर\" की वजह से", "show": "Matlab sirf ek shabd \"Regular\" ki wajah se" },
+  { "id": "lost", "say": "तुम्हारे लगभग तेरह लाख रुपये चुपचाप कमीशन में उड़ गए!", "show": "tumhare lagbhag ₹13 lakh rupaye chupchaap commission mein ud gaye!" },
+  { "id": "same", "say": "फ़ंड वही है, मैनेजर वही है—", "show": "Fund wahi hai, manager wahi hai," },
+  { "id": "eats", "say": "बस बीच का कमीशन तुम्हारी कमाई खा रहा है।", "show": "bas beech ka commission tumhari kamaai kha raha hai." },
+  { "id": "check", "say": "आज ही अपना पोर्टफ़ोलियो चेक करो—", "show": "Aaj hi apna portfolio check karo," },
+  { "id": "name", "say": "नाम के आगे \"डायरेक्ट\" लिखा होना चाहिए।", "show": "naam ke aage \"DIRECT\" likha hona chahiye." },
+  { "id": "guide", "say": "फ्री गाइड चाहिए? कमेंट करो \"डायरेक्ट\",", "show": "Free guide chahiye? Comment karo \"DIRECT\"," },
+  { "id": "cta", "say": "और अभी फ़ॉलो करो निक्स डॉट फाइनेंस को!", "showAlign": "और अभी फ़ॉलो करो निक्स-डॉट-फाइनेंस को!", "show": "aur abhi follow karo @niks.finance ko!" }
+ ]
+}

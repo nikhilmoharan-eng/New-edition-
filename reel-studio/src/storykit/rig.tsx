@@ -1,0 +1,530 @@
+import React from "react";
+import { Easing } from "remotion";
+import { Arm, ArmG, blinkAt, Eye, Mouth } from "../inflation/Characters";
+import { INOUT, lerp, p } from "./kit";
+
+/*
+ * Smooth character rig (v2). One parametric body, several looks. What keeps it smooth:
+ *   low-pass   every channel (hands, lean, head, mouth, pelvis) is averaged over a short window, so no pose can snap
+ *   act(t)     acting is a FUNCTION of time; that is what lets the rig sample it earlier (lag) and around now (smoothing)
+ *   weights    an arm goes from swinging to a hand target through `w` 0..1; never switch a spec on with a condition
+ *   turning    -1..1, starts before the first step and ends after the last one; feet, knees, chest and head all follow it
+ *   footprints a planted foot is fixed in the world; the pelvis moves over it
+ * Character space: feet at (0,0), y up is negative, about 560 units tall. Relaxed hand about (±80,-236), reach 160 from (±64,-394).
+ */
+type Pt = [number, number];
+const RAD = Math.PI / 180;
+const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (v: number) => {
+  const x = cl(v);
+  return x * x * (3 - 2 * x);
+};
+
+/** law-of-cosines IK with a soft limit near full extension, so a joint never snaps straight */
+export const solveTwoBoneIK = (s: Pt, e: Pt, l1: number, l2: number, bend: 1 | -1) => {
+  const dx = e[0] - s[0];
+  const dy = e[1] - s[1];
+  const L = l1 + l2;
+  let d = Math.max(Math.hypot(dx, dy), Math.abs(l1 - l2) + 2);
+  const soft = 0.985 * L;
+  if (d > soft) d = soft + 0.012 * L * (1 - Math.exp(-(d - soft) / (0.012 * L)));
+  const base = Math.atan2(dy, dx);
+  const a = Math.acos(cl((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+  const mid: Pt = [s[0] + l1 * Math.cos(base + bend * a), s[1] + l1 * Math.sin(base + bend * a)];
+  const end: Pt = [s[0] + d * Math.cos(base), s[1] + d * Math.sin(base)];
+  return { mid, end };
+};
+/** rig angle of a bone (0 = hanging straight down) */
+const ang = (a: Pt, b: Pt) => Math.atan2(-(b[0] - a[0]), b[1] - a[1]) / RAD;
+const norm = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
+
+/* ===================================================================== WALK (footprints) */
+type Foot = { x: number; lift: number; rot: number };
+export type Gait = { x: number; feet: [Foot, Foot]; bob: number; squash: number; vel: number; dir: 1 | -1; swing: number };
+export type WalkPlan = { x0: number; x1: number; t0: number; t1: number; steps: number; ramp?: number };
+/** body and feet for a walk of `steps` steps; every footprint is fixed in advance, the foot only moves while it swings */
+export const walkAt = (t: number, w: WalkPlan): Gait => {
+  const D = w.x1 - w.x0;
+  const dir = D < 0 ? -1 : 1;
+  const dur = w.t1 - w.t0;
+  const r = Math.min(0.5, (w.ramp ?? 0.4) / dur);
+  const v = cl((t - w.t0) / dur);
+  const area = 1 - r;
+  const u = v < r ? (v * v) / (2 * r) / area : v > 1 - r ? 1 - ((1 - v) * (1 - v)) / (2 * r) / area : (v - r / 2) / area;
+  const vel = v <= 0 || v >= 1 ? 0 : smooth(Math.min(v, 1 - v) / r);
+  const N = w.steps;
+  const k = Math.min(N - 1, Math.floor(u * N));
+  const f = u >= 1 ? 1 : u * N - k;
+  const plant = (j: number) => (j < 0 ? w.x0 : j >= N - 2 ? w.x1 : w.x0 + (D * (j + 1.6)) / N);
+  const foot = (i: number): Foot => {
+    const prev = [k - 1, k - 2, k - 3].find((j) => j % 2 === i && j >= 0) ?? -1;
+    if (k % 2 === i && u < 1 && u > 0) {
+      const rot = -24 * (1 - smooth(f / 0.55)) * (k > 0 ? 1 : smooth(f / 0.3)) + (k < N - 2 ? 17 : 0) * smooth((f - 0.55) / 0.35);
+      return { x: lerp(plant(prev), plant(k), smooth(f)), lift: Math.sin(Math.PI * f) ** 1.6 * 24, rot };
+    }
+    if (u >= 1) return { x: w.x1, lift: 0, rot: 0 };
+    const landed = prev === k - 1 && prev >= 0 ? 17 * (1 - smooth(f / 0.22)) * (prev < N - 2 ? 1 : 0) : 0; // heel strike → flat
+    const push = k + 1 < N && (prev !== -1 || (i === 1 && k === 0 && u > 0)) ? -24 * smooth((f - 0.6) / 0.4) : 0; // heel lifts before the toe leaves
+    return { x: plant(prev), lift: 0, rot: landed + push };
+  };
+  const feet: [Foot, Foot] = [foot(0), foot(1)];
+  const wave = Math.cos(2 * Math.PI * (f - 0.14));
+  return { x: w.x0 + D * u, feet, bob: 3 * wave * vel, squash: 1 - 0.014 * wave * vel, vel, dir, swing: D === 0 ? 0 : cl((feet[0].x - feet[1].x) / (Math.abs(D / N) * 1.4), -1, 1) };
+};
+
+/* ===================================================================== ACTING HELPERS */
+/** hand path through keys [time, x, y]. Moves are ADDED, so overlapping ones blend instead of cutting; each travels on a small arc */
+export const glide = (keys: [number, number, number][], dur = 0.6) => (t: number): Pt => {
+  let x = keys[0][1];
+  let y = keys[0][2];
+  for (let i = 1; i < keys.length; i++) {
+    const dx = keys[i][1] - keys[i - 1][1];
+    const dy = keys[i][2] - keys[i - 1][2];
+    const dist = Math.hypot(dx, dy);
+    const u = p(t, keys[i][0], dur, Easing.bezier(0.5, 0, 0.2, 1));
+    const over = 0.045 * Math.sin(Math.PI * cl((t - keys[i][0] - dur * 0.72) / 0.45)) ** 2; // soft overshoot, then settle
+    const dip = Math.min(10, dist * 0.08) * Math.sin(Math.PI * cl((t - keys[i][0] + 0.12) / 0.3)) ** 2; // anticipation
+    x += dx * (u + over);
+    y += dy * (u + over) - 4 * u * (1 - u) * dist * 0.12 + dip;
+  }
+  return [x, y];
+};
+/** eye-lead: pupils move first (0.07 s), a blink covers the move, the head follows 0.08 s later */
+export const gaze = (t: number, keys: [number, number, number][], blinkOff = 0) => {
+  let i = 0;
+  while (i < keys.length - 1 && t >= keys[i + 1][0]) i++;
+  const [ta, bx, by] = keys[i];
+  const [, ax, ay] = keys[Math.max(0, i - 1)];
+  const eye = i === 0 ? 1 : p(t, ta, 0.09, INOUT);
+  const head = i === 0 ? 1 : p(t, ta + 0.08, 0.34, INOUT);
+  const cover = i === 0 ? 0 : Math.sin(Math.PI * cl((t - ta - 0.05) / 0.16));
+  const turn = lerp(ax, bx, head);
+  const x = lerp(ax, bx, eye);
+  // once the head has turned, the eyes relax back toward the centre
+  return { lookX: cl(x - turn * 0.35, -1, 1), lookY: lerp(ay, by, eye), turn, blink: Math.max(cover, blinkAt(t, blinkOff)) };
+};
+export const breath = (t: number, ph = 0) => 0.5 - 0.5 * Math.cos(2 * Math.PI * (0.28 * t + ph));
+export const sway = (t: number, ph = 0) => Math.sin(2 * Math.PI * (0.14 * t + ph));
+
+/* ===================================================================== LOOKS */
+export type Who = "broker" | "nikhil" | "uncle" | "rohan" | "aman" | "kabir";
+type Body = { w: number; b: number; hw: number; thick: number; skin: [string, string, string]; hair: string; top: [string, string, string]; pants: [string, string]; shoe: [string, string]; rolled: boolean; round?: boolean };
+const LOOK: Record<Who, Body> = {
+  broker: { w: 64, b: 64, hw: 57, thick: 1.04, skin: ["#DDA179", "#C4855C", "#9E6645"], hair: "#1F242D", top: ["#6A3850", "#4A2535", "#33172A"], pants: ["#34343A", "#202024"], shoe: ["#6B4226", "#43270F"], rolled: false },
+  nikhil: { w: 62, b: 62, hw: 56, thick: 1, skin: ["#E7B08A", "#D09068", "#B9785A"], hair: "#1C1F26", top: ["#5A9BFB", "#2F6FE0", "#2563EB"], pants: ["#2B3A55", "#1A253A"], shoe: ["#F3F4F6", "#9CA3AF"], rolled: true },
+  uncle: { w: 74, b: 94, hw: 70, thick: 1.14, skin: ["#DDA179", "#C2835B", "#9C6442"], hair: "#4B5563", top: ["#FBF6EA", "#E9DFC9", "#CFC2A4"], pants: ["#33333A", "#1D1D22"], shoe: ["#6B4226", "#43270F"], rolled: true, round: true },
+  rohan: { w: 60, b: 60, hw: 56, thick: 1.02, skin: ["#D9A079", "#C08059", "#9A6242"], hair: "#231A17", top: ["#4BA27F", "#2F7A5C", "#246349"], pants: ["#3B4252", "#262B38"], shoe: ["#E8ECF3", "#8E97A8"], rolled: false },
+  aman: { w: 63, b: 66, hw: 58, thick: 1, skin: ["#EBB993", "#D69A70", "#B37A55"], hair: "#2B211C", top: ["#EBB03A", "#C98718", "#A56C10"], pants: ["#4A5A78", "#33405A"], shoe: ["#C64B2E", "#8A2F1A"], rolled: true },
+  kabir: { w: 72, b: 62, hw: 56, thick: 1.1, skin: ["#CF9670", "#B4764F", "#8C5738"], hair: "#17171B", top: ["#B5495A", "#8C3141", "#6E2332"], pants: ["#D3C3A3", "#A8987A"], shoe: ["#2B2F3A", "#15171E"], rolled: true },
+};
+
+/** `to` = hand position at this moment, `w` = how much the hand obeys it (0 = hangs and swings with the walk) */
+export type ArmSpec = { to?: Pt; w?: number; bend?: 1 | -1; hand?: Arm["hand"]; hr?: number; hrW?: number; item?: React.ReactNode };
+export type Acting = {
+  lean?: number;
+  head?: number;
+  nod?: number;
+  lookX?: number;
+  lookY?: number;
+  turn?: number;
+  blink?: number;
+  squint?: number;
+  brow?: number;
+  browTilt?: number;
+  open?: number;
+  smile?: number;
+  mouthW?: number;
+  bob?: number;
+  squash?: number;
+  /** screen-left / screen-right arm */
+  L?: ArmSpec;
+  R?: ArmSpec;
+};
+
+const capsule = (a: Pt, b: Pt, r1: number, r2: number) => {
+  const th = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const n: Pt = [-Math.sin(th), Math.cos(th)];
+  const q = (pt: Pt, r: number, s: number) => `${(pt[0] + n[0] * r * s).toFixed(2)},${(pt[1] + n[1] * r * s).toFixed(2)}`;
+  return `M${q(a, r1, 1)} L${q(b, r2, 1)} A${r2},${r2} 0 0 0 ${q(b, r2, -1)} L${q(a, r1, -1)} A${r1},${r1} 0 0 0 ${q(a, r1, 1)} Z`;
+};
+
+const HIP_Y = -238;
+const HIP_X = 21;
+const THIGH = 114;
+const SHIN = 111;
+const Leg: React.FC<{ hip: Pt; foot: Foot; fx: number; turn: number; side: 1 | -1; pants: [string, string]; shoe: [string, string]; k: number }> = ({ hip, foot, fx, turn, side, pants, shoe, k }) => {
+  const m = Math.abs(turn);
+  const fs = lerp(side, turn < 0 ? -1 : 1, m); // where the toe points: outward when he faces us, along the walk when turned
+  const heel = foot.rot < 0 ? Math.sin(-foot.rot * RAD) * 26 : 0;
+  const ankle: Pt = [fx + fs * heel * 0.35, -17 - foot.lift - heel];
+  // the planted foot wins: if the smoothed pelvis is a hair too high the leg stretches by a percent instead of the foot lifting
+  const st = Math.max(1, Math.hypot(ankle[0] - hip[0], ankle[1] - hip[1]) / (0.985 * (THIGH + SHIN)));
+  const A = solveTwoBoneIK(hip, ankle, THIGH * st, SHIN * st, 1).mid;
+  const B = solveTwoBoneIK(hip, ankle, THIGH * st, SHIN * st, -1).mid;
+  const beta = (1 + lerp(-side, turn < 0 ? 1 : -1, m)) / 2;
+  const mid: Pt = [lerp(B[0], A[0], beta), lerp(B[1], A[1], beta)];
+  const d1 = capsule(hip, mid, 25 * k, 19 * k);
+  const d2 = capsule(mid, ankle, 18.5 * k, 14 * k);
+  return (
+    <g>
+      <g transform={`translate(${ankle[0]},${ankle[1]})`}>
+        {/* toe-on shoe: carries the shape while the foot swings through the front view */}
+        <path d="M-14,-8 C-19,6 -18,17 -9,17 L9,17 C18,17 19,6 14,-8 Z" fill={shoe[0]} stroke={shoe[1]} strokeWidth={2.5} strokeLinejoin="round" opacity={1 - Math.min(1, Math.max(0, (Math.abs(fs) - 0.6) / 0.35))} />
+        <g transform={`scale(${Math.abs(fs) < 0.02 ? 0.02 : fs},1) rotate(${-foot.rot})`}>
+          <path d="M-15,-6 C-18,8 -17,17 -8,17 L26,17 C36,17 36,6 24,2 C14,-2 13,-8 12,-10 Z" fill={shoe[0]} stroke={shoe[1]} strokeWidth={2.5} strokeLinejoin="round" />
+          <path d="M-16,13 L31,13" stroke={shoe[1]} strokeWidth={3} strokeLinecap="round" />
+        </g>
+      </g>
+      <path d={d1} fill={pants[1]} stroke={pants[1]} strokeWidth={4} />
+      <path d={d2} fill={pants[1]} stroke={pants[1]} strokeWidth={4} />
+      <path d={d1} fill={pants[0]} />
+      <path d={d2} fill={pants[0]} />
+    </g>
+  );
+};
+
+const Torso: React.FC<{ who: Who; b: Body; id: string; tie: number }> = ({ who, b, id, tie }) => {
+  const fill = `url(#${id}tp)`;
+  const o = b.top[2];
+  const shape = `M${-b.w},-400 C${-b.w - 12},-372 ${-b.b - 3},-318 ${-b.b},-276 C${-b.b + 2},-250 ${-b.hw - 3},-236 ${-b.hw},-220 C-24,-211 24,-211 ${b.hw},-220 C${b.hw + 3},-236 ${b.b - 2},-250 ${b.b},-276 C${b.b + 3},-318 ${b.w + 12},-372 ${b.w},-400 C30,-418 -30,-418 ${-b.w},-400 Z`;
+  if (who === "nikhil")
+    return (
+      <g>
+        <path d="M-60,-404 C-68,-330 -62,-270 -54,-222 C-20,-212 20,-212 54,-222 C62,-270 68,-330 60,-404 C30,-418 -30,-418 -60,-404 Z" fill="#F4F6FA" stroke="#D5DAE3" strokeWidth={2} />
+        {[1, -1].map((s) => (
+          <g key={s} transform={`scale(${s},1)`}>
+            <path d="M-66,-408 C-84,-398 -80,-330 -70,-280 C-66,-255 -62,-236 -58,-218 C-42,-213 -28,-213 -20,-216 C-24,-280 -26,-350 -28,-402 C-40,-414 -54,-414 -66,-408 Z" fill={fill} stroke={o} strokeWidth={2} />
+            <path d="M-28,-404 C-36,-396 -40,-384 -38,-372 L-22,-388 Z" fill={o} />
+            <path d="M-25,-370 C-24,-320 -22,-270 -21,-222" stroke="rgba(255,255,255,0.35)" strokeWidth={1.8} fill="none" strokeDasharray="5 4" />
+          </g>
+        ))}
+      </g>
+    );
+  if (who === "broker")
+    return (
+      <g>
+        <path d="M-40,-408 C-44,-340 -40,-270 -34,-218 C-14,-212 14,-212 34,-218 C40,-270 44,-340 40,-408 C22,-418 -22,-418 -40,-408 Z" fill="#FAFBFD" stroke="#D5DAE3" strokeWidth={2} />
+        {/* silk tie: knot fixed, blade on a pendulum */}
+        <g transform={`rotate(${tie} 0 -392)`}>
+          <path d="M-7,-388 L7,-388 C11,-350 14,-310 13,-272 L0,-254 L-13,-272 C-14,-310 -11,-350 -7,-388 Z" fill="#D99B26" stroke="#A97211" strokeWidth={2} strokeLinejoin="round" />
+          <path d="M-9,-352 L11,-340 M-11,-322 L13,-308 M-12,-292 L13,-278" stroke="#F3C765" strokeWidth={4} strokeLinecap="round" />
+        </g>
+        <path d="M-11,-404 L11,-404 L8,-384 L-8,-384 Z" fill="#E5AB3A" stroke="#A97211" strokeWidth={2} strokeLinejoin="round" />
+        {[1, -1].map((s) => (
+          <g key={s} transform={`scale(${s},1)`}>
+            <path d="M-2,-402 L-24,-414 L-30,-396 L-13,-384 Z" fill="#FFFFFF" stroke="#D5DAE3" strokeWidth={2} strokeLinejoin="round" />
+            <path d="M-64,-404 C-84,-396 -80,-330 -72,-284 C-68,-255 -64,-232 -60,-206 C-42,-198 -18,-200 -3,-212 C-5,-244 -6,-262 -8,-284 C-16,-320 -26,-366 -32,-406 C-42,-414 -54,-412 -64,-404 Z" fill={fill} stroke={o} strokeWidth={2.4} strokeLinejoin="round" />
+            <path d="M-32,-408 C-46,-396 -52,-380 -50,-364 L-38,-358 L-44,-346 C-30,-326 -18,-304 -8,-284 C-14,-326 -24,-368 -32,-408 Z" fill={b.top[0]} stroke={o} strokeWidth={2} strokeLinejoin="round" />
+            <path d="M-62,-262 L-34,-256" stroke={o} strokeWidth={4} strokeLinecap="round" />
+          </g>
+        ))}
+        <circle cx={-4} cy={-270} r={4} fill="#D9A23A" />
+        <path d="M42,-352 L58,-356 L57,-344 L43,-342 Z" fill="#F3C765" />
+        <path d={`M${-b.w + 1},-400 C${-b.w - 14},-388 ${-b.b - 12},-330 ${-b.b - 6},-284`} fill="none" stroke="#FFF1C1" strokeWidth={2.5} opacity={0.5} />
+      </g>
+    );
+  return (
+    <g>
+      {who === "rohan" && <path d="M-40,-398 C-46,-432 46,-432 40,-398 C24,-384 -24,-384 -40,-398 Z" fill={b.top[1]} stroke={o} strokeWidth={2} />}
+      <path d={shape} fill={fill} stroke={o} strokeWidth={2.5} />
+      {who === "uncle" && (
+        <g fill="none" stroke={o} strokeWidth={2.4} strokeLinecap="round">
+          <path d="M0,-398 C2,-340 3,-280 0,-216" />
+          {[-374, -340, -306, -272, -240].map((y, i) => (
+            <circle key={y} cx={6} cy={y} r={3.4} fill="#B89A5E" stroke="none" opacity={i === 0 ? 0 : 1} />
+          ))}
+          {[1, -1].map((s) => (
+            <g key={s} transform={`scale(${s},1)`}>
+              <path d="M2,-398 L-30,-408 C-38,-398 -38,-388 -34,-380 Z" fill={b.top[0]} />
+              <path d="M-62,-352 L-22,-352 L-23,-308 C-34,-303 -50,-303 -61,-308 Z" fill={b.top[1]} opacity={0.75} />
+              <path d="M-64,-354 L-20,-354 L-21,-340 L-42,-332 L-63,-340 Z" fill={b.top[0]} />
+            </g>
+          ))}
+          <path d="M50,-366 L50,-344" stroke="#D9A23A" strokeWidth={4.5} />
+          <path d="M-70,-262 C-40,-246 40,-246 70,-262" opacity={0.5} />
+        </g>
+      )}
+      {who === "rohan" && (
+        <g fill="none" stroke={o} strokeWidth={2.4} strokeLinecap="round">
+          <path d="M-34,-290 L34,-290 L44,-244 L-44,-244 Z" fill={b.top[1]} strokeLinejoin="round" />
+          <path d="M-12,-396 L-14,-352 M12,-396 L14,-356" stroke="#E8F3EC" strokeWidth={3} />
+        </g>
+      )}
+      {who === "aman" && (
+        <g fill="none">
+          <path d="M-22,-407 C-14,-390 14,-390 22,-407" stroke={o} strokeWidth={5} />
+          <path d="M-46,-406 C-52,-360 -52,-320 -46,-280 M46,-406 C52,-360 52,-320 46,-280" stroke="#3A4256" strokeWidth={11} strokeLinecap="round" />
+        </g>
+      )}
+      {who === "kabir" && (
+        <g stroke={o} strokeWidth={2.4} strokeLinejoin="round">
+          <path d="M0,-396 L0,-346" fill="none" />
+          <path d="M0,-394 L-26,-410 L-34,-388 L-14,-374 Z M0,-394 L26,-410 L34,-388 L14,-374 Z" fill="#E9D8DB" />
+        </g>
+      )}
+      {/* warm rim light on the sun side */}
+      <path d={`M${-b.w + 2},-398 C${-b.w - 9},-372 ${-b.b},-318 ${-b.b + 3},-276`} fill="none" stroke="#FFF1C1" strokeWidth={2.5} opacity={0.55} />
+    </g>
+  );
+};
+
+const Head: React.FC<{ who: Who; b: Body; id: string; a: Acting; hairLag: number; t: number }> = ({ who, b, id, a, hairLag, t }) => {
+  const skin = `url(#${id}sk)`;
+  const [sL, , sD] = b.skin;
+  const tx = (a.turn ?? 0) * 9; // 3/4 turn: the features travel across the face, the far ear tucks away
+  const sm = Math.max(0, a.smile ?? 0.2);
+  const lx = a.lookX ?? 0;
+  const ly = a.lookY ?? 0;
+  const brow = a.brow ?? 0;
+  const bt = a.browTilt ?? 0;
+  const bl = a.blink ?? 0;
+  const sq = a.squint ?? 0;
+  const E0 = b.round ? 58 : 48;
+  const ear = (s: 1 | -1) => <path key={s} d={`M${s * (E0 - 1) - tx * 0.5},-492 C${s * (E0 + 13) - tx * 0.5},-496 ${s * (E0 + 14) - tx * 0.5},-466 ${s * (E0 - 1) - tx * 0.5},-460 Z`} fill={skin} stroke={sD} strokeWidth={2} />;
+  const ex = b.round ? 21 : 19;
+  const ey = b.round ? -488 : -484;
+  const glasses = who === "uncle" || who === "aman";
+  return (
+    <g>
+      {who === "rohan" && <path d="M-54,-470 C-72,-520 -50,-566 0,-570 C50,-566 72,-520 54,-470 Z" fill={b.hair} />}
+      {ear(-1)}
+      {ear(1)}
+      <path d={b.round ? "M-58,-480 C-60,-528 -30,-552 0,-552 C30,-552 60,-528 58,-480 C57,-438 34,-410 0,-408 C-34,-410 -57,-438 -58,-480 Z" : "M-48,-482 C-50,-522 -26,-544 0,-544 C26,-544 50,-522 48,-482 C47,-450 30,-422 0,-420 C-30,-422 -47,-450 -48,-482 Z"} fill={skin} stroke={sD} strokeWidth={2} />
+      {who === "kabir" && <path d="M-46,-466 C-42,-436 -26,-420 0,-419 C26,-420 42,-436 46,-466 C36,-448 22,-442 0,-442 C-22,-442 -36,-448 -46,-466 Z" fill={b.hair} opacity={0.32} />}
+      <g transform={`translate(${tx},0)`}>
+        <ellipse cx={-ex - 11} cy={-457} rx={10} ry={7} fill="#E8735E" opacity={0.14 + 0.18 * sm} />
+        <ellipse cx={ex + 11} cy={-457} rx={10} ry={7} fill="#E8735E" opacity={0.14 + 0.18 * sm} />
+        {who === "uncle" && (
+          <g opacity={0.3 + 0.6 * sm} fill="none" stroke={sD} strokeWidth={2.2} strokeLinecap="round">
+            <path d="M-25,-462 C-31,-452 -31,-442 -27,-432 M25,-462 C31,-452 31,-442 27,-432" />
+            <path d="M-20,-526 C-8,-530 8,-530 20,-526" opacity={0.6} />
+          </g>
+        )}
+        <Eye cx={-ex} cy={ey} lx={lx} ly={ly} blink={bl} squint={sq} skin={sL} lash={who === "uncle" ? "#3A3A40" : b.hair} />
+        <Eye cx={ex} cy={ey} lx={lx} ly={ly} blink={bl} squint={sq} skin={sL} lash={who === "uncle" ? "#3A3A40" : b.hair} />
+        <path d={`M${-ex - 13},${ey - 17} C${-ex - 6},${ey - 24} ${-ex + 5},${ey - 25} ${-ex + 12},${ey - 20}`} transform={`translate(0,${-brow * 6 - bt * 4}) rotate(${-bt * 10} ${-ex} ${ey - 21})`} fill="none" stroke={b.hair} strokeWidth={who === "uncle" ? 7.5 : 5} strokeLinecap="round" />
+        <path d={`M${ex - 12},${ey - 20} C${ex - 5},${ey - 25} ${ex + 6},${ey - 24} ${ex + 13},${ey - 17}`} transform={`translate(0,${-brow * 6 + bt * 3}) rotate(${bt * 6} ${ex} ${ey - 21})`} fill="none" stroke={b.hair} strokeWidth={who === "uncle" ? 7.5 : 5} strokeLinecap="round" />
+        <path d={`M2,${ey + 2} C0,${ey + 13} -5,${ey + 21} 1,${ey + 25} C5,${ey + 27} 9,${ey + 25} 10,${ey + 22}`} fill="none" stroke={sD} strokeWidth={2.8} strokeLinecap="round" />
+        {glasses && (
+          <g>
+            <g fill="rgba(255,255,255,0.10)" stroke={who === "uncle" ? "#D9A23A" : "#2B2F3A"} strokeWidth={who === "uncle" ? 3 : 3.6}>
+              {[-ex, ex].map((cx) => (who === "uncle" ? <path key={cx} d={`M${cx - 15},${ey - 11} L${cx + 15},${ey - 11} C${cx + 18},${ey - 11} ${cx + 18},${ey + 11} ${cx + 13},${ey + 12} L${cx - 13},${ey + 12} C${cx - 18},${ey + 11} ${cx - 18},${ey - 11} ${cx - 15},${ey - 11} Z`} /> : <circle key={cx} cx={cx} cy={ey} r={15.5} />))}
+              <path d={`M${-ex + 17},${ey - 2} C-1,${ey - 7} 1,${ey - 7} ${ex - 17},${ey - 2}`} fill="none" />
+            </g>
+            {[-ex, ex].map((cx) => {
+              const g = ((t * 0.22 + 0.35) % 1) * 2.4 - 0.7;
+              return g > -0.1 && g < 1.1 ? <path key={cx} d={`M${cx - 10 + 20 * g},${ey - 9} L${cx - 15 + 20 * g},${ey + 9}`} stroke="#fff" strokeWidth={4} opacity={0.5 * Math.sin(Math.PI * cl(g))} strokeLinecap="round" /> : null;
+            })}
+          </g>
+        )}
+        <Mouth cx={1} cy={b.round ? -437 : -446} hw={a.mouthW ?? (b.round ? 15 : 13)} open={a.open ?? 0} smile={a.smile ?? 0.2} lip={who === "uncle" ? "#8A3F30" : "#9A4A3A"} />
+        {who === "broker" && (
+          <path d={`M-20,${-452 - 2 * sm} C-13,${-460 - 2 * sm} -4,${-460 - 2 * sm} 1,${-456 - 2 * sm} C6,${-460 - 2 * sm} 15,${-460 - 2 * sm} 22,${-452 - 2 * sm} C14,${-455 - 2 * sm} 7,${-454 - 2 * sm} 1,${-452 - 2 * sm} C-5,${-454 - 2 * sm} -12,${-455 - 2 * sm} -20,${-452 - 2 * sm} Z`} fill={b.hair} />
+        )}
+        {who === "uncle" && (
+          <g transform={`translate(1,${-451 - 3 * sm}) scale(${1 + 0.06 * sm},1) translate(-1,451)`}>
+            <path d="M-33,-446 C-26,-463 -8,-465 1,-456 C10,-465 28,-463 35,-446 C26,-451 12,-449 1,-446 C-10,-449 -24,-451 -33,-446 Z" fill="#4A4F5A" />
+            <path d="M-24,-454 C-18,-458 -12,-459 -6,-455 M8,-455 C14,-459 20,-458 26,-454" fill="none" stroke="#A9AEB9" strokeWidth={2} />
+          </g>
+        )}
+      </g>
+      <g transform={`translate(${tx * 0.45 + hairLag * 0.5},0)`}>
+        {who === "nikhil" && (
+          <>
+            <path d="M-52,-478 C-60,-536 -30,-566 4,-564 C40,-562 62,-532 52,-478 C50,-498 46,-510 40,-518 C24,-508 0,-512 -16,-526 C-30,-514 -42,-502 -48,-476 Z" fill={b.hair} />
+            <path d="M-16,-526 C2,-548 34,-548 48,-520 C36,-530 12,-532 -16,-526 Z" fill="#2E3440" transform={`rotate(${hairLag * 0.8} -16 -530)`} />
+          </>
+        )}
+        {who === "broker" && (
+          <>
+            <path d="M-51,-476 C-58,-530 -40,-560 -8,-564 C34,-570 62,-542 52,-476 C51,-494 49,-506 44,-516 C28,-528 -4,-530 -30,-522 C-42,-514 -48,-500 -51,-476 Z" fill={b.hair} />
+            <path d="M-34,-524 C-22,-552 22,-572 48,-538 C28,-548 -4,-544 -34,-524 Z" fill="#343C4A" transform={`rotate(${hairLag * 0.5} -30 -526)`} />
+            <path d="M-22,-540 C-4,-554 18,-558 34,-550" fill="none" stroke="#7C879B" strokeWidth={2.4} strokeLinecap="round" opacity={0.8} />
+          </>
+        )}
+        {who === "aman" && <path d="M-51,-480 C-60,-540 -28,-566 2,-565 C36,-564 60,-538 51,-480 C49,-504 40,-516 22,-514 C4,-512 -14,-524 -26,-518 C-40,-512 -48,-500 -51,-480 Z" fill={b.hair} />}
+        {who === "kabir" && <path d="M-49,-490 C-54,-536 -28,-558 0,-558 C28,-558 54,-536 49,-490 C47,-512 40,-526 0,-528 C-40,-526 -47,-512 -49,-490 Z" fill={b.hair} />}
+        {who === "rohan" && (
+          <g fill={b.hair} stroke="#3A2D28" strokeWidth={2}>
+            {[[-44, -512, 15], [-34, -532, 18], [-14, -544, 19], [10, -546, 19], [31, -534, 18], [44, -513, 15], [-22, -526, 13], [2, -529, 14], [24, -524, 12]].map(([cx, cy, r], i) => (
+              <circle key={i} cx={cx + hairLag * 0.4} cy={cy} r={r} />
+            ))}
+          </g>
+        )}
+        {who === "uncle" && (
+          <>
+            <path d="M-58,-482 C-68,-540 -36,-572 2,-572 C40,-572 68,-540 58,-482 C56,-506 48,-524 36,-532 C14,-542 -16,-542 -36,-532 C-48,-524 -56,-506 -58,-482 Z" fill={b.hair} />
+            <path d="M-46,-520 C-40,-546 -20,-560 4,-562 M-30,-534 C-22,-548 0,-554 22,-552 M52,-506 C52,-524 46,-540 36,-548 M-55,-500 C-55,-510 -53,-518 -50,-524" fill="none" stroke="#C9CED8" strokeWidth={2.6} strokeLinecap="round" opacity={0.85} />
+          </>
+        )}
+        <path d={b.round ? "M-50,-524 C-42,-554 -20,-568 2,-569" : "M-46,-520 C-42,-546 -20,-561 2,-561"} fill="none" stroke="#FFF1C1" strokeWidth={2.5} strokeLinecap="round" opacity={0.55} />
+      </g>
+    </g>
+  );
+};
+
+/* ===================================================================== SMOOTHING */
+const TAPS: [number, number][] = [[-0.075, 0.06], [-0.05, 0.13], [-0.025, 0.2], [0, 0.22], [0.025, 0.2], [0.05, 0.13], [0.075, 0.06]];
+const avg = (f: (t: number) => number, t: number) => TAPS.reduce((s, [o, w]) => s + w * f(t + o), 0);
+const quick = (f: (t: number) => number, t: number) => 0.3 * f(t - 0.02) + 0.4 * f(t) + 0.3 * f(t + 0.02);
+/** a hand target that rises 0→1→0 between two times; use as ArmSpec.w */
+export const hold = (t: number, a: number, b: number, d = 0.5) => p(t, a, d, INOUT) * (1 - p(t, b, d, INOUT));
+/** world point → character space of someone standing at (x,y) with scale s */
+export const toChar = (wx: number, wy: number, x: number, y: number, s: number): Pt => [(wx - x) / s, (wy - y) / s];
+
+type State = { x: number; g: Gait | null; turn: number };
+/** a character's whole route: stands, walks, stands, walks … */
+export const routeAt = (t: number, x: number, walks: WalkPlan[]): State => {
+  let at = walks.length ? walks[0].x0 : x;
+  let g: Gait | null = null;
+  let turn = 0;
+  for (const w of walks) {
+    if (t >= w.t1) at = w.x1;
+    if (t > w.t0 && t < w.t1) {
+      g = walkAt(t, w);
+      at = g.x;
+    }
+    turn += (w.x1 < w.x0 ? -1 : 1) * p(t, w.t0 - 0.22, 0.42, INOUT) * (1 - p(t, w.t1 - 0.2, 0.5, INOUT));
+  }
+  return { x: at, g, turn };
+};
+
+type PersonProps = { who: Who; x?: number; y: number; s: number; id: string; t: number; act?: (t: number) => Acting; walks?: WalkPlan[]; ph?: number; shadow?: boolean; back?: React.ReactNode; front?: React.ReactNode; style?: React.CSSProperties };
+export const Person: React.FC<PersonProps> = ({ who, x = 0, y, s, id, t, act = (): Acting => ({}), walks = [], ph = 0, shadow = true, back, front, style }) => {
+  const b = LOOK[who];
+  const at = (tt: number) => routeAt(tt, x, walks);
+  const now = at(t);
+  const gx = now.x;
+  const cur = act(t);
+  const num = (k: keyof Acting, lag = 0, d = 0) => avg((tt) => (act(tt)[k] as number | undefined) ?? d, t - lag);
+  const T = avg((tt) => at(tt).turn, t);
+  const TH = avg((tt) => at(tt).turn, t + 0.1); // the head leads the turn
+  const m = Math.abs(T);
+  // speeding up (+) / braking (−), signed by direction
+  const push = (tt: number) => {
+    const v = (q: number) => {
+      const r = at(q);
+      return r.g ? r.g.vel * r.g.dir : 0;
+    };
+    return v(tt) - v(tt - 0.2);
+  };
+  const vel = (tt: number) => at(tt).g?.vel ?? 0;
+  const leanAt = (tt: number) => (act(tt).lean ?? 0) + 3 * at(tt).turn * vel(tt) + 5 * push(tt) + 0.7 * sway(tt, ph);
+  const lean = avg(leanAt, t - 0.04);
+  const headLag = -4 * avg(push, t - 0.09) + 1.2 * sway(t - 0.09, ph);
+  const hairLag = -12 * avg(push, t - 0.14) + 1.2 * sway(t - 0.14, ph);
+  const tie = -16 * avg(push, t - 0.12) + 1.3 * (avg(leanAt, t - 0.18) - lean) + avg((tt) => 4 * (at(tt).g?.swing ?? 0) * vel(tt), t - 0.14) + 0.8 * sway(t - 0.14, ph) - lean * 0.5;
+  const br = 1 + 0.013 * breath(t - 0.04, ph);
+  const sq = avg((tt) => (at(tt).g?.squash ?? 1) * (act(tt).squash ?? 1), t);
+  const hipShift = 2.6 * sway(t, ph) * (1 - m) + avg((tt) => 4 * (at(tt).g?.swing ?? 0) * vel(tt), t);
+
+  const feetAt = (tt: number) => {
+    const r = at(tt);
+    return ([0, 1] as const).map((i) => {
+      const f = r.g ? r.g.feet[i] : { x: r.x, lift: 0, rot: 0 };
+      return { f, fx: (f.x - r.x) / s + (i ? 1 : -1) * 20 };
+    });
+  };
+  const feet = feetAt(t);
+  // the pelvis sinks just enough for both feet to reach their footprints; averaged, so heel strikes land softly
+  const dropAt = (tt: number) =>
+    Math.max(0, ...feetAt(tt).map(({ f, fx }, i) => {
+      const dx = fx - (i ? 1 : -1) * HIP_X;
+      const heel = f.rot < 0 ? Math.sin(-f.rot * RAD) * 26 : 0;
+      return -17 - f.lift - heel - Math.sqrt(((THIGH + SHIN) * 0.984) ** 2 - Math.min(dx * dx, 12000)) - HIP_Y;
+    }));
+  const bob = avg((tt) => (at(tt).g?.bob ?? 0) + (act(tt).bob ?? 0) + dropAt(tt), t);
+
+  const shX = (b.w + 2) * (1 - 0.14 * m);
+  const armAngles = (side: 1 | -1, tt: number) => {
+    const r = at(tt);
+    const spec = (side === -1 ? act(tt).L : act(tt).R) ?? {};
+    const v = r.g?.vel ?? 0;
+    const sw = r.g ? v * (at(tt - 0.07).g?.swing ?? 0) * (side === -1 ? 1 : -1) * 24 : 0;
+    const restSh = -side * (5 + 1.6 * breath(tt, ph)) + sw;
+    const restFore = restSh + lerp(side * 7, -Math.sign(r.turn || 1) * (8 + 16 * v), Math.min(1, Math.abs(r.turn)));
+    const W = spec.to ? cl(spec.w ?? 1) : 0;
+    if (!W || !spec.to) return { sh: restSh, fore: restFore, W: 0 };
+    const [hx, hy] = spec.to;
+    const q = -lean * RAD; // undo the torso lean, so the hand stays where it was asked to be
+    const hit: Pt = [hx * Math.cos(q) - (hy + 232) * Math.sin(q), hx * Math.sin(q) + (hy + 232) * Math.cos(q) - 232];
+    const sho: Pt = [shX * side, -394];
+    const { mid, end } = solveTwoBoneIK(sho, hit, 84, 78, spec.bend ?? side);
+    const sh = restSh + W * norm(ang(sho, mid) - restSh);
+    return { sh, fore: restFore + W * norm(ang(mid, end) - restFore), W };
+  };
+  const arm = (side: 1 | -1): Arm => {
+    const spec = (side === -1 ? cur.L : cur.R) ?? {};
+    const ref = armAngles(side, t);
+    const mean = (k: "sh" | "fore", lag: number) => ref[k] + avg((tt) => norm(armAngles(side, tt)[k] - ref[k]), t - lag);
+    const sh = mean("sh", 0);
+    const fore = mean("fore", 0.02);
+    const wrist = fore + 0.45 * norm(mean("fore", 0.1) - fore);
+    const hw = spec.hr == null ? 0 : (spec.hrW ?? avg((tt) => armAngles(side, tt).W, t));
+    return { sh, el: norm(fore - sh), hand: spec.hand, hr: wrist + hw * norm((spec.hr ?? 0) - wrist), item: spec.item };
+  };
+  const L = arm(-1);
+  const R = arm(1);
+  const armEl = (side: 1 | -1, v: Arm) => <ArmG side={side} shX={shX} shY={-394} a={v} sleeve={`url(#${id}tp)`} sleeveD={b.top[2]} skin={`url(#${id}sk)`} skinD={b.skin[2]} rolled={b.rolled} thick={b.thick} watch={side === 1 && (who === "nikhil" || who === "uncle")} />;
+  // turned: the far arm passes behind the chest. It cross-fades between the layers, so there is no pop.
+  const farL = cl(-T * 1.4 - 0.2) * (1 - armAngles(-1, t).W);
+  const farR = cl(T * 1.4 - 0.2) * (1 - armAngles(1, t).W);
+  const face: Acting = {
+    ...cur,
+    lookX: quick((tt) => act(tt).lookX ?? 0, t),
+    lookY: quick((tt) => act(tt).lookY ?? 0, t),
+    open: quick((tt) => act(tt).open ?? 0, t),
+    smile: num("smile", 0.02, 0.2),
+    squint: num("squint"),
+    brow: num("brow"),
+    browTilt: num("browTilt"),
+    turn: num("turn", 0.03) + TH * 0.9,
+  };
+  return (
+    <svg width={400 * s} height={680 * s} viewBox="-200 -620 400 680" style={{ position: "absolute", left: gx - 200 * s, top: y - 620 * s, overflow: "visible", ...style }}>
+      <defs>
+        <linearGradient id={`${id}sk`} x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0" stopColor={b.skin[0]} />
+          <stop offset="1" stopColor={b.skin[1]} />
+        </linearGradient>
+        <linearGradient id={`${id}tp`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={b.top[0]} />
+          <stop offset="1" stopColor={b.top[1]} />
+        </linearGradient>
+        <radialGradient id={`${id}sd`}>
+          <stop offset="0" stopColor="#0F172A" stopOpacity={0.42} />
+          <stop offset="1" stopColor="#0F172A" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {shadow && (
+        <>
+          <ellipse cx={0} cy={4} rx={105} ry={15} fill={`url(#${id}sd)`} opacity={0.7} />
+          {feet.map(({ f, fx }, i) => (
+            <ellipse key={i} cx={fx + 6 * T} cy={3} rx={40 + f.lift * 0.6} ry={8} fill={`url(#${id}sd)`} opacity={1 - f.lift / 36} />
+          ))}
+        </>
+      )}
+      <g>
+        {feet.map(({ f, fx }, i) => (
+          <Leg key={i} hip={[(i ? 1 : -1) * HIP_X * (1 - 0.35 * m) + hipShift, HIP_Y + bob]} foot={f} fx={fx} turn={T} side={i ? 1 : -1} pants={b.pants} shoe={b.shoe} k={b.thick} />
+        ))}
+        <path d={`M${-b.hw},${-252 + bob} C${-b.hw - 2},${-236 + bob} -50,${-218 + bob} -44,${-212 + bob} L44,${-212 + bob} C50,${-218 + bob} ${b.hw + 2},${-236 + bob} ${b.hw},${-252 + bob} Z`} fill={b.pants[0]} transform={`translate(${hipShift},0) scale(${1 - 0.12 * m},1)`} />
+      </g>
+      <g transform={`translate(${hipShift},${bob}) translate(0,-232) rotate(${lean}) scale(${1 / sq},${br * sq}) translate(0,232)`}>
+        {back}
+        {farL > 0 && armEl(-1, L)}
+        {farR > 0 && armEl(1, R)}
+        <g transform={`translate(${T * 3},0) scale(${1 - 0.12 * m},1)`}>
+          <Torso who={who} b={b} id={id} tie={tie} />
+        </g>
+        <path d={b.round ? "M-22,-430 C-22,-414 -20,-404 -18,-398 C-8,-389 8,-389 18,-398 C20,-404 22,-414 22,-430 Z" : "M-15,-432 C-15,-416 -13,-406 -11,-400 C-4,-393 4,-393 11,-400 C13,-406 15,-416 15,-432 Z"} fill={b.skin[2]} />
+        <g transform={`translate(${T * 4},${num("nod", 0.05)}) rotate(${num("head", 0.06) + headLag - lean * 0.45} 0 -416)`}>
+          <Head who={who} b={b} id={id} t={t} hairLag={hairLag} a={face} />
+        </g>
+        {front}
+        {farL < 1 && <g opacity={1 - farL}>{armEl(-1, L)}</g>}
+        {farR < 1 && <g opacity={1 - farR}>{armEl(1, R)}</g>}
+      </g>
+    </svg>
+  );
+};
