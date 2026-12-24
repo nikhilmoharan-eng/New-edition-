@@ -123,7 +123,7 @@ const HouseKey: React.FC<{ rot: number }> = ({ rot }) => (
     </g>
   </g>
 );
-const Briefcase: React.FC = () => (
+export const Briefcase: React.FC = () => (
   <g transform="translate(0,8)">
     <path d="M-20,16 C-20,-6 20,-6 20,16" fill="none" stroke="#7A4A22" strokeWidth={8} strokeLinecap="round" />
     <path d="M-56,16 L56,16 C64,16 67,20 67,28 L66,86 C66,94 62,98 54,98 L-54,98 C-62,98 -66,94 -66,86 L-67,28 C-67,20 -64,16 -56,16 Z" fill="#C08A50" stroke="#7A4A22" strokeWidth={3} />
@@ -251,7 +251,7 @@ export const nikhilIn = (t: number): Acting => {
 };
 
 /* ===================================================================== THE HOUSE */
-const DoorArt: React.FC<{ glow?: number }> = ({ glow = 0 }) => (
+export const DoorArt: React.FC<{ glow?: number }> = ({ glow = 0 }) => (
   <svg width="100%" height="100%" viewBox="0 0 340 673" preserveAspectRatio="none" style={{ display: "block" }}>
     <defs>
       <linearGradient id="teak" x1="0" y1="0" x2="1" y2="1">

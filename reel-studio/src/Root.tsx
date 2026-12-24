@@ -13,6 +13,7 @@ import { EmiCover } from "./emi/EmiCover";
 import { MinDueReel, MIN_DUE_SEC } from "./cc/MinDueReel";
 import { BrokerTrapReel, BROKER_TRAP_SEC } from "./brokertrap/BrokerTrapReel";
 import { FlatRateReel, FLAT_RATE_SEC } from "./flatrate/FlatRateReel";
+import { BrokerTrapCover } from "./brokertrap/BrokerTrapCover";
 import { FlatRateCover } from "./flatrate/FlatRateCover";
 import { InflationCover } from "./inflation/InflationCover";
 import { InflationReel, INFLATION_SEC } from "./inflation/InflationReel";
@@ -58,6 +59,7 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Flat-Rate">
       <Composition id="FlatRate9x16" component={FlatRateReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(FLAT_RATE_SEC * 60)} />
       <Still id="FlatRateCover" component={FlatRateCover} width={1080} height={1920} />
+      <Still id="BrokerTrapCover" component={BrokerTrapCover} width={1080} height={1920} />
     </Folder>
     <Folder name="Story-Starter">
       {/* silent demo of the animated story kit (skill: animated-story-reels) */}
