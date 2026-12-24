@@ -944,4 +944,4 @@ const SFX: Sfx[] = [
   [CLICK + 0.1, "bell", 0.45],
 ];
 
-export const BrokerTrapReel = makeStoryReel({ timeline: tl as Timeline, scenes: SCENES, tops: TOPS, sfx: SFX, uiDark: arc.uiDark, vo: "broker-trap/vo.mp3", music: "broker-trap/music.wav", dip: [K.same - 0.1, WIPE], hook: Hook });
+export const BrokerTrapReel = makeStoryReel({ timeline: tl as Timeline, scenes: SCENES, tops: TOPS, sfx: SFX, sfxVolume: 0.65, uiDark: arc.uiDark, vo: "broker-trap/vo.mp3", music: "broker-trap/music.wav", dip: [K.same - 0.1, WIPE], hook: Hook });

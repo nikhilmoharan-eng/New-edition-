@@ -571,6 +571,8 @@ export const makeStoryReel = (o: {
   scenes: Scene[];
   tops: Top[];
   sfx: Sfx[];
+  /** master level for all sound effects (1 = as listed) */
+  sfxVolume?: number;
   uiDark: (t: number) => number;
   /** files in public/ ; leave vo out while the timeline is still a draft */
   vo?: string;
@@ -615,7 +617,7 @@ export const makeStoryReel = (o: {
         )}
         {o.sfx.map(([at, src, vol, dur], k) => (
           <Sequence key={k} from={Math.max(0, Math.round(at * FPS))} durationInFrames={Math.round((dur ?? 2.5) * FPS)}>
-            <Audio src={staticFile(`sfx-earshot/${src}.wav`)} volume={vol} />
+            <Audio src={staticFile(`sfx-earshot/${src}.wav`)} volume={vol * (o.sfxVolume ?? 1)} />
           </Sequence>
         ))}
       </AbsoluteFill>
