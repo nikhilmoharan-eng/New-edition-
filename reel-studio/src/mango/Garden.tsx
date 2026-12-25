@@ -51,7 +51,7 @@ export const Mango: React.FC<{ s?: number }> = ({ s = 1 }) => (
 
 /* canopy: [x, y, r, growth at which the cluster appears] */
 const BLOBS: [number, number, number, number][] = [
-  [-120, -120, 72, 0.7], [112, -126, 74, 0.74], [-196, -26, 72, 0.6], [200, -34, 74, 0.64], [0, -128, 106, 0.42], [-150, 34, 92, 0.34], [152, 30, 94, 0.38], [-84, -56, 106, 0.24], [90, -60, 108, 0.28], [-62, 62, 82, 0.46], [68, 66, 84, 0.5], [0, 4, 116, 0.04],
+  [-120, -120, 72, 0.7], [112, -126, 74, 0.74], [-196, -26, 72, 0.6], [200, -34, 74, 0.64], [0, -128, 106, 0.42], [-150, 34, 92, 0.34], [152, 30, 94, 0.38], [-84, -56, 106, 0.09], [90, -60, 108, 0.12], [-62, 62, 82, 0.3], [68, 66, 84, 0.34], [0, 4, 116, 0.05],
 ];
 const FRUIT: [number, number][] = [[-168, 72], [-96, 96], [-18, 104], [62, 112], [136, 82], [-206, 16], [204, 14], [-120, 4], [118, 2], [-50, 26], [44, 20], [-80, -92], [74, -96], [0, -52], [166, -58], [-166, -58], [6, -150]];
 /** a mango tree at growth g (0 = the sapling, 1 = full grown, about 650 tall and 540 wide) */
@@ -69,9 +69,9 @@ export const MangoTree: React.FC<{ g: number; t: number; id: string; fruit?: num
         <linearGradient id={`${id}l`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6CCB9A" /><stop offset="1" stopColor="#2E7D5B" /></linearGradient>
         <linearGradient id={`${id}d`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3F9A6E" /><stop offset="1" stopColor="#1F6245" /></linearGradient>
       </defs>
-      {g < 0.2 && <g opacity={1 - sm((g - 0.06) / 0.14)} transform={`scale(${1 + g * 2})`}><Sapling t={t} /></g>}
+      {g < 0.24 && <g opacity={1 - sm((g - 0.12) / 0.12)} transform={`scale(${1 + g * 2})`}><Sapling t={t} /></g>}
       {g > 0.02 && (
-        <g opacity={sm((g - 0.02) / 0.1)}>
+        <g opacity={sm((g - 0.05) / 0.12)}>
           <path d={`M${-tw * 1.5},2 C${-tw * 0.9},${-H * 0.14} ${-tw * 0.75},${-H * 0.5} ${-tw * 0.6},${-H - 40 * cs} L${tw * 0.6},${-H - 40 * cs} C${tw * 0.75},${-H * 0.5} ${tw * 0.9},${-H * 0.14} ${tw * 1.5},2 C${tw * 0.6},${-tw * 0.3} ${-tw * 0.6},${-tw * 0.3} ${-tw * 1.5},2 Z`} fill={`url(#${id}b)`} stroke="#472B14" strokeWidth={2.5} strokeLinejoin="round" />
           <path d={`M0,${-H * 0.82} C${-60 * cs},${-H - 30 * cs} ${-110 * cs},${-H - 40 * cs} ${-140 * cs},${-H - 90 * cs} M0,${-H * 0.86} C${60 * cs},${-H - 30 * cs} ${100 * cs},${-H - 40 * cs} ${140 * cs},${-H - 90 * cs}`} fill="none" stroke="#6B4423" strokeWidth={tw * 0.62} strokeLinecap="round" />
           <g transform={`translate(0,${cy}) scale(${cs})`}>

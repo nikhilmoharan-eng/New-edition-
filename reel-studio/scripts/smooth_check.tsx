@@ -6,6 +6,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { brokerAct, IN1, IN2, N1, N2, nikhilIn, nikhilOut, OUT1 } from "../src/brokertrap/BrokerTrapReel";
 import { G_IN, guardAct, N_IN, nikhilAct } from "../src/guarduncle/GuardUncleReel";
+import { M_IN, maliA, maliB, maliOut, nikPlant, rohDelay, rohPour } from "../src/mango/MangoReel";
 import { Person } from "../src/storykit/rig";
 
 const bare = (f: (t: number) => any) => (t: number) => {
@@ -19,6 +20,12 @@ const runs: [string, number, number, (t: number) => React.ReactElement][] = [
   ["guard A", 0, 14, (t) => <Person who="guard" y={0} s={1} id="a" t={t} walks={[G_IN]} act={bare(guardAct)} />],
   ["guard B", 13, 28.3, (t) => <Person who="guard" y={0} s={1} id="a" t={t} walks={[G_IN]} act={bare(guardAct)} />],
   ["nikhil gate", 0, 28.3, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.3} walks={[N_IN]} act={bare(nikhilAct)} />],
+  ["mali nursery", 0, 7.1, (t) => <Person who="mali" y={0} s={1} id="a" t={t} walks={[M_IN]} act={bare(maliA)} />],
+  ["friend1 plants", 6.7, 14.1, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.2} act={bare(nikPlant)} />],
+  ["friend2 delays", 6.7, 14.1, (t) => <Person who="late" y={0} s={1} id="a" t={t} ph={0.6} act={bare(rohDelay)} />],
+  ["friend2 pours", 13.8, 25.6, (t) => <Person who="late" y={0} s={1} id="a" t={t} ph={0.6} act={bare(rohPour)} />],
+  ["mali answers", 13.8, 25.6, (t) => <Person who="mali" y={0} s={1} id="a" t={t} act={bare(maliB)} />],
+  ["mali outro", 56.4, 61.9, (t) => <Person who="mali" y={0} s={1} id="a" t={t} act={bare(maliOut)} />],
 ];
 const PARTS: [string, RegExp][] = [
   ["root", /left:(-?[\d.]+)px/g],
