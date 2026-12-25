@@ -5,6 +5,7 @@ import React from "react";
 // @ts-expect-error no type package installed
 import { renderToStaticMarkup } from "react-dom/server";
 import { brokerAct, IN1, IN2, N1, N2, nikhilIn, nikhilOut, OUT1 } from "../src/brokertrap/BrokerTrapReel";
+import { G_IN, guardAct, N_IN, nikhilAct } from "../src/guarduncle/GuardUncleReel";
 import { Person } from "../src/storykit/rig";
 
 const bare = (f: (t: number) => any) => (t: number) => {
@@ -15,6 +16,9 @@ const runs: [string, number, number, (t: number) => React.ReactElement][] = [
   ["broker", 0, 28.9, (t) => <Person who="broker" y={0} s={1} id="a" t={t} walks={[IN1, OUT1, IN2]} act={bare(brokerAct)} />],
   ["nikhil outside", 0, 14.3, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.3} walks={[N1, N2]} act={bare(nikhilOut)} />],
   ["nikhil doorway", 17.6, 28.7, (t) => <Person who="nikhil" x={255} y={0} s={1} id="a" t={t} ph={0.3} act={bare(nikhilIn)} />],
+  ["guard A", 0, 14, (t) => <Person who="guard" y={0} s={1} id="a" t={t} walks={[G_IN]} act={bare(guardAct)} />],
+  ["guard B", 13, 28.3, (t) => <Person who="guard" y={0} s={1} id="a" t={t} walks={[G_IN]} act={bare(guardAct)} />],
+  ["nikhil gate", 0, 28.3, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.3} walks={[N_IN]} act={bare(nikhilAct)} />],
 ];
 const PARTS: [string, RegExp][] = [
   ["root", /left:(-?[\d.]+)px/g],

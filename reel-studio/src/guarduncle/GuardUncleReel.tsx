@@ -175,7 +175,7 @@ const Coins: React.FC<{ id: string; crack?: number; grow?: number }> = ({ id, cr
         </g>
       );
     })}
-    <text x={0} y={-32 + 48 * (1 - grow)} textAnchor="middle" transform="translate(0,-10) scale(1,0.55)" style={{ fontFamily: BEB, fontSize: 48 }} fill="#7A4F0A">₹</text>
+    <text textAnchor="middle" transform={`translate(0,${39 - 75 * grow}) scale(1,0.55)`} style={{ fontFamily: BEB, fontSize: 48 }} fill="#7A4F0A">₹</text>
     {crack > 0 && <path d="M6,-48 L-12,-22 L12,-2 L-8,20 L10,40 L0,64" fill="none" stroke="#2B0B0E" strokeWidth={6} strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - crack} />}
   </g>
 );
@@ -194,17 +194,20 @@ export const guardAct = (t: number): Acting => {
     [0, -90, -250],
     [K.guard - 0.1, -62, -520], // half salute
     [K.uncle + 0.62, -90, -250],
-    [SWAP - 0.62, hx, hy], // palm under the sack
+    [SWAP - 0.76, hx, hy], // palm under the sack
     [DROP + 0.02, -112, -300],
-    [K.hans - 0.42, -66, -545], // straightens the cap
+    [K.hans - 0.46, -66, -545], // straightens the cap
     [K.hans + 0.28, -46, -292], // hand on the belly while he laughs
     [K.either + 0.1, -96, -262],
     [K.dhandha - 0.32, -158, -338], // "ya dhandha": palm out
     [K.both + 0.1, -128, -330],
     [K.naGhar - 0.5, -118, -352], // "na… na…": the waving palm
     [K.truth - 0.2, -92, -256],
-  ]);
-  const [x0, y0] = path(t);
+  ], 0.74);
+  // hand moves between hip and cap swing out to the side: a straight line would run through the shoulder and whip the elbow round
+  const bow = (a: number) => Math.sin(Math.PI * p(t, a, 0.7, INOUT)) ** 2;
+  const [px, y0] = path(t);
+  const x0 = px - 78 * (bow(K.guard - 0.1) + bow(K.uncle + 0.62) + bow(K.hans - 0.46) + bow(K.hans + 0.28));
   const no = hold(t, K.naGhar - 0.2, K.naPaisa + 0.55, 0.3);
   const wave = no * Math.sin((t - K.naGhar) * 11);
   const W = wob(t);
@@ -236,11 +239,11 @@ export const guardAct = (t: number): Acting => {
     nod: 5 * hold(t, K.sur + 0.1, K.sur + 0.35, 0.25),
     L: {
       to: [x0 + 13 * wave + 7 * W, y0 + 5 * Math.abs(W)],
-      w: Math.max(hold(t, K.guard - 0.15, K.uncle + 0.75), p(t, SWAP - 0.65, 0.5, INOUT)),
+      w: Math.max(hold(t, K.guard - 0.6, K.uncle + 1.25), p(t, SWAP - 0.8, 0.5, INOUT)),
       hand: "open",
       hr: t < K.uncle + 1.4 ? 158 : lerp(97, t < K.both ? 97 : 168, p(t, K.both, 0.4, INOUT)),
       hrW: t < K.uncle + 1.4 ? hold(t, K.guard - 0.1, K.uncle + 0.65) : t < K.hans ? hold(t, SWAP - 0.6, DROP + 0.05, 0.4) : hold(t, K.dhandha - 0.32, K.truth - 0.25, 0.4),
-      item: t >= SWAP && t < DROP ? <g transform={`rotate(${-97 + (1 - 1) * 0})`}>{tower(t, t >= SWAP2)}</g> : undefined,
+      item: t >= SWAP && t < DROP ? <g transform={`rotate(-97)`}>{tower(t, t >= SWAP2)}</g> : undefined,
     },
     R: { to: [112, -LATHI_H - lift], w: 1, plumb: true, hand: "fist", hr: 7 * W, hrW: 1, item: <Lathi /> },
   };
@@ -253,7 +256,7 @@ export const nikhilAct = (t: number): Acting => {
   const path = glide([
     [0, 84, -240],
     [SWAP - 0.62, bx, by],
-    [SWAP + 0.12, 96, -262],
+    [SWAP + 0.14, 96, -262],
     [SWAP2 - 0.62, lx, ly],
     [SWAP2 + 0.12, 128, -330], // both palms: "easy, no?"
     [DROP + 0.3, 84, -246],
@@ -280,8 +283,8 @@ export const nikhilAct = (t: number): Acting => {
       to: [x, y],
       w: hold(t, SWAP - 0.65, DROP + 0.4),
       hand: t < SWAP + 0.05 || (t > SWAP + 0.75 && t < SWAP2 + 0.05) ? "fist" : "open",
-      hr: t < SWAP2 + 0.05 ? 0 : -86,
-      hrW: t < SWAP2 + 0.05 ? 1 - p(t, SWAP + 0.02, 0.35, INOUT) + p(t, SWAP2 - 0.85, 0.35, INOUT) * (1 - p(t, SWAP2 - 0.02, 0.06)) : hold(t, SWAP2 + 0.12, DROP + 0.2, 0.4),
+      hr: -86 * p(t, SWAP2 + 0.04, 0.5, INOUT),
+      hrW: t < SWAP + 0.45 ? 1 - p(t, SWAP + 0.02, 0.35, INOUT) : hold(t, SWAP2 - 0.85, DROP + 0.2, 0.4),
       item:
         t < SWAP ? <g transform={`translate(0,${BAG_H - 8}) rotate(${2.5 * Math.sin(t * 2.1)} 0 ${-BAG_H})`}><Sack /></g>
         : t > SWAP + 0.7 && t < SWAP2 ? <g transform="translate(44,-35)" opacity={p(t, SWAP + 0.75, 0.2, INOUT)}><Ledger flap={Math.sin(t * 9) * 0.5} /></g>
@@ -424,13 +427,13 @@ const Fallen: React.FC<{ t: number }> = ({ t }) => {
   const y = lerp(y0, GROUND + 4, u * u) - 16 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - LAND) / 0.24)));
   const sq = bump(t, LAND, 0.2) * 1 + 0.5 * bump(t, LAND + 0.24, 0.2);
   const v = p(t, DROP, 1.25, Easing.bezier(0.35, 0, 0.6, 1));
-  const lx = x0 - 6 + 74 * Math.sin(v * Math.PI * 2.2) * (1 - v) - 86 * v;
-  const ly = lerp(y0 - (BAG_H + 33) * S, GROUND + 4, v);
+  const lx = x0 - 6 + 74 * Math.sin(v * Math.PI * 2.2) * (1 - v) - 92 * v;
+  const ly = lerp(y0 - (BAG_H + 33) * S, GROUND - 42, v);
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
       <ellipse cx={x0} cy={GROUND + 6} rx={lerp(30, 74, u)} ry={11} fill="#0F172A" opacity={0.26 * u} />
       <g transform={`translate(${x0},${y}) scale(${S})`}><Sack squash={sq} /></g>
-      <g transform={`translate(${lx},${ly}) rotate(${26 * Math.sin(v * Math.PI * 2.2 + 0.4) * (1 - v) + 4 * v}) scale(${S},${S * lerp(1, 0.42, p(t, DROP + 0.85, 0.4, INOUT))})`}><Ledger flap={Math.sin(t * 12) * (1 - v)} /></g>
+      <g transform={`translate(${lx},${ly}) rotate(${26 * Math.sin(v * Math.PI * 2.2 + 0.4) * (1 - v) + 20 * v}) scale(${S})`}><Ledger flap={Math.sin(t * 12) * (1 - v)} /></g>
     </svg>
   );
 };
@@ -474,7 +477,7 @@ const SceneGate: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill>
       <WarmBG t={t} />
       <AbsoluteFill style={{ ...stageMask, ...focus(dark, 10, 0.4) }}>
-        <AbsoluteFill style={{ transform: `translateX(${jolt}px) scale(${cam})`, transformOrigin: `${ox}px 1090px` }}>
+        <AbsoluteFill style={{ transform: `translateX(${jolt}px) scale(${cam})`, transformOrigin: `${ox}px 1210px` }}>
           <div style={{ position: "absolute", inset: 0, ...focus(rackG, 5, 0.93) }}>
             <GateBack t={t} />
             <GateFront t={t} />
@@ -600,8 +603,8 @@ const Mixer: React.FC<{ t: number }> = ({ t }) => {
           </g>
         </svg>
         {ghost > 0.01 && (
-          <div style={{ position: "absolute", inset: 0, opacity: 0.85 * ghost }}>
-            <Person who="guard" x={492} y={748} s={0.56} id="gg" t={t} act={juggle} shadow={false} />
+          <div style={{ position: "absolute", inset: 0, opacity: ghost }}>
+            <Person who="guard" x={500} y={752} s={0.86} id="gg" t={t} act={juggle} shadow={false} />
           </div>
         )}
         <svg width={940} height={950} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
@@ -644,6 +647,21 @@ const Audit: React.FC<{ t: number }> = ({ t }) => {
         <span style={{ fontFamily: BEB, fontSize: 100, lineHeight: 1, color: C.gold }}>₹1,00,000</span>
         <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 32, lineHeight: 1.15, color: C.white }}>every year<br />for 20 years</span>
       </div>
+      {/* twenty yearly premiums, one coin each */}
+      {a < 1 && (
+        <svg width={940} height={950} style={{ position: "absolute", left: 0, top: 0, opacity: 1 - Math.min(1, 1.6 * a) }}>
+          {Array.from({ length: 20 }).map((_, i) => {
+            const u = p(t, K.lakh1 + 0.1 + i * 0.085, 0.32);
+            return u > 0 ? (
+              <g key={i} transform={`translate(${166 + (i % 5) * 152},${312 + Math.floor(i / 5) * 128 - 44 * (1 - u)}) scale(${0.6 + 0.4 * u})`} opacity={Math.min(1, u * 2)}>
+                <circle r={54} fill="#F5C95F" stroke="#FFF1C1" strokeWidth={5} /><circle r={42} fill="none" stroke="#9A6A17" strokeWidth={3} opacity={0.6} />
+                <text y={15} textAnchor="middle" style={{ fontFamily: BEB, fontSize: 42 }} fill="#5E3C08">₹1L</text>
+              </g>
+            ) : null;
+          })}
+          <text x={470} y={858} textAnchor="middle" style={{ fontFamily: BEB, fontSize: 76 }} fill={C.gold} opacity={p(t, K.lakh1 + 1.6, 0.35, INOUT)}>₹20 LAKH PAID IN</text>
+        </svg>
+      )}
       {box(44, a, (
         <>
           {label("LIFE COVER")}
@@ -763,7 +781,7 @@ const SceneSplit: React.FC<{ t: number }> = ({ t }) => {
   return (
     <AbsoluteFill>
       <DarkBG t={t} beams={0.8} />
-      <AbsoluteFill style={{ ...stageMask, ...focus(Math.max(0.55 * r, gone), 24, 0.3), transform: `translateX(${jolt}px) scale(${1 - 0.05 * r})` }}>
+      <AbsoluteFill style={{ ...stageMask, ...focus(Math.max(0.55 * r, gone), 24, 0.16), transform: `translateX(${jolt}px) scale(${1 - 0.05 * r})` }}>
         {/* what the mixed policy gave, kept in sight */}
         <div style={{ position: "absolute", left: 70, top: 440, width: 740, height: 124, borderRadius: 30, boxSizing: "border-box", background: "linear-gradient(150deg, rgba(80,14,20,0.9), rgba(34,6,14,0.95))", border: "2px solid rgba(248,113,113,0.7)", display: "flex", alignItems: "center", justifyContent: "space-around", opacity: Math.min(1, strip * 1.4), transform: `translateY(${(1 - strip) * 60}px)`, padding: "0 20px" }}>
           <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 28, lineHeight: 1.15, color: C.white, textAlign: "left" }}>MIXED<br />POLICY</div>
@@ -785,9 +803,9 @@ const SceneSplit: React.FC<{ t: number }> = ({ t }) => {
                 <g transform={`scale(${lerp(3.1, 1.9, slam)}) translate(0,0)`} opacity={Math.min(1, slam * 3)} style={{ filter: `drop-shadow(0 0 ${10 + 14 * crU}px rgba(45,212,191,0.55))` }}><Shield id="bigS" tone="emerald" /></g>
               )}
               {crU > 0 && crU < 1 && <circle r={110 + 120 * crU} fill="none" stroke={C.emerald} strokeWidth={10 * (1 - crU)} opacity={1 - crU} />}
-              <g opacity={p(t, K.cr + 0.5, 0.35, INOUT)} transform="translate(-168,104)">
+              <g opacity={p(t, K.cr + 0.5, 0.35, INOUT)} transform="translate(-174,62)">
                 <g transform="scale(0.4)"><Shield id="tinyS" tone="coral" crack={1} mark={<g />} /></g>
-                <text y={54} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 21 }} fill={C.coral}>₹10L</text>
+                <text y={54} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 25 }} fill={C.coral}>₹10L</text>
               </g>
             </svg>
             <div style={{ fontFamily: BEB, fontSize: 118, lineHeight: 1.05, color: C.emerald, opacity: crU, transform: `scale(${0.8 + 0.2 * crU})`, textShadow: "0 0 26px rgba(45,212,191,0.5)" }}>₹1 CRORE</div>
@@ -797,13 +815,16 @@ const SceneSplit: React.FC<{ t: number }> = ({ t }) => {
         {cardU > 0 && card(552, C.gold, sipOn, (
           <>
             <div style={{ marginTop: 22, fontFamily: BEB, fontSize: 84, lineHeight: 1, color: C.white, opacity: p(t, K.k85 - 0.15, 0.3, INOUT) }}>₹85,000<span style={{ fontSize: 44, color: C.sub }}> / YEAR</span></div>
-            <div style={{ marginTop: 6, fontFamily: SANS, fontWeight: 800, fontSize: 29, color: C.gold, letterSpacing: "0.03em" }}>SIP</div>
+            <div style={{ marginTop: 6, fontFamily: SANS, fontWeight: 800, fontSize: 29, color: C.gold, letterSpacing: "0.03em" }}>EQUITY SIP</div>
             <svg width={452} height={330} viewBox="0 0 452 330" style={{ display: "block", overflow: "visible" }}>
-              <path d={`M${Gx.x},${Gx.y + Gx.h} H${Gx.x + Gx.w}`} stroke="rgba(255,255,255,0.3)" strokeWidth={3} />
+              <path d={`M${Gx.x},${Gx.y + Gx.h} H${Gx.x + Gx.w}`} stroke="rgba(255,255,255,0.3)" strokeWidth={3} opacity={p(t, K.ret70 - 0.1, 0.4, INOUT)} />
               <g opacity={p(t, K.ret70, 0.4, INOUT)}>
                 <path d={`M${Gx.x},${y36} H${Gx.x + Gx.w}`} stroke={C.coral} strokeWidth={4} strokeDasharray="12 10" />
                 <text x={Gx.x + 4} y={y36 - 12} style={{ fontFamily: SANS, fontWeight: 800, fontSize: 23 }} fill={C.coral}>Mixed policy ₹36L</text>
               </g>
+              {sipOn > 0 && draw < 0.2 && (
+                <g transform="translate(226,176) scale(1.5)" opacity={sp(t, K.k85 + 0.1) * (1 - p(t, K.ret70 - 0.15, 0.35, INOUT))}><Coins id="spC" grow={p(t, K.k85 + 0.1, K.ret70 - K.k85 - 0.6, INOUT)} /></g>
+              )}
               {draw > 0 && (
                 <>
                   <path d={`${d} L${end[0]},${Gx.y + Gx.h} L${Gx.x},${Gx.y + Gx.h} Z`} fill={C.gold} opacity={0.16} />
@@ -827,27 +848,27 @@ const SceneSplit: React.FC<{ t: number }> = ({ t }) => {
 const Compare: React.FC<{ t: number; gone: number }> = ({ t, gone }) => {
   const u = sp(t, K.same - 0.08, { damping: 16, stiffness: 130 });
   if (u <= 0 || gone >= 1) return null;
-  const row = (at: number, label: string, from: string, to: string, badge: string, col: string, top: number) => {
-    const q = sp(t, at - 0.3, { damping: 16, stiffness: 140 });
+  const row = (at: number, inAt: number, label: string, from: string, to: string, badge: string, col: string, top: number) => {
+    const q = sp(t, inAt, { damping: 16, stiffness: 140 });
     const b = sp(t, at, { damping: 12, stiffness: 170 });
     return (
-      <div style={{ position: "absolute", left: 36, right: 36, top, height: 268, borderRadius: 32, background: "rgba(255,255,255,0.05)", border: `2px solid ${col}88`, opacity: Math.min(1, q * 1.4), transform: `translateY(${(1 - q) * 50}px)` }}>
+      <div style={{ position: "absolute", left: 36, right: 36, top, height: 290, borderRadius: 32, background: "rgba(255,255,255,0.05)", border: `2px solid ${col}88`, opacity: Math.min(1, q * 1.4), transform: `translateY(${(1 - q) * 50}px)` }}>
         <div style={{ position: "absolute", left: 34, top: 24, fontFamily: SANS, fontWeight: 800, fontSize: 32, letterSpacing: "0.03em", color: C.white }}>{label}</div>
-        <div style={{ position: "absolute", left: 34, top: 104, fontFamily: BEB, fontSize: 84, lineHeight: "120px", color: C.coral, whiteSpace: "nowrap" }}>{from}</div>
-        <svg width={84} height={60} viewBox="0 0 84 60" style={{ position: "absolute", left: 378, top: 134 }}><path d="M6,30 H70 M48,8 L72,30 L48,52" fill="none" stroke={C.white} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p(t, at - 0.15, 0.4, INOUT)} /></svg>
-        <div style={{ position: "absolute", left: 484, top: 98, fontFamily: BEB, fontSize: 118, lineHeight: "130px", color: col, whiteSpace: "nowrap", opacity: Math.min(1, b * 1.6), transform: `scale(${0.8 + 0.2 * b})`, transformOrigin: "0 50%", textShadow: `0 0 26px ${col}88` }}>{to}</div>
+        <div style={{ position: "absolute", left: 34, top: 114, fontFamily: BEB, fontSize: 84, lineHeight: "120px", color: C.coral, whiteSpace: "nowrap" }}>{from}</div>
+        <svg width={84} height={60} viewBox="0 0 84 60" style={{ position: "absolute", left: 378, top: 144 }}><path d="M6,30 H70 M48,8 L72,30 L48,52" fill="none" stroke={C.white} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p(t, at - 0.15, 0.4, INOUT)} /></svg>
+        <div style={{ position: "absolute", left: 484, top: 108, fontFamily: BEB, fontSize: 108, lineHeight: "130px", color: col, whiteSpace: "nowrap", opacity: Math.min(1, b * 1.6), transform: `scale(${0.8 + 0.2 * b})`, transformOrigin: "0 50%", textShadow: `0 0 26px ${col}88` }}>{to}</div>
         {b > 0 && <div style={{ position: "absolute", right: 24, top: -30, padding: "4px 24px 6px", borderRadius: 20, background: col, color: "#06251F", fontFamily: BEB, fontSize: 62, lineHeight: 1.05, opacity: Math.min(1, b * 1.6), transform: `scale(${1.5 - 0.5 * b}) rotate(-3deg)`, boxShadow: `0 0 34px ${col}88` }}>{badge}</div>}
       </div>
     );
   };
   return (
     <AbsoluteFill style={{ ...stageMask, ...focus(gone, 20, 0.4), opacity: 1 - gone }}>
-      <div style={{ position: "absolute", left: 50, top: 520, width: 980, height: 790, borderRadius: 44, boxSizing: "border-box", ...glassDark(44), background: "linear-gradient(160deg, rgba(18,30,64,0.98), rgba(7,11,28,0.98))", border: `3px solid ${C.emerald}`, boxShadow: "0 0 60px rgba(45,212,191,0.3), 0 40px 90px rgba(0,0,0,0.6)", opacity: Math.min(1, u * 1.5), transform: `translateY(${(1 - u) * 90}px)` }}>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 34, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 36, color: C.white }}>You pay <span style={{ color: C.gold }}>₹1,00,000 a year</span> either way</div>
-        <div style={{ position: "absolute", left: 70, top: 98, fontFamily: SANS, fontWeight: 800, fontSize: 28, color: C.coral }}>MIXED POLICY</div>
-        <div style={{ position: "absolute", left: 522, top: 98, fontFamily: SANS, fontWeight: 800, fontSize: 28, color: C.emerald }}>TERM + SIP</div>
-        {row(K.x10, "LIFE COVER", "₹10 LAKH", "₹1 CRORE", "10X", C.emerald, 164)}
-        {row(K.x2, "MONEY AFTER 20 YEARS", "~₹36 LAKH", "~₹70 LAKH", "~2X", C.gold, 470)}
+      <div style={{ position: "absolute", left: 50, top: 436, width: 980, height: 880, borderRadius: 44, boxSizing: "border-box", ...glassDark(44), background: "linear-gradient(160deg, rgba(18,30,64,0.98), rgba(7,11,28,0.98))", border: `3px solid ${C.emerald}`, boxShadow: "0 0 60px rgba(45,212,191,0.3), 0 40px 90px rgba(0,0,0,0.6)", opacity: Math.min(1, u * 1.5), transform: `translateY(${(1 - u) * 90}px)` }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 40, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 38, color: C.white }}>You pay <span style={{ color: C.gold }}>₹1,00,000 a year</span> either way</div>
+        <div style={{ position: "absolute", left: 70, top: 120, fontFamily: SANS, fontWeight: 800, fontSize: 30, color: C.coral }}>MIXED POLICY</div>
+        <div style={{ position: "absolute", left: 522, top: 120, fontFamily: SANS, fontWeight: 800, fontSize: 30, color: C.emerald }}>TERM + SIP</div>
+        {row(K.x10, K.same + 0.3, "LIFE COVER", "₹10 LAKH", "₹1 CRORE", "10X", C.emerald, 200)}
+        {row(K.x2, K.same + 0.6, "MONEY AFTER 20 YEARS", "~₹36 LAKH", "~₹70 LAKH", "~2X", C.gold, 540)}
       </div>
     </AbsoluteFill>
   );
@@ -1008,6 +1029,8 @@ const SFX: Sfx[] = [
   [K.mix + 0.2, "buzz", 0.22],
   [K.karke, "stamp", 0.5],
   [K.lakh1 - 0.3, "pop", 0.3],
+  ...Array.from({ length: 7 }).map((_, i) => [K.lakh1 + 0.2 + i * 0.255, "tick", 0.22] as Sfx),
+  [K.lakh1 + 1.6, "coin", 0.35],
   ...ticks(K.ten - 0.15, 0.7, 5, 0.3),
   [K.ten + 0.4, "lowhit", 0.4],
   ...ticks(K.l36 - 0.2, 0.8, 6, 0.3),
