@@ -627,7 +627,7 @@ const Mixer: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 const Audit: React.FC<{ t: number }> = ({ t }) => {
-  const pay = sp(t, K.lakh1 - 0.35, { damping: 15, stiffness: 140 });
+  const pay = sp(t, K.pay + 0.02, { damping: 15, stiffness: 140 });
   const a = sp(t, K.cover - 0.05, { damping: 16, stiffness: 130 });
   const b = sp(t, K.ret - 0.05, { damping: 16, stiffness: 130 });
   const ten = p(t, K.ten - 0.15, 0.7, INOUT);
@@ -643,7 +643,7 @@ const Audit: React.FC<{ t: number }> = ({ t }) => {
   );
   return (
     <>
-      <div style={{ position: "absolute", left: 44, right: 44, top: 50, height: 140, borderRadius: 30, background: "rgba(255,255,255,0.07)", border: "2px solid rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center", gap: 26, opacity: Math.min(1, pay * 1.5), transform: `translateY(${(1 - pay) * 40}px)` }}>
+      <div style={{ position: "absolute", left: 44, right: 44, top: 50, height: 140, borderRadius: 30, background: "rgba(255,255,255,0.07)", border: "2px solid rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center", gap: 26, opacity: Math.min(1, pay * 1.5), transform: `translateY(${(1 - pay) * 40}px) scale(${1 + 0.05 * bump(t, K.lakh1, 0.35)})` }}>
         <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 32, color: C.sub }}>YOU PAY</span>
         <span style={{ fontFamily: BEB, fontSize: 100, lineHeight: 1, color: C.gold }}>₹1,00,000</span>
         <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 32, lineHeight: 1.15, color: C.white }}>every year<br />for 20 years</span>
@@ -652,7 +652,7 @@ const Audit: React.FC<{ t: number }> = ({ t }) => {
       {a < 1 && (
         <svg width={940} height={950} style={{ position: "absolute", left: 0, top: 0, opacity: 1 - Math.min(1, 1.6 * a) }}>
           {Array.from({ length: 20 }).map((_, i) => {
-            const u = p(t, K.lakh1 + 0.1 + i * 0.085, 0.32);
+            const u = p(t, K.lakh1 - 0.35 + i * 0.1, 0.32);
             return u > 0 ? (
               <g key={i} transform={`translate(${166 + (i % 5) * 152},${312 + Math.floor(i / 5) * 128 - 44 * (1 - u)}) scale(${0.6 + 0.4 * u})`} opacity={Math.min(1, u * 2)}>
                 <circle r={54} fill="#F5C95F" stroke="#FFF1C1" strokeWidth={5} /><circle r={42} fill="none" stroke="#9A6A17" strokeWidth={3} opacity={0.6} />
@@ -868,8 +868,8 @@ const Compare: React.FC<{ t: number; gone: number }> = ({ t, gone }) => {
         <div style={{ position: "absolute", left: 0, right: 0, top: 40, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 38, color: C.white }}>You pay <span style={{ color: C.gold }}>₹1,00,000 a year</span> either way</div>
         <div style={{ position: "absolute", left: 70, top: 120, fontFamily: SANS, fontWeight: 800, fontSize: 30, color: C.coral }}>MIXED POLICY</div>
         <div style={{ position: "absolute", left: 522, top: 120, fontFamily: SANS, fontWeight: 800, fontSize: 30, color: C.emerald }}>TERM + SIP</div>
-        {row(K.x10, K.same + 0.3, "LIFE COVER", "₹10 LAKH", "₹1 CRORE", "10X", C.emerald, 200)}
-        {row(K.x2, K.same + 0.6, "MONEY AFTER 20 YEARS", "~₹36 LAKH", "~₹70 LAKH", "~2X", C.gold, 540)}
+        {row(K.x10, K.same + 0.04, "LIFE COVER", "₹10 LAKH", "₹1 CRORE", "10X", C.emerald, 200)}
+        {row(K.x2, K.same + 0.18, "MONEY AFTER 20 YEARS", "~₹36 LAKH", "~₹70 LAKH", "~2X", C.gold, 540)}
       </div>
     </AbsoluteFill>
   );
@@ -1029,8 +1029,8 @@ const SFX: Sfx[] = [
   [K.mix, "whoosh2", 0.35],
   [K.mix + 0.2, "buzz", 0.22],
   [K.karke, "stamp", 0.5],
-  [K.lakh1 - 0.3, "pop", 0.3],
-  ...Array.from({ length: 7 }).map((_, i) => [K.lakh1 + 0.2 + i * 0.255, "tick", 0.22] as Sfx),
+  [K.pay + 0.08, "pop", 0.3],
+  ...Array.from({ length: 7 }).map((_, i) => [K.lakh1 - 0.25 + i * 0.3, "tick", 0.22] as Sfx),
   [K.lakh1 + 1.6, "coin", 0.35],
   ...ticks(K.ten - 0.15, 0.7, 5, 0.3),
   [K.ten + 0.4, "lowhit", 0.4],
