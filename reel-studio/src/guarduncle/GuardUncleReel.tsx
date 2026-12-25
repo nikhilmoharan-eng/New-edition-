@@ -91,7 +91,7 @@ const GX = 740; // guard
 const NX = 350; // Nikhil
 export const G_IN: WalkPlan = { x0: 1240, x1: GX, t0: 0.05, t1: 2.25, steps: 5, ramp: 0.55 };
 export const N_IN: WalkPlan = { x0: 236, x1: NX, t0: 0.9, t1: 2.0, steps: 2, ramp: 0.45 };
-const BAG_H = 122; // character units: sack from the ground to its neck
+export const BAG_H = 122; // character units: sack from the ground to its neck
 const HOLD = [564, 1055] as const; // world: the guard's palm under the sack
 const SWAP = K.unc + 0.66; // the sack changes hands
 const SWAP2 = K.paisa + 0.12; // the ledger lands on top
@@ -105,7 +105,7 @@ const wob = (t: number) => Math.sin((t - SWAP) * 5.6) * amp(t);
 
 /* ===================================================================== PROPS */
 /** sack: origin = bottom centre, y up is negative */
-const Sack: React.FC<{ squash?: number }> = ({ squash = 0 }) => (
+export const Sack: React.FC<{ squash?: number }> = ({ squash = 0 }) => (
   <g transform={`scale(${1 + 0.16 * squash},${1 - 0.16 * squash})`}>
     <path d="M-44,0 C-62,-10 -62,-52 -42,-76 C-32,-88 -20,-92 -14,-98 L14,-98 C20,-92 32,-88 42,-76 C62,-52 62,-10 44,0 C20,5 -20,5 -44,0 Z" fill="#3E9B6A" stroke="#1F6242" strokeWidth={3} strokeLinejoin="round" />
     <path d="M-14,-98 C-24,-108 -26,-120 -18,-124 C-8,-118 8,-118 18,-124 C26,-120 24,-108 14,-98 Z" fill="#57B886" stroke="#1F6242" strokeWidth={3} strokeLinejoin="round" />
@@ -116,7 +116,7 @@ const Sack: React.FC<{ squash?: number }> = ({ squash = 0 }) => (
   </g>
 );
 /** the "2X" stock ledger: origin = centre */
-const Ledger: React.FC<{ flap?: number }> = ({ flap = 0 }) => (
+export const Ledger: React.FC<{ flap?: number }> = ({ flap = 0 }) => (
   <g>
     <path d={`M-48,-33 L48,-33 L48,${30 + 3 * flap} C16,${38 - 5 * flap} -16,${24 + 5 * flap} -48,${32 - 3 * flap} Z`} fill="#FFFDF5" stroke="#8A6B3C" strokeWidth={3} strokeLinejoin="round" />
     <path d="M-48,-33 H48 V-20 H-48 Z" fill="#3B82F6" />
@@ -124,9 +124,9 @@ const Ledger: React.FC<{ flap?: number }> = ({ flap = 0 }) => (
     <path d="M4,18 L16,6 L24,12 L40,-10 M28,-10 L40,-10 L40,2" fill="none" stroke="#12A06A" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
   </g>
 );
-const LATHI_H = 252;
+export const LATHI_H = 252;
 /** teak stick: origin = the hand */
-const Lathi: React.FC = () => (
+export const Lathi: React.FC = () => (
   <g>
     <path d={`M-6,-150 L-7,${LATHI_H - 10} L7,${LATHI_H - 10} L6,-150 Z`} fill="#A9672F" stroke="#5E3213" strokeWidth={2.5} strokeLinejoin="round" />
     <path d={`M-2,-140 L-2,${LATHI_H - 20}`} stroke="#D79A5B" strokeWidth={2.5} />
@@ -333,7 +333,7 @@ const Bloom: React.FC<{ x: number; y: number; s: number; t: number }> = ({ x, y,
     ))}
   </g>
 );
-const GateBack: React.FC<{ t: number }> = ({ t }) => (
+export const GateBack: React.FC<{ t: number }> = ({ t }) => (
   <>
     <div style={{ position: "absolute", left: -120, top: 330, width: 1320, height: 1020, background: "linear-gradient(180deg, #CFE0FA 0%, #FFE9C8 46%, #FFF6E4 80%)" }} />
     <div style={{ position: "absolute", left: 90, top: 470, width: 190, height: 190, borderRadius: 95, background: "radial-gradient(circle, #FFFBE8 26%, rgba(255,226,150,0.85) 46%, rgba(255,226,150,0) 72%)" }} />
@@ -374,7 +374,7 @@ const GateBack: React.FC<{ t: number }> = ({ t }) => (
     </svg>
   </>
 );
-const GateFront: React.FC<{ t: number }> = ({ t }) => {
+export const GateFront: React.FC<{ t: number }> = ({ t }) => {
   const a = ajar(t);
   const al = alarm(t);
   const pulse = 0.55 + 0.45 * Math.sin(t * 7);

@@ -14,6 +14,7 @@ import { MinDueReel, MIN_DUE_SEC } from "./cc/MinDueReel";
 import { GuardUncleReel, GUARD_UNCLE_SEC } from "./guarduncle/GuardUncleReel";
 import { BrokerTrapReel, BROKER_TRAP_SEC } from "./brokertrap/BrokerTrapReel";
 import { FlatRateReel, FLAT_RATE_SEC } from "./flatrate/FlatRateReel";
+import { GuardUncleCover } from "./guarduncle/GuardUncleCover";
 import { BrokerTrapCover } from "./brokertrap/BrokerTrapCover";
 import { FlatRateCover } from "./flatrate/FlatRateCover";
 import { InflationCover } from "./inflation/InflationCover";
@@ -61,6 +62,7 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Flat-Rate">
       <Composition id="FlatRate9x16" component={FlatRateReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(FLAT_RATE_SEC * 60)} />
       <Still id="FlatRateCover" component={FlatRateCover} width={1080} height={1920} />
+      <Still id="GuardUncleCover" component={GuardUncleCover} width={1080} height={1920} />
       <Still id="BrokerTrapCover" component={BrokerTrapCover} width={1080} height={1920} />
     </Folder>
     <Folder name="Story-Starter">
