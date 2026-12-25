@@ -592,7 +592,8 @@ export const makeStoryReel = (o: {
     const t = f / FPS;
     const m = o.uiDark(t);
     return (
-      <AbsoluteFill style={{ background: "#F4F2EE" }}>
+      // the base follows the light/dark arc: with a light base, a cross-fade between two dark scenes dips to grey
+      <AbsoluteFill style={{ background: mixC([244, 242, 238, 1], [3, 6, 20, 1], m) }}>
         {o.scenes.filter(([a, b]) => t >= a && t < b).map(([a, b, S, fi], i) => (
           // fades ease in-out (an ease-out fade reads as a cut); a cut (fi ≤ 0.02) is opaque from its first frame
           <AbsoluteFill key={a} style={{ opacity: i === 0 || fi <= 0.02 ? 1 : Math.min(p(t, a, fi, INOUT), 1 - p(t, b - 0.01, 0.01, INOUT)) }}>

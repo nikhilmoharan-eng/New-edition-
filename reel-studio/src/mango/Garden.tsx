@@ -106,7 +106,7 @@ export const YoungTree: React.FC<{ t: number; id: string }> = ({ t, id }) => {
   return (
     <g>
       <g transform="scale(0.72)"><MangoTree g={0.36} t={t} id={id} fruit={0} /></g>
-      {[[-44, -182], [34, -170], [2, -232]].map(([x, y], i) => <g key={i} transform={`translate(${x + 2 * w},${y}) rotate(${5 * Math.sin(t * 2.7 + i)})`}><Mango s={0.62} /></g>)}
+      {[[-48, -146], [40, -132], [2, -176]].map(([x, y], i) => <g key={i} transform={`translate(${x + 2 * w},${y}) rotate(${5 * Math.sin(t * 2.7 + i)})`}><Mango s={0.62} /></g>)}
     </g>
   );
 };

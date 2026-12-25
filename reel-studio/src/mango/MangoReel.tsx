@@ -711,7 +711,7 @@ const Investor: React.FC<{ t: number; i: 0 | 1 }> = ({ t, i }) => {
       <Face t={t} who={i ? "late" : "nikhil"} col={col} />
       <div style={{ position: "absolute", left: 12, top: 186, width: 170, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 25, color: C.white }}>FRIEND {i + 1}</div>
       {race < 1 && (
-        <div style={{ opacity: 1 - race }}>
+        <div style={{ opacity: clean(1 - 2 * race) }}>
           {lab(told > 0.02 ? "STARTS AT" : "SAME SIP", 32, 28, C.sub, 1)}
           <div style={{ position: "absolute", left: 190, top: 66, fontFamily: BEB, fontSize: 100, lineHeight: "104px", whiteSpace: "nowrap", color: told > 0.02 ? col : C.white, transform: `scale(${told > 0.02 ? 1.25 - 0.25 * told : 1})`, transformOrigin: "0 60%" }}>{told > 0.02 ? `AGE ${i ? 35 : 25}` : "AGE ?"}</div>
           {lab(`${i ? 20 : 30} YEARS INVESTED`, 184, 26, C.white, clean(told * 1.4 - 0.3))}
@@ -719,7 +719,7 @@ const Investor: React.FC<{ t: number; i: 0 | 1 }> = ({ t, i }) => {
         </div>
       )}
       {race > 0 && (
-        <div style={{ opacity: race }}>
+        <div style={{ opacity: clean(2 * race - 1) }}>
           {lab(t < done ? "GROWING…" : "AT AGE 55", 32, 28, t < done ? C.sub : C.gold, 1)}
           <div style={{ position: "absolute", left: 190, top: 68, fontFamily: BEB, fontSize: 86, lineHeight: "100px", whiteSpace: "nowrap", color: col, textShadow: `0 0 24px ${col}77`, transform: `scale(${1 + 0.1 * hit})`, transformOrigin: "0 60%" }}>~₹<Digits s={crore(v)} size={86} /><span style={{ fontSize: 58 }}> CR</span></div>
           {lab(`INVESTED ₹${Math.round((i ? age2(t) - 35 : age1(t) - 25) * 1.2)} LAKH`, 184, 26, C.white, 1)}
@@ -750,7 +750,8 @@ const Chart: React.FC<{ t: number }> = ({ t }) => {
   const wait = p(t, K.a35 + 0.05, 0.7, INOUT);
   const lit1 = p(t, K.n25 - 0.05, 0.9, INOUT);
   const lit2 = p(t, K.n35 + 0.1, 0.7, INOUT);
-  const pots = 1 - p(t, K.a25 - 0.2, 0.35, INOUT);
+  const pots = 1 - p(t, K.a25 - 0.35, 0.25, INOUT);
+  const tracks = p(t, K.a25 - 0.1, 0.25, INOUT);
   const pot = (x: number, i: number) => {
     const at = K.sip + 0.55 + i * 0.12;
     const k = sp(t, at, { damping: 13, stiffness: 140 });
@@ -773,7 +774,7 @@ const Chart: React.FC<{ t: number }> = ({ t }) => {
     );
   };
   const track = (y: number, from: number, on: number, col: string, label: string) => (
-    <g opacity={(1 - race) * (1 - pots)}>
+    <g opacity={(1 - race) * tracks}>
       <text x={ageX(25)} y={y - 30} style={{ fontFamily: SANS, fontWeight: 800, fontSize: 28 }} fill={C.white}>{label}</text>
       <path d={`M${ageX(25)},${y} H${ageX(55)}`} stroke="rgba(255,255,255,0.13)" strokeWidth={34} strokeLinecap="round" />
       {on > 0.001 && <path d={`M${ageX(from)},${y} H${lerp(ageX(from), ageX(55), on)}`} stroke={col} strokeWidth={34} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 12px ${col}99)` }} />}
@@ -793,7 +794,7 @@ const Chart: React.FC<{ t: number }> = ({ t }) => {
           <linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.coral} stopOpacity={0.4} /><stop offset="1" stopColor={C.coral} stopOpacity={0.02} /></linearGradient>
         </defs>
         {/* axis */}
-        <g opacity={1 - pots}>
+        <g opacity={tracks}>
         <path d={`M${ageX(25) - 20},${AXY} H${ageX(55) + 24}`} stroke="rgba(255,255,255,0.4)" strokeWidth={4} strokeLinecap="round" />
         {[25, 35, 45, 55].map((a) => (
           <g key={a}>
@@ -805,7 +806,7 @@ const Chart: React.FC<{ t: number }> = ({ t }) => {
         <text x={PW / 2} y={AXY + 80} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 21 }} fill="#A9B4CC">Example only • returns are not guaranteed</text>
         {race < 1 && (
           <g>
-            <text x={ageX(25)} y={74} style={{ fontFamily: SANS, fontWeight: 800, fontSize: 34 }} fill={C.white} opacity={(1 - race) * (1 - pots)}>How long does the money grow?</text>
+            <text x={ageX(25)} y={74} style={{ fontFamily: SANS, fontWeight: 800, fontSize: 34 }} fill={C.white} opacity={(1 - race) * tracks}>How long does the money grow?</text>
             {pots > 0 && (
               <g opacity={pots}>
                 <text x={PW / 2} y={70} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 36 }} fill={C.white}>Both plant the same money, every month</text>
@@ -839,6 +840,10 @@ const Chart: React.FC<{ t: number }> = ({ t }) => {
               const on = a1 > a ? k : 0;
               return on > 0 ? <g key={a} transform={`translate(${ageX(a) - 22},${valY(sip((a - 25) * 12)) - 30}) rotate(${6 * Math.sin(t * 2.6 + i)}) scale(${1.02 * on})`} style={{ filter: "drop-shadow(0 0 8px rgba(245,185,66,0.7))" }}><Mango /></g> : null;
             })}
+            <g opacity={hold(t, K.cr1 - 0.1, K.three + 0.05, 0.3)}>
+              <text x={tipX - 8} y={tipY - 62} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 28 }} fill={C.emerald}>same amount</text>
+              <text x={tipX - 8} y={tipY - 28} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 28 }} fill={C.emerald}>already at 45</text>
+            </g>
             <circle cx={tipX} cy={tipY} r={15} fill="#fff" stroke={C.emerald} strokeWidth={7} />
             <circle cx={tx2} cy={ty2} r={13} fill="#fff" stroke={C.coral} strokeWidth={6} />
             {a2 < 54.8 && a2 > 35.05 && <g transform={`translate(${tx2 + 4},${ty2 - 66}) rotate(28) scale(0.32)`}><Can /></g>}
