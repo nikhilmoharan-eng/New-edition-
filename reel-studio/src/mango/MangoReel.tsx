@@ -111,8 +111,9 @@ export const M_IN: WalkPlan = { x0: 1250, x1: MX, t0: 0.05, t1: 2.15, steps: 4, 
 /** Mali Chacha walks in with a potted sapling, lifts it with both hands, then opens a palm to the viewer */
 export const maliA = (t: number): Acting => {
   const lift = glide([[0, -116, -276], [K.chacha - 0.45, -114, -318], [K.tum - 0.2, -118, -300]], 0.8)(t);
-  const r = glide([[0, 84, -240], [K.chacha - 0.55, -72, -352], [K.tum - 0.35, 132, -332]], 0.8)(t);
-  const dip = Math.sin(Math.PI * p(t, K.tum - 0.35, 0.75, INOUT)) ** 2; // the hand passes under the shoulder, not through it
+  // the free hand shows the big tree behind him, then settles lower; it never crosses the chest (that lifts the elbow to his chin)
+  const r = glide([[0, 84, -240], [K.chacha - 0.55, 140, -350], [K.tum - 0.35, 132, -318]], 0.85)(t);
+  const talk = hold(t, K.chacha, 99, 0.6);
   const g = gaze(t, [[0, -0.7, 0], [M_IN.t1 - 0.1, 0, 0], [K.chacha - 0.3, -0.55, 0.15], [K.sec60 - 0.35, 0, 0], [K.two - 0.6, -0.6, 0]], 0.7);
   const warm = hold(t, M_IN.t1 - 0.1, 99);
   return {
@@ -124,7 +125,7 @@ export const maliA = (t: number): Acting => {
     lean: -2 * hold(t, K.chacha - 0.5, K.sec60 - 0.2, 0.6),
     cap: 1.5 * Math.sin(t * 1.4),
     L: { to: [lift[0], lift[1]], w: 1, hand: "open", hr: 97, hrW: 1, item: <g transform="translate(16,0) rotate(-97)"><Pot id="mpot"><Sapling t={t} /></Pot></g> },
-    R: { to: [r[0], r[1] + 62 * dip], w: hold(t, K.chacha - 0.6, 99, 0.5), hand: "open", hr: lerp(64, -128, p(t, K.tum - 0.35, 0.8, INOUT)), hrW: hold(t, K.chacha - 0.4, 99, 0.5) },
+    R: { to: [r[0] + 3 * talk * Math.sin(t * 2.3), r[1] + 6 * talk * Math.sin(t * 3.1)], w: hold(t, K.chacha - 0.6, 99, 0.5), hand: "open", hr: -128, hrW: hold(t, K.chacha - 0.5, 99, 0.8) },
   };
 };
 const friendA = (who: 0 | 1) => (t: number): Acting => {
