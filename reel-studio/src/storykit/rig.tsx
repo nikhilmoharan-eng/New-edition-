@@ -107,9 +107,11 @@ export const breath = (t: number, ph = 0) => 0.5 - 0.5 * Math.cos(2 * Math.PI * 
 export const sway = (t: number, ph = 0) => Math.sin(2 * Math.PI * (0.14 * t + ph));
 
 /* ===================================================================== LOOKS */
-export type Who = "guard" | "broker" | "nikhil" | "uncle" | "rohan" | "aman" | "kabir";
+export type Who = "mali" | "late" | "guard" | "broker" | "nikhil" | "uncle" | "rohan" | "aman" | "kabir";
 type Body = { w: number; b: number; hw: number; thick: number; skin: [string, string, string]; hair: string; top: [string, string, string]; pants: [string, string]; shoe: [string, string]; rolled: boolean; round?: boolean };
 const LOOK: Record<Who, Body> = {
+  mali: { w: 70, b: 82, hw: 70, thick: 1.1, skin: ["#D99B72", "#BC7C54", "#935E3D"], hair: "#A9AEB9", top: ["#FCF7EA", "#EBDFC6", "#C9B78F"], pants: ["#6E6353", "#4A4236"], shoe: ["#7A4A2A", "#4A2A14"], rolled: true, round: true },
+  late: { w: 60, b: 58, hw: 54, thick: 0.98, skin: ["#DDA47C", "#C58560", "#9C6545"], hair: "#2A1E19", top: ["#EBB03A", "#CF8F1E", "#A56C10"], pants: ["#434B5C", "#2B3140"], shoe: ["#EEF1F6", "#98A1B0"], rolled: true },
   guard: { w: 72, b: 86, hw: 67, thick: 1.12, skin: ["#DDA179", "#C18058", "#9A6242"], hair: "#6B717C", top: ["#31588C", "#1E3A5F", "#132640"], pants: ["#1D3352", "#0F1D31"], shoe: ["#2A2E37", "#0B0D12"], rolled: true, round: true },
   broker: { w: 64, b: 64, hw: 57, thick: 1.04, skin: ["#DDA179", "#C4855C", "#9E6645"], hair: "#1F242D", top: ["#6A3850", "#4A2535", "#33172A"], pants: ["#34343A", "#202024"], shoe: ["#6B4226", "#43270F"], rolled: false },
   nikhil: { w: 62, b: 62, hw: 56, thick: 1, skin: ["#E7B08A", "#D09068", "#B9785A"], hair: "#1C1F26", top: ["#5A9BFB", "#2F6FE0", "#2563EB"], pants: ["#2B3A55", "#1A253A"], shoe: ["#F3F4F6", "#9CA3AF"], rolled: true },
@@ -124,6 +126,10 @@ export type ArmSpec = { to?: Pt; w?: number; bend?: 1 | -1; hand?: Arm["hand"]; 
 export type Acting = {
   /** hat tilt in degrees */
   cap?: number;
+  /** body turned on the spot, -1 (left) .. 1 (right); walking adds its own turn */
+  face?: number;
+  /** 0..1: down on one knee, in the direction he is facing (set face too) */
+  kneel?: number;
   lean?: number;
   head?: number;
   nod?: number;
@@ -153,6 +159,8 @@ const capsule = (a: Pt, b: Pt, r1: number, r2: number) => {
 
 const HIP_Y = -238;
 const HIP_X = 21;
+/** how far the pelvis sinks when one knee is on the ground */
+const KNEEL = 105;
 const THIGH = 114;
 const SHIN = 111;
 const Leg: React.FC<{ hip: Pt; foot: Foot; fx: number; turn: number; side: 1 | -1; pants: [string, string]; shoe: [string, string]; k: number }> = ({ hip, foot, fx, turn, side, pants, shoe, k }) => {
@@ -276,6 +284,38 @@ const Torso: React.FC<{ who: Who; b: Body; id: string; tie: number }> = ({ who, 
           <path d="M-70,-262 C-40,-246 40,-246 70,-262" opacity={0.5} />
         </g>
       )}
+      {who === "mali" && (
+        <g strokeLinecap="round" strokeLinejoin="round">
+          {/* long kurta: the skirt swings from the waist */}
+          <g transform={`rotate(${tie * 0.35} 0 -236)`}>
+            <path d="M-79,-262 C-82,-226 -84,-190 -82,-158 C-58,-150 -34,-148 -12,-150 L-6,-176 L2,-150 C30,-148 58,-150 82,-158 C84,-190 82,-226 79,-262 Z" fill={fill} stroke={o} strokeWidth={2.5} />
+            <path d="M-46,-240 C-48,-210 -48,-184 -46,-158 M40,-240 C43,-210 43,-184 42,-158" fill="none" stroke={o} strokeWidth={2} opacity={0.55} />
+            <path d="M-81,-168 C-56,-160 -34,-158 -12,-160 M4,-160 C30,-158 58,-160 81,-168" fill="none" stroke={o} strokeWidth={2} strokeDasharray="5 5" />
+          </g>
+          <path d="M-77,-268 C-40,-256 40,-256 77,-268 L77,-250 C40,-240 -40,-240 -77,-250 Z" fill={fill} />
+          <path d="M-9,-396 L-8,-318 L8,-318 L9,-396" fill={b.top[1]} stroke={o} strokeWidth={2} />
+          {[-382, -360, -338].map((y) => <circle key={y} cx={0} cy={y} r={3.2} fill="#9C7A45" />)}
+          <path d="M-24,-406 C-14,-392 14,-392 24,-406" fill="none" stroke={o} strokeWidth={4} />
+          {/* checked cotton gamcha: round the neck, one end hanging on a pendulum */}
+          <path d="M-60,-404 C-34,-422 34,-422 58,-406 C48,-390 26,-388 4,-390 C-22,-392 -44,-384 -56,-374 Z" fill="#D9764B" stroke="#94411F" strokeWidth={2.4} />
+          <path d="M-40,-411 L-34,-384 M-14,-416 L-12,-391 M14,-416 L14,-390 M38,-412 L34,-390" stroke="#FBE3C2" strokeWidth={3} opacity={0.8} />
+          <g transform={`rotate(${tie * 1.1} -46 -396)`}>
+            <path d="M-64,-402 C-68,-360 -70,-320 -68,-282 L-28,-278 C-27,-320 -26,-360 -30,-398 Z" fill="#D9764B" stroke="#94411F" strokeWidth={2.4} />
+            <path d="M-56,-398 C-59,-360 -60,-320 -58,-283 M-40,-398 C-41,-360 -41,-320 -40,-281" fill="none" stroke="#FBE3C2" strokeWidth={3.4} opacity={0.85} />
+            <path d="M-66,-372 L-29,-368 M-68,-342 L-28,-338 M-69,-312 L-28,-308" stroke="#FBE3C2" strokeWidth={3.4} opacity={0.85} />
+            {[-64, -54, -44, -34].map((x) => <path key={x} d={`M${x},-282 L${x - 1},-268`} stroke="#94411F" strokeWidth={3} />)}
+          </g>
+        </g>
+      )}
+      {who === "late" && (
+        <g stroke={o} strokeWidth={2.4} strokeLinejoin="round" strokeLinecap="round">
+          <path d="M-16,-406 L0,-372 L16,-406 Z" fill="#FFF6E4" stroke="none" />
+          <path d="M0,-374 L0,-222" fill="none" />
+          <path d="M0,-374 L-26,-412 L-36,-392 L-18,-368 Z M0,-374 L26,-412 L36,-392 L18,-368 Z" fill={b.top[0]} />
+          {[-346, -314, -282, -250].map((y) => <circle key={y} cx={5} cy={y} r={3} fill="#FFF1C1" stroke="none" />)}
+          <path d="M22,-350 L50,-352 L49,-318 C42,-312 30,-312 23,-317 Z" fill={b.top[1]} />
+        </g>
+      )}
       {who === "rohan" && (
         <g fill="none" stroke={o} strokeWidth={2.4} strokeLinecap="round">
           <path d="M-34,-290 L34,-290 L44,-244 L-44,-244 Z" fill={b.top[1]} strokeLinejoin="round" />
@@ -316,7 +356,7 @@ const Head: React.FC<{ who: Who; b: Body; id: string; a: Acting; hairLag: number
   const ear = (s: 1 | -1) => <path key={s} d={`M${s * (E0 - 1) - tx * 0.5},-492 C${s * (E0 + 13) - tx * 0.5},-496 ${s * (E0 + 14) - tx * 0.5},-466 ${s * (E0 - 1) - tx * 0.5},-460 Z`} fill={skin} stroke={sD} strokeWidth={2} />;
   const ex = b.round ? 21 : 19;
   const ey = b.round ? -488 : -484;
-  const old = who === "uncle" || who === "guard";
+  const old = who === "uncle" || who === "guard" || who === "mali";
   const glasses = who === "uncle" || who === "aman";
   return (
     <g>
@@ -336,8 +376,8 @@ const Head: React.FC<{ who: Who; b: Body; id: string; a: Acting; hairLag: number
         )}
         <Eye cx={-ex} cy={ey} lx={lx} ly={ly} blink={bl} squint={sq} skin={sL} lash={old ? "#3A3A40" : b.hair} />
         <Eye cx={ex} cy={ey} lx={lx} ly={ly} blink={bl} squint={sq} skin={sL} lash={old ? "#3A3A40" : b.hair} />
-        <path d={`M${-ex - 13},${ey - 17} C${-ex - 6},${ey - 24} ${-ex + 5},${ey - 25} ${-ex + 12},${ey - 20}`} transform={`translate(0,${-brow * 6 - bt * 4}) rotate(${-bt * 10} ${-ex} ${ey - 21})`} fill="none" stroke={who === "guard" ? "#4A4F5A" : b.hair} strokeWidth={old ? 7.5 : 5} strokeLinecap="round" />
-        <path d={`M${ex - 12},${ey - 20} C${ex - 5},${ey - 25} ${ex + 6},${ey - 24} ${ex + 13},${ey - 17}`} transform={`translate(0,${-brow * 6 + bt * 3}) rotate(${bt * 6} ${ex} ${ey - 21})`} fill="none" stroke={who === "guard" ? "#4A4F5A" : b.hair} strokeWidth={old ? 7.5 : 5} strokeLinecap="round" />
+        <path d={`M${-ex - 13},${ey - 17} C${-ex - 6},${ey - 24} ${-ex + 5},${ey - 25} ${-ex + 12},${ey - 20}`} transform={`translate(0,${-brow * 6 - bt * 4}) rotate(${-bt * 10} ${-ex} ${ey - 21})`} fill="none" stroke={who === "guard" ? "#4A4F5A" : who === "mali" ? "#7C828E" : b.hair} strokeWidth={old ? 7.5 : 5} strokeLinecap="round" />
+        <path d={`M${ex - 12},${ey - 20} C${ex - 5},${ey - 25} ${ex + 6},${ey - 24} ${ex + 13},${ey - 17}`} transform={`translate(0,${-brow * 6 + bt * 3}) rotate(${bt * 6} ${ex} ${ey - 21})`} fill="none" stroke={who === "guard" ? "#4A4F5A" : who === "mali" ? "#7C828E" : b.hair} strokeWidth={old ? 7.5 : 5} strokeLinecap="round" />
         <path d={`M2,${ey + 2} C0,${ey + 13} -5,${ey + 21} 1,${ey + 25} C5,${ey + 27} 9,${ey + 25} 10,${ey + 22}`} fill="none" stroke={sD} strokeWidth={2.8} strokeLinecap="round" />
         {glasses && (
           <g>
@@ -357,8 +397,8 @@ const Head: React.FC<{ who: Who; b: Body; id: string; a: Acting; hairLag: number
         )}
         {old && (
           <g transform={`translate(1,${-451 - 3 * sm}) scale(${1 + 0.06 * sm},1) translate(-1,451)`}>
-            <path d="M-33,-446 C-26,-463 -8,-465 1,-456 C10,-465 28,-463 35,-446 C26,-451 12,-449 1,-446 C-10,-449 -24,-451 -33,-446 Z" fill="#4A4F5A" />
-            <path d="M-24,-454 C-18,-458 -12,-459 -6,-455 M8,-455 C14,-459 20,-458 26,-454" fill="none" stroke="#A9AEB9" strokeWidth={2} />
+            <path d="M-33,-446 C-26,-463 -8,-465 1,-456 C10,-465 28,-463 35,-446 C26,-451 12,-449 1,-446 C-10,-449 -24,-451 -33,-446 Z" fill={who === "mali" ? "#8D939F" : "#4A4F5A"} />
+            <path d="M-24,-454 C-18,-458 -12,-459 -6,-455 M8,-455 C14,-459 20,-458 26,-454" fill="none" stroke={who === "mali" ? "#E3E6EC" : "#A9AEB9"} strokeWidth={2} />
           </g>
         )}
       </g>
@@ -391,6 +431,27 @@ const Head: React.FC<{ who: Who; b: Body; id: string; a: Acting; hairLag: number
             <path d="M-46,-520 C-40,-546 -20,-560 4,-562 M-30,-534 C-22,-548 0,-554 22,-552 M52,-506 C52,-524 46,-540 36,-548 M-55,-500 C-55,-510 -53,-518 -50,-524" fill="none" stroke="#C9CED8" strokeWidth={2.6} strokeLinecap="round" opacity={0.85} />
           </>
         )}
+        {who === "late" && (
+          <>
+            <path d="M-52,-474 C-64,-528 -46,-566 -10,-566 C-2,-576 34,-574 46,-552 C62,-540 60,-500 52,-474 C51,-492 48,-504 42,-512 C32,-506 24,-514 18,-522 C8,-510 -8,-512 -14,-522 C-22,-510 -36,-508 -42,-512 C-48,-502 -51,-490 -52,-474 Z" fill={b.hair} />
+            <path d="M-40,-528 C-34,-548 -18,-556 -6,-552 M-8,-532 C2,-550 18,-556 32,-548 M22,-532 C32,-542 42,-542 48,-532" fill="none" stroke="#5B463C" strokeWidth={3.4} strokeLinecap="round" transform={`rotate(${hairLag * 0.4} 0 -530)`} />
+          </>
+        )}
+        {who === "mali" && (
+          <>
+            <path d="M-59,-528 C-64,-506 -62,-484 -57,-466 L-49,-476 C-53,-492 -52,-508 -48,-522 Z M59,-528 C64,-506 62,-484 57,-466 L49,-476 C53,-492 52,-508 48,-522 Z" fill={b.hair} />
+            {/* woven straw hat; it slides on its own (cap = degrees) and lags the head */}
+            <g transform={`rotate(${(a.cap ?? 0) + hairLag * 0.3} 0 -528)`}>
+              <path d="M-46,-520 C-20,-514 20,-514 46,-520 L44,-508 C20,-503 -20,-503 -44,-508 Z" fill="#7A4A2A" opacity={0.28} />
+              <path d="M-52,-532 C-52,-580 -34,-606 0,-606 C34,-606 52,-580 52,-532 Z" fill="#EBCB86" stroke="#A97B32" strokeWidth={2.5} />
+              <path d="M-47,-566 C-20,-558 20,-558 47,-566 M-38,-588 C-16,-581 16,-581 38,-588 M-26,-602 C-32,-580 -34,-556 -33,-534 M0,-606 V-534 M26,-602 C32,-580 34,-556 33,-534" fill="none" stroke="#C79A4C" strokeWidth={2.2} />
+              <path d="M-53,-550 C-24,-540 24,-540 53,-550 L53,-534 C24,-524 -24,-524 -53,-534 Z" fill="#C96A42" stroke="#94411F" strokeWidth={2} />
+              <path d="M-102,-522 C-96,-540 -58,-544 -50,-540 C-22,-530 22,-530 50,-540 C58,-544 96,-540 102,-522 C70,-508 30,-505 0,-505 C-30,-505 -70,-508 -102,-522 Z" fill="#F0D595" stroke="#A97B32" strokeWidth={2.5} strokeLinejoin="round" />
+              <path d="M-88,-522 C-50,-513 50,-513 88,-522 M-74,-532 C-40,-521 40,-521 74,-532" fill="none" stroke="#C79A4C" strokeWidth={2} />
+              <path d="M-96,-526 C-88,-535 -66,-540 -52,-538" fill="none" stroke="#FFF6DA" strokeWidth={3} strokeLinecap="round" />
+            </g>
+          </>
+        )}
         {who === "guard" && (
           <>
             <path d="M-58,-530 C-62,-506 -60,-484 -56,-468 L-49,-476 C-53,-492 -52,-508 -48,-524 Z M58,-530 C62,-506 60,-484 56,-468 L49,-476 C53,-492 52,-508 48,-524 Z" fill={b.hair} />
@@ -407,7 +468,7 @@ const Head: React.FC<{ who: Who; b: Body; id: string; a: Acting; hairLag: number
             </g>
           </>
         )}
-        {who !== "guard" && <path d={b.round ? "M-50,-524 C-42,-554 -20,-568 2,-569" : "M-46,-520 C-42,-546 -20,-561 2,-561"} fill="none" stroke="#FFF1C1" strokeWidth={2.5} strokeLinecap="round" opacity={0.55} />}
+        {who !== "guard" && who !== "mali" && <path d={b.round ? "M-50,-524 C-42,-554 -20,-568 2,-569" : "M-46,-520 C-42,-546 -20,-561 2,-561"} fill="none" stroke="#FFF1C1" strokeWidth={2.5} strokeLinecap="round" opacity={0.55} />}
       </g>
     </g>
   );
@@ -442,7 +503,11 @@ export const routeAt = (t: number, x: number, walks: WalkPlan[]): State => {
 type PersonProps = { who: Who; x?: number; y: number; s: number; id: string; t: number; act?: (t: number) => Acting; walks?: WalkPlan[]; ph?: number; shadow?: boolean; back?: React.ReactNode; front?: React.ReactNode; style?: React.CSSProperties };
 export const Person: React.FC<PersonProps> = ({ who, x = 0, y, s, id, t, act = (): Acting => ({}), walks = [], ph = 0, shadow = true, back, front, style }) => {
   const b = LOOK[who];
-  const at = (tt: number) => routeAt(tt, x, walks);
+  const at = (tt: number): State => {
+    const r = routeAt(tt, x, walks);
+    const f = act(tt).face;
+    return f ? { ...r, turn: Math.min(1, Math.max(-1, r.turn + f)) } : r;
+  };
   const now = at(t);
   const gx = now.x;
   const cur = act(t);
@@ -472,7 +537,13 @@ export const Person: React.FC<PersonProps> = ({ who, x = 0, y, s, id, t, act = (
     const r = at(tt);
     return ([0, 1] as const).map((i) => {
       const f = r.g ? r.g.feet[i] : { x: r.x, lift: 0, rot: 0 };
-      return { f, fx: (f.x - r.x) / s + (i ? 1 : -1) * 20 };
+      const fx = (f.x - r.x) / s + (i ? 1 : -1) * 20;
+      const kn = act(tt).kneel ?? 0;
+      if (!kn) return { f, fx };
+      // one knee down: the front foot steps out a little, the back foot goes behind and stands on its toes
+      const dir = r.turn < 0 ? -1 : 1;
+      const front = (i === 1) === dir > 0;
+      return { f: { x: f.x, lift: f.lift + 16 * Math.sin(Math.PI * kn) * (front ? 0.5 : 1), rot: f.rot - (front ? 0 : 74 * kn) }, fx: fx + dir * kn * (front ? 46 : -82) };
     });
   };
   const feet = feetAt(t);
@@ -483,7 +554,7 @@ export const Person: React.FC<PersonProps> = ({ who, x = 0, y, s, id, t, act = (
       const heel = f.rot < 0 ? Math.sin(-f.rot * RAD) * 26 : 0;
       return -17 - f.lift - heel - Math.sqrt(((THIGH + SHIN) * 0.984) ** 2 - Math.min(dx * dx, 12000)) - HIP_Y;
     }));
-  const bob = avg((tt) => (at(tt).g?.bob ?? 0) + (act(tt).bob ?? 0) + dropAt(tt), t);
+  const bob = avg((tt) => (at(tt).g?.bob ?? 0) + (act(tt).bob ?? 0) + Math.max(dropAt(tt), KNEEL * (act(tt).kneel ?? 0)), t);
 
   const shX = (b.w + 2) * (1 - 0.14 * m);
   const armAngles = (side: 1 | -1, tt: number) => {

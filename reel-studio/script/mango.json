@@ -1,0 +1,130 @@
+{
+ "title": "Cost of Delay in SIP (Mali Chacha Mango Tree)",
+ "lang": "hi",
+ "lines": [
+  {
+   "id": "secret",
+   "say": "अमीर बनने का सबसे बड़ा सीक्रेट मुझे एक माली चाचा ने समझाया था,",
+   "show": "Ameer banne ka sabse bada secret mujhe ek Mali Chacha ne samjhaya tha,"
+  },
+  {
+   "id": "hook2",
+   "say": "और अगले साठ सेकंड में तुम भी समझ जाओगे।",
+   "show": "aur agle 60 second mein tum bhi samajh jaoge."
+  },
+  {
+   "id": "two",
+   "say": "दो दोस्तों ने आम का पौधा लिया।",
+   "show": "Do doston ne aam ka paudha liya."
+  },
+  {
+   "id": "first",
+   "say": "पहले ने उसी दिन लगाया,",
+   "show": "Pehle ne usi din lagaya,"
+  },
+  {
+   "id": "later",
+   "say": "दूसरे ने सोचा, \"दस साल बाद लगाऊँगा!\"",
+   "show": "doosre ne socha, \"10 saal baad lagaunga!\""
+  },
+  {
+   "id": "asked",
+   "say": "सालों बाद दूसरे ने पूछा,",
+   "show": "Saalon baad doosre ne poocha,"
+  },
+  {
+   "id": "why",
+   "say": "\"चाचा, डबल पानी देने पर भी फल कम क्यों हैं?\"",
+   "show": "\"Chacha, double paani dene par bhi phal kam kyon hain?\""
+  },
+  {
+   "id": "said",
+   "say": "चाचा बोले, \"बेटा, पानी डबल कर सकते हो...",
+   "show": "Chacha bole, \"Beta, paani double kar sakte ho..."
+  },
+  {
+   "id": "cant",
+   "say": "पर वो दस साल वापस नहीं ला सकते!\"",
+   "show": "par woh 10 saal wapas nahi la sakte!\""
+  },
+  {
+   "id": "costly",
+   "say": "इन्वेस्टिंग में सबसे महँगी ग़लती कम पैसा नहीं,",
+   "show": "Investing mein sabse mehengi galti kam paisa nahi,"
+  },
+  {
+   "id": "late",
+   "say": "देर से शुरुआत है।",
+   "show": "der se shuruaat hai."
+  },
+  {
+   "id": "sip",
+   "say": "दो दोस्त हर महीने दस हज़ार की एस-आई-पी करते हैं,",
+   "showAlign": "दो दोस्त हर महीने दस-हज़ार की एस-आई-पी करते हैं,",
+   "show": "Do dost har mahine ₹10,000 ki SIP karte hain,"
+  },
+  {
+   "id": "rate",
+   "say": "बारह परसेंट पर।",
+   "showAlign": "बारह-परसेंट पर।",
+   "show": "12% par."
+  },
+  {
+   "id": "a25",
+   "say": "पहला पच्चीस में शुरू करता है,",
+   "show": "Pehla 25 mein shuru karta hai,"
+  },
+  {
+   "id": "a35",
+   "say": "दूसरा पैंतीस में।",
+   "show": "doosra 35 mein."
+  },
+  {
+   "id": "till55",
+   "say": "पचपन की उम्र तक,",
+   "show": "55 ki umar tak,"
+  },
+  {
+   "id": "one",
+   "say": "पैंतीस वाले के पास बनेंगे करीब एक करोड़...",
+   "show": "35 waale ke paas banenge kareeb ₹1 crore..."
+  },
+  {
+   "id": "three",
+   "say": "और पच्चीस वाले के पास करीब साढ़े तीन करोड़!",
+   "showAlign": "और पच्चीस वाले के पास करीब साढ़े-तीन करोड़!",
+   "show": "aur 25 waale ke paas kareeb ₹3.5 crore!"
+  },
+  {
+   "id": "ten",
+   "say": "सिर्फ़ दस साल लेट करने से,",
+   "show": "Sirf 10 saal late karne se,"
+  },
+  {
+   "id": "saved",
+   "say": "बारह लाख बचाकर",
+   "show": "₹12 lakh bachakar"
+  },
+  {
+   "id": "loss",
+   "say": "सीधे ढाई करोड़ का नुक़सान!",
+   "show": "seedhe ₹2.5 crore ka nuksaan!"
+  },
+  {
+   "id": "time",
+   "say": "कम्पाउंडिंग में पैसे से ज़्यादा समय की ताक़त चलती है।",
+   "show": "Compounding mein paise se zyada samay ki taakat chalti hai."
+  },
+  {
+   "id": "start",
+   "say": "आज ही अपनी एस-आई-पी शुरू करो,",
+   "show": "Aaj hi apni SIP shuru karo,"
+  },
+  {
+   "id": "cta",
+   "say": "और स्मार्ट फाइनेंस के लिए फ़ॉलो करो निक्स डॉट फाइनेंस को!",
+   "showAlign": "और स्मार्ट फाइनेंस के लिए फ़ॉलो करो निक्स-डॉट-फाइनेंस को!",
+   "show": "aur smart finance ke liye follow karo @niks.finance ko!"
+  }
+ ]
+}

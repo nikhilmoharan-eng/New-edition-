@@ -1,0 +1,1013 @@
+{
+ "title": "Cost of Delay in SIP (Mali Chacha Mango Tree)",
+ "duration": 60.275,
+ "lines": [
+  {
+   "id": "secret",
+   "show": "Ameer banne ka sabse bada secret mujhe ek Mali Chacha ne samjhaya tha,",
+   "start": 0.0,
+   "end": 4.009,
+   "words": [
+    {
+     "text": "Ameer",
+     "start": 0,
+     "end": 0.413
+    },
+    {
+     "text": "banne",
+     "start": 0.39,
+     "end": 0.73
+    },
+    {
+     "text": "ka",
+     "start": 0.71,
+     "end": 0.85
+    },
+    {
+     "text": "sabse",
+     "start": 0.837,
+     "end": 1.203
+    },
+    {
+     "text": "bada",
+     "start": 1.185,
+     "end": 1.455
+    },
+    {
+     "text": "secret",
+     "start": 1.43,
+     "end": 1.918
+    },
+    {
+     "text": "mujhe",
+     "start": 1.925,
+     "end": 2.355
+    },
+    {
+     "text": "ek",
+     "start": 2.385,
+     "end": 2.575
+    },
+    {
+     "text": "Mali",
+     "start": 2.55,
+     "end": 2.87
+    },
+    {
+     "text": "Chacha",
+     "start": 2.883,
+     "end": 3.15
+    },
+    {
+     "text": "ne",
+     "start": 3.137,
+     "end": 3.277
+    },
+    {
+     "text": "samjhaya",
+     "start": 3.252,
+     "end": 3.708
+    },
+    {
+     "text": "tha,",
+     "start": 3.849,
+     "end": 3.989
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "show": "aur agle 60 second mein tum bhi samajh jaoge.",
+   "start": 4.134,
+   "end": 6.62,
+   "words": [
+    {
+     "text": "aur",
+     "start": 4.194,
+     "end": 4.434
+    },
+    {
+     "text": "agle",
+     "start": 4.377,
+     "end": 4.663
+    },
+    {
+     "text": "60",
+     "start": 4.63,
+     "end": 4.898
+    },
+    {
+     "text": "second",
+     "start": 4.887,
+     "end": 5.315
+    },
+    {
+     "text": "mein",
+     "start": 5.37,
+     "end": 5.51
+    },
+    {
+     "text": "tum",
+     "start": 5.665,
+     "end": 5.895
+    },
+    {
+     "text": "bhi",
+     "start": 5.85,
+     "end": 5.99
+    },
+    {
+     "text": "samajh",
+     "start": 5.943,
+     "end": 6.265
+    },
+    {
+     "text": "jaoge.",
+     "start": 6.22,
+     "end": 6.6
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "show": "Do doston ne aam ka paudha liya.",
+   "start": 6.93,
+   "end": 8.915,
+   "words": [
+    {
+     "text": "Do",
+     "start": 6.99,
+     "end": 7.23
+    },
+    {
+     "text": "doston",
+     "start": 7.308,
+     "end": 7.718
+    },
+    {
+     "text": "ne",
+     "start": 7.712,
+     "end": 7.852
+    },
+    {
+     "text": "aam",
+     "start": 7.865,
+     "end": 8.175
+    },
+    {
+     "text": "ka",
+     "start": 8.2,
+     "end": 8.34
+    },
+    {
+     "text": "paudha",
+     "start": 8.35,
+     "end": 8.628
+    },
+    {
+     "text": "liya.",
+     "start": 8.625,
+     "end": 8.895
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "show": "Pehle ne usi din lagaya,",
+   "start": 9.151,
+   "end": 10.638,
+   "words": [
+    {
+     "text": "Pehle",
+     "start": 9.211,
+     "end": 9.561
+    },
+    {
+     "text": "ne",
+     "start": 9.568,
+     "end": 9.708
+    },
+    {
+     "text": "usi",
+     "start": 9.693,
+     "end": 9.943
+    },
+    {
+     "text": "din",
+     "start": 9.888,
+     "end": 10.088
+    },
+    {
+     "text": "lagaya,",
+     "start": 10.078,
+     "end": 10.618
+    }
+   ]
+  },
+  {
+   "id": "later",
+   "show": "doosre ne socha, \"10 saal baad lagaunga!\"",
+   "start": 10.664,
+   "end": 13.959,
+   "words": [
+    {
+     "text": "doosre",
+     "start": 10.724,
+     "end": 11.184
+    },
+    {
+     "text": "ne",
+     "start": 11.208,
+     "end": 11.348
+    },
+    {
+     "text": "socha,",
+     "start": 11.358,
+     "end": 11.658
+    },
+    {
+     "text": "\"10",
+     "start": 11.798,
+     "end": 12.338
+    },
+    {
+     "text": "saal",
+     "start": 12.478,
+     "end": 12.778
+    },
+    {
+     "text": "baad",
+     "start": 12.76,
+     "end": 13.023
+    },
+    {
+     "text": "lagaunga!\"",
+     "start": 13.043,
+     "end": 13.939
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "show": "Saalon baad doosre ne poocha,",
+   "start": 14.013,
+   "end": 15.823,
+   "words": [
+    {
+     "text": "Saalon",
+     "start": 14.073,
+     "end": 14.403
+    },
+    {
+     "text": "baad",
+     "start": 14.393,
+     "end": 14.663
+    },
+    {
+     "text": "doosre",
+     "start": 14.645,
+     "end": 15.034
+    },
+    {
+     "text": "ne",
+     "start": 15.018,
+     "end": 15.158
+    },
+    {
+     "text": "poocha,",
+     "start": 15.158,
+     "end": 15.803
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "show": "\"Chacha, double paani dene par bhi phal kam kyon hain?\"",
+   "start": 16.651,
+   "end": 18.958,
+   "words": [
+    {
+     "text": "\"Chacha,",
+     "start": 16.711,
+     "end": 16.951
+    },
+    {
+     "text": "double",
+     "start": 16.831,
+     "end": 17.091
+    },
+    {
+     "text": "paani",
+     "start": 17.148,
+     "end": 17.428
+    },
+    {
+     "text": "dene",
+     "start": 17.423,
+     "end": 17.693
+    },
+    {
+     "text": "par",
+     "start": 17.648,
+     "end": 17.848
+    },
+    {
+     "text": "bhi",
+     "start": 17.818,
+     "end": 17.958
+    },
+    {
+     "text": "phal",
+     "start": 17.968,
+     "end": 18.248
+    },
+    {
+     "text": "kam",
+     "start": 18.238,
+     "end": 18.498
+    },
+    {
+     "text": "kyon",
+     "start": 18.473,
+     "end": 18.723
+    },
+    {
+     "text": "hain?\"",
+     "start": 18.798,
+     "end": 18.938
+    }
+   ]
+  },
+  {
+   "id": "said",
+   "show": "Chacha bole, \"Beta, paani double kar sakte ho...",
+   "start": 19.233,
+   "end": 22.05,
+   "words": [
+    {
+     "text": "Chacha",
+     "start": 19.293,
+     "end": 19.635
+    },
+    {
+     "text": "bole,",
+     "start": 19.725,
+     "end": 20.035
+    },
+    {
+     "text": "\"Beta,",
+     "start": 20.165,
+     "end": 20.675
+    },
+    {
+     "text": "paani",
+     "start": 20.815,
+     "end": 21.145
+    },
+    {
+     "text": "double",
+     "start": 21.113,
+     "end": 21.44
+    },
+    {
+     "text": "kar",
+     "start": 21.375,
+     "end": 21.585
+    },
+    {
+     "text": "sakte",
+     "start": 21.534,
+     "end": 21.887
+    },
+    {
+     "text": "ho...",
+     "start": 21.89,
+     "end": 22.03
+    }
+   ]
+  },
+  {
+   "id": "cant",
+   "show": "par woh 10 saal wapas nahi la sakte!\"",
+   "start": 22.303,
+   "end": 24.705,
+   "words": [
+    {
+     "text": "par",
+     "start": 22.363,
+     "end": 22.603
+    },
+    {
+     "text": "woh",
+     "start": 22.57,
+     "end": 22.723
+    },
+    {
+     "text": "10",
+     "start": 22.685,
+     "end": 22.915
+    },
+    {
+     "text": "saal",
+     "start": 22.925,
+     "end": 23.275
+    },
+    {
+     "text": "wapas",
+     "start": 23.357,
+     "end": 23.964
+    },
+    {
+     "text": "nahi",
+     "start": 23.995,
+     "end": 24.245
+    },
+    {
+     "text": "la",
+     "start": 24.215,
+     "end": 24.355
+    },
+    {
+     "text": "sakte!\"",
+     "start": 24.325,
+     "end": 24.685
+    }
+   ]
+  },
+  {
+   "id": "costly",
+   "show": "Investing mein sabse mehengi galti kam paisa nahi,",
+   "start": 25.061,
+   "end": 27.66,
+   "words": [
+    {
+     "text": "Investing",
+     "start": 25.121,
+     "end": 25.675
+    },
+    {
+     "text": "mein",
+     "start": 25.68,
+     "end": 25.82
+    },
+    {
+     "text": "sabse",
+     "start": 25.77,
+     "end": 26.08
+    },
+    {
+     "text": "mehengi",
+     "start": 26.077,
+     "end": 26.444
+    },
+    {
+     "text": "galti",
+     "start": 26.417,
+     "end": 26.784
+    },
+    {
+     "text": "kam",
+     "start": 26.755,
+     "end": 27.005
+    },
+    {
+     "text": "paisa",
+     "start": 27.005,
+     "end": 27.315
+    },
+    {
+     "text": "nahi,",
+     "start": 27.34,
+     "end": 27.64
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "show": "der se shuruaat hai.",
+   "start": 27.867,
+   "end": 29.078,
+   "words": [
+    {
+     "text": "der",
+     "start": 27.927,
+     "end": 28.288
+    },
+    {
+     "text": "se",
+     "start": 28.378,
+     "end": 28.518
+    },
+    {
+     "text": "shuruaat",
+     "start": 28.515,
+     "end": 28.94
+    },
+    {
+     "text": "hai.",
+     "start": 28.918,
+     "end": 29.058
+    }
+   ]
+  },
+  {
+   "id": "sip",
+   "show": "Do dost har mahine ₹10,000 ki SIP karte hain,",
+   "start": 29.425,
+   "end": 32.448,
+   "words": [
+    {
+     "text": "Do",
+     "start": 29.486,
+     "end": 29.726
+    },
+    {
+     "text": "dost",
+     "start": 29.801,
+     "end": 30.154
+    },
+    {
+     "text": "har",
+     "start": 30.123,
+     "end": 30.373
+    },
+    {
+     "text": "mahine",
+     "start": 30.351,
+     "end": 30.744
+    },
+    {
+     "text": "₹10,000",
+     "start": 30.711,
+     "end": 31.28
+    },
+    {
+     "text": "ki",
+     "start": 31.248,
+     "end": 31.388
+    },
+    {
+     "text": "SIP",
+     "start": 31.339,
+     "end": 31.843
+    },
+    {
+     "text": "karte",
+     "start": 31.794,
+     "end": 32.201
+    },
+    {
+     "text": "hain,",
+     "start": 32.288,
+     "end": 32.428
+    }
+   ]
+  },
+  {
+   "id": "rate",
+   "show": "12% par.",
+   "start": 32.336,
+   "end": 33.498,
+   "words": [
+    {
+     "text": "12%",
+     "start": 32.396,
+     "end": 33.189
+    },
+    {
+     "text": "par.",
+     "start": 33.158,
+     "end": 33.478
+    }
+   ]
+  },
+  {
+   "id": "a25",
+   "show": "Pehla 25 mein shuru karta hai,",
+   "start": 33.843,
+   "end": 35.548,
+   "words": [
+    {
+     "text": "Pehla",
+     "start": 33.903,
+     "end": 34.218
+    },
+    {
+     "text": "25",
+     "start": 34.19,
+     "end": 34.666
+    },
+    {
+     "text": "mein",
+     "start": 34.638,
+     "end": 34.778
+    },
+    {
+     "text": "shuru",
+     "start": 34.816,
+     "end": 35.052
+    },
+    {
+     "text": "karta",
+     "start": 35.008,
+     "end": 35.34
+    },
+    {
+     "text": "hai,",
+     "start": 35.388,
+     "end": 35.528
+    }
+   ]
+  },
+  {
+   "id": "a35",
+   "show": "doosra 35 mein.",
+   "start": 35.654,
+   "end": 36.868,
+   "words": [
+    {
+     "text": "doosra",
+     "start": 35.714,
+     "end": 36.218
+    },
+    {
+     "text": "35",
+     "start": 36.235,
+     "end": 36.69
+    },
+    {
+     "text": "mein.",
+     "start": 36.708,
+     "end": 36.848
+    }
+   ]
+  },
+  {
+   "id": "till55",
+   "show": "55 ki umar tak,",
+   "start": 37.271,
+   "end": 38.387,
+   "words": [
+    {
+     "text": "55",
+     "start": 37.331,
+     "end": 37.772
+    },
+    {
+     "text": "ki",
+     "start": 37.75,
+     "end": 37.89
+    },
+    {
+     "text": "umar",
+     "start": 37.835,
+     "end": 38.145
+    },
+    {
+     "text": "tak,",
+     "start": 38.107,
+     "end": 38.367
+    }
+   ]
+  },
+  {
+   "id": "one",
+   "show": "35 waale ke paas banenge kareeb ₹1 crore...",
+   "start": 38.623,
+   "end": 41.337,
+   "words": [
+    {
+     "text": "35",
+     "start": 38.683,
+     "end": 38.937
+    },
+    {
+     "text": "waale",
+     "start": 39.001,
+     "end": 39.345
+    },
+    {
+     "text": "ke",
+     "start": 39.387,
+     "end": 39.527
+    },
+    {
+     "text": "paas",
+     "start": 39.532,
+     "end": 39.802
+    },
+    {
+     "text": "banenge",
+     "start": 39.797,
+     "end": 40.217
+    },
+    {
+     "text": "kareeb",
+     "start": 40.217,
+     "end": 40.637
+    },
+    {
+     "text": "₹1",
+     "start": 40.657,
+     "end": 40.977
+    },
+    {
+     "text": "crore...",
+     "start": 40.977,
+     "end": 41.317
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "show": "aur 25 waale ke paas kareeb ₹3.5 crore!",
+   "start": 41.681,
+   "end": 44.654,
+   "words": [
+    {
+     "text": "aur",
+     "start": 41.741,
+     "end": 41.981
+    },
+    {
+     "text": "25",
+     "start": 41.942,
+     "end": 42.412
+    },
+    {
+     "text": "waale",
+     "start": 42.382,
+     "end": 42.632
+    },
+    {
+     "text": "ke",
+     "start": 42.617,
+     "end": 42.757
+    },
+    {
+     "text": "paas",
+     "start": 42.757,
+     "end": 43.037
+    },
+    {
+     "text": "kareeb",
+     "start": 43.027,
+     "end": 43.407
+    },
+    {
+     "text": "₹3.5",
+     "start": 43.477,
+     "end": 44.292
+    },
+    {
+     "text": "crore!",
+     "start": 44.281,
+     "end": 44.634
+    }
+   ]
+  },
+  {
+   "id": "ten",
+   "show": "Sirf 10 saal late karne se,",
+   "start": 44.979,
+   "end": 46.847,
+   "words": [
+    {
+     "text": "Sirf",
+     "start": 45.039,
+     "end": 45.387
+    },
+    {
+     "text": "10",
+     "start": 45.447,
+     "end": 45.707
+    },
+    {
+     "text": "saal",
+     "start": 45.722,
+     "end": 46.052
+    },
+    {
+     "text": "late",
+     "start": 46.057,
+     "end": 46.297
+    },
+    {
+     "text": "karne",
+     "start": 46.267,
+     "end": 46.647
+    },
+    {
+     "text": "se,",
+     "start": 46.687,
+     "end": 46.827
+    }
+   ]
+  },
+  {
+   "id": "saved",
+   "show": "₹12 lakh bachakar",
+   "start": 47.099,
+   "end": 48.577,
+   "words": [
+    {
+     "text": "₹12",
+     "start": 47.159,
+     "end": 47.712
+    },
+    {
+     "text": "lakh",
+     "start": 47.684,
+     "end": 47.973
+    },
+    {
+     "text": "bachakar",
+     "start": 47.982,
+     "end": 48.557
+    }
+   ]
+  },
+  {
+   "id": "loss",
+   "show": "seedhe ₹2.5 crore ka nuksaan!",
+   "start": 48.604,
+   "end": 50.414,
+   "words": [
+    {
+     "text": "seedhe",
+     "start": 48.664,
+     "end": 49.044
+    },
+    {
+     "text": "₹2.5",
+     "start": 49.144,
+     "end": 49.524
+    },
+    {
+     "text": "crore",
+     "start": 49.493,
+     "end": 49.806
+    },
+    {
+     "text": "ka",
+     "start": 49.789,
+     "end": 49.929
+    },
+    {
+     "text": "nuksaan!",
+     "start": 49.924,
+     "end": 50.394
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "show": "Compounding mein paise se zyada samay ki taakat chalti hai.",
+   "start": 50.699,
+   "end": 54.009,
+   "words": [
+    {
+     "text": "Compounding",
+     "start": 50.759,
+     "end": 51.421
+    },
+    {
+     "text": "mein",
+     "start": 51.439,
+     "end": 51.579
+    },
+    {
+     "text": "paise",
+     "start": 51.584,
+     "end": 51.874
+    },
+    {
+     "text": "se",
+     "start": 51.899,
+     "end": 52.039
+    },
+    {
+     "text": "zyada",
+     "start": 52.073,
+     "end": 52.546
+    },
+    {
+     "text": "samay",
+     "start": 52.609,
+     "end": 53.084
+    },
+    {
+     "text": "ki",
+     "start": 53.039,
+     "end": 53.179
+    },
+    {
+     "text": "taakat",
+     "start": 53.156,
+     "end": 53.489
+    },
+    {
+     "text": "chalti",
+     "start": 53.449,
+     "end": 53.829
+    },
+    {
+     "text": "hai.",
+     "start": 53.849,
+     "end": 53.989
+    }
+   ]
+  },
+  {
+   "id": "start",
+   "show": "Aaj hi apni SIP shuru karo,",
+   "start": 54.361,
+   "end": 56.094,
+   "words": [
+    {
+     "text": "Aaj",
+     "start": 54.421,
+     "end": 54.674
+    },
+    {
+     "text": "hi",
+     "start": 54.708,
+     "end": 54.848
+    },
+    {
+     "text": "apni",
+     "start": 54.883,
+     "end": 55.156
+    },
+    {
+     "text": "SIP",
+     "start": 55.279,
+     "end": 55.716
+    },
+    {
+     "text": "shuru",
+     "start": 55.634,
+     "end": 55.864
+    },
+    {
+     "text": "karo,",
+     "start": 55.824,
+     "end": 56.074
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "show": "aur smart finance ke liye follow karo @niks.finance ko!",
+   "start": 56.363,
+   "end": 60.257,
+   "words": [
+    {
+     "text": "aur",
+     "start": 56.423,
+     "end": 56.663
+    },
+    {
+     "text": "smart",
+     "start": 56.63,
+     "end": 57.02
+    },
+    {
+     "text": "finance",
+     "start": 56.952,
+     "end": 57.422
+    },
+    {
+     "text": "ke",
+     "start": 57.427,
+     "end": 57.567
+    },
+    {
+     "text": "liye",
+     "start": 57.587,
+     "end": 57.867
+    },
+    {
+     "text": "follow",
+     "start": 58.012,
+     "end": 58.302
+    },
+    {
+     "text": "karo",
+     "start": 58.302,
+     "end": 58.572
+    },
+    {
+     "text": "@niks.finance",
+     "start": 58.624,
+     "end": 60.087
+    },
+    {
+     "text": "ko!",
+     "start": 60.097,
+     "end": 60.237
+    }
+   ]
+  }
+ ]
+}
