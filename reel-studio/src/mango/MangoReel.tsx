@@ -169,8 +169,7 @@ export const nikPlant = (t: number): Acting => {
 const STOOL = 150;
 const STOOL_H = 205;
 export const rohDelay = (t: number): Acting => {
-  const l = glide([[0, -118, -326], [PLACE - 0.66, -STOOL, -STOOL_H - 66], [PLACE + 0.12, -128, -322], [K.lagaunga - 0.1, -96, -262]], 0.66)(t);
-  const out = Math.sin(Math.PI * p(t, PLACE + 0.12, 0.6, INOUT)) ** 2;
+  const l = glide([[0, -118, -326], [PLACE - 0.66, -STOOL, -STOOL_H - 66], [PLACE + 0.12, -78, -262]], 0.66)(t);
   const r = glide([[0, 84, -240], [K.dus - 0.3, 128, -326], [K.saal + 0.1, 104, -368], [K.baad + 0.02, 150, -316], [K.lagaunga + 0.55, 90, -250]], 0.5)(t);
   const flick = p(t, K.saal + 0.05, 0.3, INOUT) * (1 - p(t, K.baad + 0.05, 0.4, INOUT));
   const shrug = hold(t, K.dus - 0.25, K.lagaunga + 0.4, 0.4);
@@ -184,11 +183,11 @@ export const rohDelay = (t: number): Acting => {
     squint: 0.35 * shrug,
     open: talkOpen(t, t > K.dus - 0.05 && t < K.lagaunga + 0.75),
     L: {
-      to: [l[0] - 26 * out, l[1]],
+      to: l,
       w: 1 - p(t, K.lagaunga + 0.4, 0.5, INOUT),
       plumb: true,
       hand: t < PLACE + 0.05 ? "fist" : "open",
-      hr: lerp(0, 122, p(t, PLACE + 0.14, 0.5, INOUT)) * (1 - p(t, K.lagaunga, 0.5, INOUT)),
+      hr: lerp(0, -46, p(t, PLACE + 0.14, 0.5, INOUT)),
       hrW: 1 - p(t, K.lagaunga + 0.3, 0.5, INOUT),
       item: t < PLACE ? <g transform="translate(0,66)"><Pot id="rpot"><Sapling t={t} ph={1} /></Pot></g> : undefined,
     },
@@ -248,7 +247,7 @@ export const maliB = (t: number): Acting => {
     brow: 0.3 * hold(t, K.beta, K.par) + 0.5 * hold(t, K.dus2, K.sakte),
     open: Math.max(talkOpen(t, talking(t, ["cant"]) || (t > K.beta - 0.05 && t < K.par - 0.15)), 0.7 * laugh),
     nod: 5 * hold(t, K.dbl2 + 0.1, K.dbl2 + 0.3, 0.25),
-    R: { to: [r[0], r[1] - 14 * tap], w: hold(t, K.paani - 0.55, 99, 0.5), hand: up > 0.5 ? "point" : "open", hr: lerp(-104, -184, up), hrW: hold(t, K.paani - 0.5, 99, 0.5) },
+    R: { to: [r[0], r[1] - 14 * tap], w: hold(t, K.paani - 0.55, 99, 0.5), hand: up > 0.5 ? "point" : "open", hr: lerp(-104, -176, up) + (up > 0.5 ? 180 : 0), hrW: hold(t, K.paani - 0.5, 99, 0.5) },
     L: { to: [l[0] - 48 * bow, l[1]], w: hold(t, K.said - 0.5, K.beta + 0.45, 0.45), hand: "open" },
   };
 };
@@ -956,7 +955,7 @@ const SceneOutro: React.FC<{ t: number }> = ({ t }) => {
   const card = (small: string, big: string, col: string, bg: string, border: string, ok = false) => (
     <div style={{ position: "absolute", left: BAN.x, top: BAN.y, width: BAN.w, height: BAN.h, boxSizing: "border-box", borderRadius: 44, background: bg, border: `4px solid ${border}`, boxShadow: "0 26px 60px rgba(30,50,110,0.2)", textAlign: "center", whiteSpace: "nowrap" }}>
       <div style={{ marginTop: 44, fontFamily: SANS, fontWeight: 800, fontSize: 40, color: ok ? "#D7FFF8" : "#64748B" }}>{small}</div>
-      <div style={{ fontFamily: BEB, fontSize: ok ? 112 : 120, lineHeight: 1.25, color: col }}>{big}</div>
+      <div style={{ fontFamily: BEB, fontSize: ok ? 100 : 116, lineHeight: ok ? 1.45 : 1.25, color: col }}>{big}</div>
     </div>
   );
   return (
