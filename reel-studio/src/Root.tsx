@@ -12,6 +12,7 @@ import { NoCostEmiReel, EMI_SEC } from "./emi/NoCostEmiReel";
 import { EmiCover } from "./emi/EmiCover";
 import { MinDueReel, MIN_DUE_SEC } from "./cc/MinDueReel";
 import { GuardUncleReel, GUARD_UNCLE_SEC } from "./guarduncle/GuardUncleReel";
+import { MangoReel, MANGO_SEC } from "./mango/MangoReel";
 import { BrokerTrapReel, BROKER_TRAP_SEC } from "./brokertrap/BrokerTrapReel";
 import { FlatRateReel, FLAT_RATE_SEC } from "./flatrate/FlatRateReel";
 import { GuardUncleCover } from "./guarduncle/GuardUncleCover";
@@ -57,6 +58,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Broker-Trap">
       <Composition id="GuardUncle9x16" component={GuardUncleReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(GUARD_UNCLE_SEC * 60)} />
+      <Composition id="Mango9x16" component={MangoReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(MANGO_SEC * 60)} />
       <Composition id="BrokerTrap9x16" component={BrokerTrapReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(BROKER_TRAP_SEC * 60)} />
     </Folder>
     <Folder name="Flat-Rate">

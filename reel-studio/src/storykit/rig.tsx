@@ -587,7 +587,7 @@ export const Person: React.FC<PersonProps> = ({ who, x = 0, y, s, id, t, act = (
   };
   const L = arm(-1);
   const R = arm(1);
-  const armEl = (side: 1 | -1, v: Arm) => <ArmG side={side} shX={shX} shY={-394} a={v} sleeve={`url(#${id}tp)`} sleeveD={b.top[2]} skin={`url(#${id}sk)`} skinD={b.skin[2]} rolled={b.rolled} thick={b.thick} watch={side === 1 && (who === "nikhil" || who === "uncle")} />;
+  const armEl = (side: 1 | -1, v: Arm) => <ArmG side={side} shX={shX} shY={-394} a={v} sleeve={`url(#${id}tp)`} sleeveD={b.top[2]} skin={`url(#${id}sk)`} skinD={b.skin[2]} rolled={b.rolled} thick={b.thick} watch={side === 1 && (who === "nikhil" || who === "uncle" || who === "late")} />;
   // turned: the far arm passes behind the chest. It cross-fades between the layers, so there is no pop.
   const farL = cl(-T * 1.4 - 0.2) * (1 - armAngles(-1, t).W);
   const farR = cl(T * 1.4 - 0.2) * (1 - armAngles(1, t).W);
