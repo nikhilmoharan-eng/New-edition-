@@ -1,0 +1,1231 @@
+{
+ "title": "Term Insurance vs Money-Back / Endowment (Security Guard Uncle)",
+ "duration": 78.872,
+ "lines": [
+  {
+   "id": "hook1",
+   "show": "Mujhe insurance ka sabse bada sach ek security guard uncle ne samjhaya tha,",
+   "start": 0.0,
+   "end": 4.44,
+   "words": [
+    {
+     "text": "Mujhe",
+     "start": 0.05,
+     "end": 0.375
+    },
+    {
+     "text": "insurance",
+     "start": 0.42,
+     "end": 0.96
+    },
+    {
+     "text": "ka",
+     "start": 0.92,
+     "end": 1.06
+    },
+    {
+     "text": "sabse",
+     "start": 1.027,
+     "end": 1.353
+    },
+    {
+     "text": "bada",
+     "start": 1.31,
+     "end": 1.55
+    },
+    {
+     "text": "sach",
+     "start": 1.525,
+     "end": 1.795
+    },
+    {
+     "text": "ek",
+     "start": 1.945,
+     "end": 2.535
+    },
+    {
+     "text": "security",
+     "start": 2.674,
+     "end": 3.246
+    },
+    {
+     "text": "guard",
+     "start": 3.225,
+     "end": 3.56
+    },
+    {
+     "text": "uncle",
+     "start": 3.485,
+     "end": 3.777
+    },
+    {
+     "text": "ne",
+     "start": 3.74,
+     "end": 3.88
+    },
+    {
+     "text": "samjhaya",
+     "start": 3.85,
+     "end": 4.29
+    },
+    {
+     "text": "tha,",
+     "start": 4.28,
+     "end": 4.42
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "show": "aur agle 60 second mein main tumhe bhi samjha doonga.",
+   "start": 4.904,
+   "end": 8.104,
+   "words": [
+    {
+     "text": "aur",
+     "start": 4.964,
+     "end": 5.204
+    },
+    {
+     "text": "agle",
+     "start": 5.137,
+     "end": 5.423
+    },
+    {
+     "text": "60",
+     "start": 5.385,
+     "end": 5.646
+    },
+    {
+     "text": "second",
+     "start": 5.627,
+     "end": 6.12
+    },
+    {
+     "text": "mein",
+     "start": 6.24,
+     "end": 6.38
+    },
+    {
+     "text": "main",
+     "start": 6.83,
+     "end": 6.97
+    },
+    {
+     "text": "tumhe",
+     "start": 7.09,
+     "end": 7.43
+    },
+    {
+     "text": "bhi",
+     "start": 7.39,
+     "end": 7.53
+    },
+    {
+     "text": "samjha",
+     "start": 7.496,
+     "end": 7.86
+    },
+    {
+     "text": "doonga.",
+     "start": 7.832,
+     "end": 8.084
+    }
+   ]
+  },
+  {
+   "id": "hire",
+   "show": "Socho, tumne ghar ki suraksha ke liye ek guard rakha,",
+   "start": 8.55,
+   "end": 11.645,
+   "words": [
+    {
+     "text": "Socho,",
+     "start": 8.61,
+     "end": 8.985
+    },
+    {
+     "text": "tumne",
+     "start": 9.442,
+     "end": 9.848
+    },
+    {
+     "text": "ghar",
+     "start": 9.802,
+     "end": 10.035
+    },
+    {
+     "text": "ki",
+     "start": 10.005,
+     "end": 10.145
+    },
+    {
+     "text": "suraksha",
+     "start": 10.122,
+     "end": 10.547
+    },
+    {
+     "text": "ke",
+     "start": 10.555,
+     "end": 10.695
+    },
+    {
+     "text": "liye",
+     "start": 10.71,
+     "end": 10.96
+    },
+    {
+     "text": "ek",
+     "start": 10.92,
+     "end": 11.15
+    },
+    {
+     "text": "guard",
+     "start": 11.11,
+     "end": 11.36
+    },
+    {
+     "text": "rakha,",
+     "start": 11.345,
+     "end": 11.625
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "show": "aur bola, \"Uncle, aap pehra bhi do,",
+   "start": 11.96,
+   "end": 14.815,
+   "words": [
+    {
+     "text": "aur",
+     "start": 12.02,
+     "end": 12.26
+    },
+    {
+     "text": "bola,",
+     "start": 12.235,
+     "end": 12.535
+    },
+    {
+     "text": "\"Uncle,",
+     "start": 13.165,
+     "end": 13.585
+    },
+    {
+     "text": "aap",
+     "start": 13.905,
+     "end": 14.225
+    },
+    {
+     "text": "pehra",
+     "start": 14.225,
+     "end": 14.565
+    },
+    {
+     "text": "bhi",
+     "start": 14.525,
+     "end": 14.665
+    },
+    {
+     "text": "do,",
+     "start": 14.655,
+     "end": 14.795
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "show": "aur saath mein mera paisa bhi double karke do!\"",
+   "start": 15.15,
+   "end": 17.045,
+   "words": [
+    {
+     "text": "aur",
+     "start": 15.21,
+     "end": 15.42
+    },
+    {
+     "text": "saath",
+     "start": 15.385,
+     "end": 15.665
+    },
+    {
+     "text": "mein",
+     "start": 15.655,
+     "end": 15.795
+    },
+    {
+     "text": "mera",
+     "start": 15.785,
+     "end": 16.025
+    },
+    {
+     "text": "paisa",
+     "start": 16.005,
+     "end": 16.285
+    },
+    {
+     "text": "bhi",
+     "start": 16.275,
+     "end": 16.415
+    },
+    {
+     "text": "double",
+     "start": 16.355,
+     "end": 16.642
+    },
+    {
+     "text": "karke",
+     "start": 16.575,
+     "end": 16.905
+    },
+    {
+     "text": "do!\"",
+     "start": 16.885,
+     "end": 17.025
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "show": "Woh hanskar bolenge na,",
+   "start": 17.729,
+   "end": 19.229,
+   "words": [
+    {
+     "text": "Woh",
+     "start": 17.789,
+     "end": 17.929
+    },
+    {
+     "text": "hanskar",
+     "start": 18.354,
+     "end": 18.704
+    },
+    {
+     "text": "bolenge",
+     "start": 18.656,
+     "end": 19.022
+    },
+    {
+     "text": "na,",
+     "start": 19.069,
+     "end": 19.209
+    }
+   ]
+  },
+  {
+   "id": "either",
+   "show": "\"Beta, ya toh main dhang se pehra doonga ya dhandha karunga,",
+   "start": 19.535,
+   "end": 23.266,
+   "words": [
+    {
+     "text": "\"Beta,",
+     "start": 19.595,
+     "end": 19.939
+    },
+    {
+     "text": "ya",
+     "start": 20.279,
+     "end": 20.419
+    },
+    {
+     "text": "toh",
+     "start": 20.639,
+     "end": 20.779
+    },
+    {
+     "text": "main",
+     "start": 20.759,
+     "end": 20.899
+    },
+    {
+     "text": "dhang",
+     "start": 20.856,
+     "end": 21.092
+    },
+    {
+     "text": "se",
+     "start": 21.049,
+     "end": 21.189
+    },
+    {
+     "text": "pehra",
+     "start": 21.166,
+     "end": 21.492
+    },
+    {
+     "text": "doonga",
+     "start": 21.519,
+     "end": 21.899
+    },
+    {
+     "text": "ya",
+     "start": 22.139,
+     "end": 22.279
+    },
+    {
+     "text": "dhandha",
+     "start": 22.363,
+     "end": 22.728
+    },
+    {
+     "text": "karunga,",
+     "start": 22.812,
+     "end": 23.246
+    }
+   ]
+  },
+  {
+   "id": "both",
+   "show": "dono ek saath kiya toh na ghar bachega, na paisa!\"",
+   "start": 23.691,
+   "end": 26.449,
+   "words": [
+    {
+     "text": "dono",
+     "start": 23.751,
+     "end": 24.009
+    },
+    {
+     "text": "ek",
+     "start": 24.144,
+     "end": 24.374
+    },
+    {
+     "text": "saath",
+     "start": 24.334,
+     "end": 24.584
+    },
+    {
+     "text": "kiya",
+     "start": 24.589,
+     "end": 24.909
+    },
+    {
+     "text": "toh",
+     "start": 24.909,
+     "end": 25.049
+    },
+    {
+     "text": "na",
+     "start": 25.019,
+     "end": 25.159
+    },
+    {
+     "text": "ghar",
+     "start": 25.124,
+     "end": 25.369
+    },
+    {
+     "text": "bachega,",
+     "start": 25.369,
+     "end": 25.869
+    },
+    {
+     "text": "na",
+     "start": 25.949,
+     "end": 26.089
+    },
+    {
+     "text": "paisa!\"",
+     "start": 26.149,
+     "end": 26.429
+    }
+   ]
+  },
+  {
+   "id": "truth",
+   "show": "Bas wahin asli sach samajh aa gaya.",
+   "start": 26.922,
+   "end": 28.849,
+   "words": [
+    {
+     "text": "Bas",
+     "start": 26.982,
+     "end": 27.224
+    },
+    {
+     "text": "wahin",
+     "start": 27.284,
+     "end": 27.574
+    },
+    {
+     "text": "asli",
+     "start": 27.552,
+     "end": 27.916
+    },
+    {
+     "text": "sach",
+     "start": 27.894,
+     "end": 28.164
+    },
+    {
+     "text": "samajh",
+     "start": 28.149,
+     "end": 28.496
+    },
+    {
+     "text": "aa",
+     "start": 28.442,
+     "end": 28.582
+    },
+    {
+     "text": "gaya.",
+     "start": 28.529,
+     "end": 28.829
+    }
+   ]
+  },
+  {
+   "id": "mistake",
+   "show": "Yahi galti log \"money-back\" aur \"endowment\" policy lekar karte hain,",
+   "start": 29.242,
+   "end": 33.269,
+   "words": [
+    {
+     "text": "Yahi",
+     "start": 29.302,
+     "end": 29.542
+    },
+    {
+     "text": "galti",
+     "start": 29.599,
+     "end": 29.939
+    },
+    {
+     "text": "log",
+     "start": 29.924,
+     "end": 30.214
+    },
+    {
+     "text": "\"money-back\"",
+     "start": 30.309,
+     "end": 31.154
+    },
+    {
+     "text": "aur",
+     "start": 31.139,
+     "end": 31.379
+    },
+    {
+     "text": "\"endowment\"",
+     "start": 31.365,
+     "end": 31.902
+    },
+    {
+     "text": "policy",
+     "start": 31.892,
+     "end": 32.286
+    },
+    {
+     "text": "lekar",
+     "start": 32.252,
+     "end": 32.566
+    },
+    {
+     "text": "karte",
+     "start": 32.516,
+     "end": 32.842
+    },
+    {
+     "text": "hain,",
+     "start": 33.109,
+     "end": 33.249
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "show": "insurance aur investment ko mix karke!",
+   "start": 33.471,
+   "end": 35.882,
+   "words": [
+    {
+     "text": "insurance",
+     "start": 33.531,
+     "end": 34.167
+    },
+    {
+     "text": "aur",
+     "start": 34.124,
+     "end": 34.334
+    },
+    {
+     "text": "investment",
+     "start": 34.275,
+     "end": 34.783
+    },
+    {
+     "text": "ko",
+     "start": 34.769,
+     "end": 34.909
+    },
+    {
+     "text": "mix",
+     "start": 34.939,
+     "end": 35.439
+    },
+    {
+     "text": "karke!",
+     "start": 35.456,
+     "end": 35.862
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "show": "Maan lo tum har saal ₹1 lakh aisi mix policy mein bharte ho.",
+   "start": 36.247,
+   "end": 39.841,
+   "words": [
+    {
+     "text": "Maan",
+     "start": 36.307,
+     "end": 36.581
+    },
+    {
+     "text": "lo",
+     "start": 36.631,
+     "end": 36.771
+    },
+    {
+     "text": "tum",
+     "start": 36.731,
+     "end": 36.971
+    },
+    {
+     "text": "har",
+     "start": 36.916,
+     "end": 37.126
+    },
+    {
+     "text": "saal",
+     "start": 37.131,
+     "end": 37.491
+    },
+    {
+     "text": "₹1",
+     "start": 37.576,
+     "end": 37.946
+    },
+    {
+     "text": "lakh",
+     "start": 37.986,
+     "end": 38.276
+    },
+    {
+     "text": "aisi",
+     "start": 38.286,
+     "end": 38.576
+    },
+    {
+     "text": "mix",
+     "start": 38.574,
+     "end": 38.928
+    },
+    {
+     "text": "policy",
+     "start": 38.898,
+     "end": 39.264
+    },
+    {
+     "text": "mein",
+     "start": 39.251,
+     "end": 39.391
+    },
+    {
+     "text": "bharte",
+     "start": 39.356,
+     "end": 39.694
+    },
+    {
+     "text": "ho.",
+     "start": 39.681,
+     "end": 39.821
+    }
+   ]
+  },
+  {
+   "id": "cover10",
+   "show": "Life cover milta hai sirf ₹10 lakh,",
+   "start": 40.381,
+   "end": 42.176,
+   "words": [
+    {
+     "text": "Life",
+     "start": 40.441,
+     "end": 40.809
+    },
+    {
+     "text": "cover",
+     "start": 40.778,
+     "end": 41.064
+    },
+    {
+     "text": "milta",
+     "start": 41.011,
+     "end": 41.351
+    },
+    {
+     "text": "hai",
+     "start": 41.331,
+     "end": 41.471
+    },
+    {
+     "text": "sirf",
+     "start": 41.436,
+     "end": 41.688
+    },
+    {
+     "text": "₹10",
+     "start": 41.591,
+     "end": 41.831
+    },
+    {
+     "text": "lakh,",
+     "start": 41.821,
+     "end": 42.156
+    }
+   ]
+  },
+  {
+   "id": "ret36",
+   "show": "aur 20 saal baad haath aate hain kareeb ₹36 lakh!",
+   "start": 42.231,
+   "end": 45.62,
+   "words": [
+    {
+     "text": "aur",
+     "start": 42.291,
+     "end": 42.651
+    },
+    {
+     "text": "20",
+     "start": 42.721,
+     "end": 42.981
+    },
+    {
+     "text": "saal",
+     "start": 42.966,
+     "end": 43.236
+    },
+    {
+     "text": "baad",
+     "start": 43.221,
+     "end": 43.481
+    },
+    {
+     "text": "haath",
+     "start": 43.466,
+     "end": 43.728
+    },
+    {
+     "text": "aate",
+     "start": 43.711,
+     "end": 43.951
+    },
+    {
+     "text": "hain",
+     "start": 43.951,
+     "end": 44.091
+    },
+    {
+     "text": "kareeb",
+     "start": 44.101,
+     "end": 44.481
+    },
+    {
+     "text": "₹36",
+     "start": 44.527,
+     "end": 45.227
+    },
+    {
+     "text": "lakh!",
+     "start": 45.273,
+     "end": 45.6
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "show": "Ab yahi ₹1 lakh alag kar do!",
+   "start": 45.957,
+   "end": 47.306,
+   "words": [
+    {
+     "text": "Ab",
+     "start": 46.017,
+     "end": 46.257
+    },
+    {
+     "text": "yahi",
+     "start": 46.196,
+     "end": 46.476
+    },
+    {
+     "text": "₹1",
+     "start": 46.451,
+     "end": 46.681
+    },
+    {
+     "text": "lakh",
+     "start": 46.636,
+     "end": 46.841
+    },
+    {
+     "text": "alag",
+     "start": 46.766,
+     "end": 47.061
+    },
+    {
+     "text": "kar",
+     "start": 46.991,
+     "end": 47.181
+    },
+    {
+     "text": "do!",
+     "start": 47.146,
+     "end": 47.286
+    }
+   ]
+  },
+  {
+   "id": "term",
+   "show": "Sirf ₹15,000 mein poore ₹1 crore ka term insurance lo...",
+   "start": 47.783,
+   "end": 51.366,
+   "words": [
+    {
+     "text": "Sirf",
+     "start": 47.843,
+     "end": 48.166
+    },
+    {
+     "text": "₹15,000",
+     "start": 48.249,
+     "end": 49.006
+    },
+    {
+     "text": "mein",
+     "start": 49.076,
+     "end": 49.216
+    },
+    {
+     "text": "poore",
+     "start": 49.306,
+     "end": 49.606
+    },
+    {
+     "text": "₹1",
+     "start": 49.631,
+     "end": 49.941
+    },
+    {
+     "text": "crore",
+     "start": 49.926,
+     "end": 50.226
+    },
+    {
+     "text": "ka",
+     "start": 50.236,
+     "end": 50.376
+    },
+    {
+     "text": "term",
+     "start": 50.376,
+     "end": 50.769
+    },
+    {
+     "text": "insurance",
+     "start": 50.721,
+     "end": 51.222
+    },
+    {
+     "text": "lo...",
+     "start": 51.206,
+     "end": 51.346
+    }
+   ]
+  },
+  {
+   "id": "sip",
+   "show": "aur baaki ₹85,000 ki har saal SIP karo,",
+   "start": 51.809,
+   "end": 55.074,
+   "words": [
+    {
+     "text": "aur",
+     "start": 51.869,
+     "end": 52.109
+    },
+    {
+     "text": "baaki",
+     "start": 52.106,
+     "end": 52.406
+    },
+    {
+     "text": "₹85,000",
+     "start": 52.416,
+     "end": 53.173
+    },
+    {
+     "text": "ki",
+     "start": 53.176,
+     "end": 53.316
+    },
+    {
+     "text": "har",
+     "start": 53.579,
+     "end": 53.899
+    },
+    {
+     "text": "saal",
+     "start": 53.934,
+     "end": 54.244
+    },
+    {
+     "text": "SIP",
+     "start": 54.217,
+     "end": 54.749
+    },
+    {
+     "text": "karo,",
+     "start": 54.804,
+     "end": 55.054
+    }
+   ]
+  },
+  {
+   "id": "ret70",
+   "show": "toh 12% par 20 saal mein banenge kareeb ₹70 lakh!",
+   "start": 55.494,
+   "end": 59.239,
+   "words": [
+    {
+     "text": "toh",
+     "start": 55.554,
+     "end": 55.794
+    },
+    {
+     "text": "12%",
+     "start": 55.684,
+     "end": 56.477
+    },
+    {
+     "text": "par",
+     "start": 56.474,
+     "end": 56.784
+    },
+    {
+     "text": "20",
+     "start": 56.822,
+     "end": 57.139
+    },
+    {
+     "text": "saal",
+     "start": 57.149,
+     "end": 57.409
+    },
+    {
+     "text": "mein",
+     "start": 57.439,
+     "end": 57.579
+    },
+    {
+     "text": "banenge",
+     "start": 57.596,
+     "end": 57.922
+    },
+    {
+     "text": "kareeb",
+     "start": 57.889,
+     "end": 58.269
+    },
+    {
+     "text": "₹70",
+     "start": 58.302,
+     "end": 58.896
+    },
+    {
+     "text": "lakh!",
+     "start": 58.939,
+     "end": 59.219
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "show": "Matlab usi ₹1 lakh mein,",
+   "start": 60.674,
+   "end": 62.439,
+   "words": [
+    {
+     "text": "Matlab",
+     "start": 60.734,
+     "end": 61.384
+    },
+    {
+     "text": "usi",
+     "start": 61.409,
+     "end": 61.709
+    },
+    {
+     "text": "₹1",
+     "start": 61.694,
+     "end": 61.924
+    },
+    {
+     "text": "lakh",
+     "start": 61.899,
+     "end": 62.179
+    },
+    {
+     "text": "mein,",
+     "start": 62.279,
+     "end": 62.419
+    }
+   ]
+  },
+  {
+   "id": "ten",
+   "show": "10 guna zyada suraksha aur lagbhag double paisa!",
+   "start": 62.798,
+   "end": 66.096,
+   "words": [
+    {
+     "text": "10",
+     "start": 62.858,
+     "end": 63.151
+    },
+    {
+     "text": "guna",
+     "start": 63.186,
+     "end": 63.501
+    },
+    {
+     "text": "zyada",
+     "start": 63.501,
+     "end": 63.781
+    },
+    {
+     "text": "suraksha",
+     "start": 63.771,
+     "end": 64.316
+    },
+    {
+     "text": "aur",
+     "start": 64.341,
+     "end": 64.781
+    },
+    {
+     "text": "lagbhag",
+     "start": 64.841,
+     "end": 65.281
+    },
+    {
+     "text": "double",
+     "start": 65.281,
+     "end": 65.714
+    },
+    {
+     "text": "paisa!",
+     "start": 65.746,
+     "end": 66.076
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "show": "Insurance suraksha ke liye hai, aur investment kamaai ke liye,",
+   "start": 66.551,
+   "end": 70.586,
+   "words": [
+    {
+     "text": "Insurance",
+     "start": 66.611,
+     "end": 67.233
+    },
+    {
+     "text": "suraksha",
+     "start": 67.289,
+     "end": 67.9
+    },
+    {
+     "text": "ke",
+     "start": 67.921,
+     "end": 68.061
+    },
+    {
+     "text": "liye",
+     "start": 68.046,
+     "end": 68.256
+    },
+    {
+     "text": "hai,",
+     "start": 68.221,
+     "end": 68.361
+    },
+    {
+     "text": "aur",
+     "start": 68.456,
+     "end": 68.926
+    },
+    {
+     "text": "investment",
+     "start": 68.996,
+     "end": 69.586
+    },
+    {
+     "text": "kamaai",
+     "start": 69.591,
+     "end": 70.131
+    },
+    {
+     "text": "ke",
+     "start": 70.191,
+     "end": 70.331
+    },
+    {
+     "text": "liye,",
+     "start": 70.336,
+     "end": 70.566
+    }
+   ]
+  },
+  {
+   "id": "never",
+   "show": "dono ko kabhi mix mat karo.",
+   "start": 70.984,
+   "end": 72.676,
+   "words": [
+    {
+     "text": "dono",
+     "start": 71.044,
+     "end": 71.386
+    },
+    {
+     "text": "ko",
+     "start": 71.496,
+     "end": 71.636
+    },
+    {
+     "text": "kabhi",
+     "start": 71.651,
+     "end": 71.921
+    },
+    {
+     "text": "mix",
+     "start": 71.9,
+     "end": 72.253
+    },
+    {
+     "text": "mat",
+     "start": 72.201,
+     "end": 72.411
+    },
+    {
+     "text": "karo.",
+     "start": 72.376,
+     "end": 72.656
+    }
+   ]
+  },
+  {
+   "id": "guide",
+   "show": "Free term insurance checklist chahiye?",
+   "start": 73.121,
+   "end": 74.843,
+   "words": [
+    {
+     "text": "Free",
+     "start": 73.181,
+     "end": 73.421
+    },
+    {
+     "text": "term",
+     "start": 73.369,
+     "end": 73.763
+    },
+    {
+     "text": "insurance",
+     "start": 73.698,
+     "end": 74.155
+    },
+    {
+     "text": "checklist",
+     "start": 74.086,
+     "end": 74.518
+    },
+    {
+     "text": "chahiye?",
+     "start": 74.43,
+     "end": 74.823
+    }
+   ]
+  },
+  {
+   "id": "comment",
+   "show": "Comment karo \"TERM\",",
+   "start": 75.243,
+   "end": 76.563,
+   "words": [
+    {
+     "text": "Comment",
+     "start": 75.303,
+     "end": 75.586
+    },
+    {
+     "text": "karo",
+     "start": 75.636,
+     "end": 75.876
+    },
+    {
+     "text": "\"TERM\",",
+     "start": 75.946,
+     "end": 76.543
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "show": "aur abhi follow karo @niks.finance ko!",
+   "start": 76.511,
+   "end": 78.846,
+   "words": [
+    {
+     "text": "aur",
+     "start": 76.571,
+     "end": 76.801
+    },
+    {
+     "text": "abhi",
+     "start": 76.741,
+     "end": 76.951
+    },
+    {
+     "text": "follow",
+     "start": 76.921,
+     "end": 77.211
+    },
+    {
+     "text": "karo",
+     "start": 77.206,
+     "end": 77.466
+    },
+    {
+     "text": "@niks.finance",
+     "start": 77.462,
+     "end": 78.69
+    },
+    {
+     "text": "ko!",
+     "start": 78.686,
+     "end": 78.826
+    }
+   ]
+  }
+ ]
+}

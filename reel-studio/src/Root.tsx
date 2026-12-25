@@ -11,6 +11,7 @@ import { LiquidityReel, LIQ_SEC } from "./liquidity/LiquidityReel";
 import { NoCostEmiReel, EMI_SEC } from "./emi/NoCostEmiReel";
 import { EmiCover } from "./emi/EmiCover";
 import { MinDueReel, MIN_DUE_SEC } from "./cc/MinDueReel";
+import { GuardUncleReel, GUARD_UNCLE_SEC } from "./guarduncle/GuardUncleReel";
 import { BrokerTrapReel, BROKER_TRAP_SEC } from "./brokertrap/BrokerTrapReel";
 import { FlatRateReel, FLAT_RATE_SEC } from "./flatrate/FlatRateReel";
 import { BrokerTrapCover } from "./brokertrap/BrokerTrapCover";
@@ -54,6 +55,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="MsftHiHouse16x9" component={MSFT_HI_HOUSE.Reel} width={1920} height={1080} fps={30} durationInFrames={MSFT_HI_HOUSE.totalFrames} />
     </Folder>
     <Folder name="Broker-Trap">
+      <Composition id="GuardUncle9x16" component={GuardUncleReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(GUARD_UNCLE_SEC * 60)} />
       <Composition id="BrokerTrap9x16" component={BrokerTrapReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(BROKER_TRAP_SEC * 60)} />
     </Folder>
     <Folder name="Flat-Rate">

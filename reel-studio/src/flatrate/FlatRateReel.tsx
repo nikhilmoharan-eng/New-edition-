@@ -809,7 +809,7 @@ const Whisper: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ===================================================================== SCENE 8 — LENS, BOOK, FOLLOW */
-export const Book: React.FC<{ t: number; l1?: string; l2?: string; sub?: string }> = ({ t, l1 = "SMART LOAN", l2 = "GUIDE", sub = "FLAT VS REDUCING" }) => {
+export const Book: React.FC<{ t: number; l1?: string; l2?: string; sub?: string; emblem?: React.ReactNode }> = ({ t, l1 = "SMART LOAN", l2 = "GUIDE", sub = "FLAT VS REDUCING", emblem }) => {
   const W = 360;
   const H = 480;
   const D = 60;
@@ -828,10 +828,12 @@ export const Book: React.FC<{ t: number; l1?: string; l2?: string; sub?: string 
           <div style={{ position: "absolute", left: 0, right: 0, top: 42, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 18, letterSpacing: "0.2em", color: "rgba(245,247,255,0.7)" }}>@niks.finance</div>
           {/* 4-room emblem */}
           <svg width={200} height={150} viewBox="0 0 200 150" style={{ position: "absolute", left: 80, top: 82 }}>
+            {emblem ?? (<>
             <path d="M20,58 L100,10 L180,58" fill="none" stroke={C.gold} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
             {[[38, 60], [104, 60], [38, 104], [104, 104]].map(([x, y], i) => (
               <path key={i} d={`M${x},${y} h58 v38 h-58 Z`} fill={i === 3 ? C.gold : "rgba(245,185,66,0.12)"} stroke={C.gold} strokeWidth={5} strokeLinejoin="round" />
             ))}
+            </>)}
           </svg>
           <div style={{ position: "absolute", left: 0, top: 246 }}>
             <GoldText text={l1} w={360} h={66} size={66} family={BEB} id="bk1" shine={(t * 0.3) % 1} y={58} stroke={2} />

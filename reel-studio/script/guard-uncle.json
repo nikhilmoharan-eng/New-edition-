@@ -1,0 +1,31 @@
+{
+ "title": "Term Insurance vs Money-Back / Endowment (Security Guard Uncle)",
+ "lang": "hi",
+ "lines": [
+  { "id": "hook1", "say": "मुझे इंश्योरेंस का सबसे बड़ा सच एक सिक्योरिटी गार्ड अंकल ने समझाया था,", "show": "Mujhe insurance ka sabse bada sach ek security guard uncle ne samjhaya tha," },
+  { "id": "hook2", "say": "और अगले साठ सेकंड में मैं तुम्हें भी समझा दूँगा।", "show": "aur agle 60 second mein main tumhe bhi samjha doonga." },
+  { "id": "hire", "say": "सोचो, तुमने घर की सुरक्षा के लिए एक गार्ड रखा,", "show": "Socho, tumne ghar ki suraksha ke liye ek guard rakha," },
+  { "id": "ask", "say": "और बोला— \"अंकल, आप पहरा भी दो,", "show": "aur bola, \"Uncle, aap pehra bhi do," },
+  { "id": "double", "say": "और साथ में मेरा पैसा भी डबल करके दो!\"", "show": "aur saath mein mera paisa bhi double karke do!\"" },
+  { "id": "laugh", "say": "वो हँसकर बोलेंगे ना,", "show": "Woh hanskar bolenge na," },
+  { "id": "either", "say": "\"बेटा, या तो मैं ढंग से पहरा दूँगा या धंधा करूँगा—", "show": "\"Beta, ya toh main dhang se pehra doonga ya dhandha karunga," },
+  { "id": "both", "say": "दोनों एक साथ किया तो ना घर बचेगा, ना पैसा!\"", "show": "dono ek saath kiya toh na ghar bachega, na paisa!\"" },
+  { "id": "truth", "say": "बस वहीं असली सच समझ आ गया।", "show": "Bas wahin asli sach samajh aa gaya." },
+  { "id": "mistake", "say": "यही ग़लती लोग \"मनी-बैक\" और \"एंडोमेंट\" पॉलिसी लेकर करते हैं—", "show": "Yahi galti log \"money-back\" aur \"endowment\" policy lekar karte hain," },
+  { "id": "mix", "say": "इंश्योरेंस और इन्वेस्टमेंट को मिक्स करके!", "show": "insurance aur investment ko mix karke!" },
+  { "id": "pay", "say": "मान लो तुम हर साल एक लाख ऐसी मिक्स पॉलिसी में भरते हो।", "showAlign": "मान लो तुम हर साल एक लाख ऐसी मिक्स पॉलिसी में भरते हो।", "show": "Maan lo tum har saal ₹1 lakh aisi mix policy mein bharte ho." },
+  { "id": "cover10", "say": "लाइफ़ कवर मिलता है सिर्फ़ दस लाख,", "show": "Life cover milta hai sirf ₹10 lakh," },
+  { "id": "ret36", "say": "और बीस साल बाद हाथ आते हैं करीब छत्तीस लाख!", "show": "aur 20 saal baad haath aate hain kareeb ₹36 lakh!" },
+  { "id": "split", "say": "अब यही एक लाख अलग कर दो!", "show": "Ab yahi ₹1 lakh alag kar do!" },
+  { "id": "term", "say": "सिर्फ़ पंद्रह हज़ार में पूरे एक करोड़ का टर्म इंश्योरेंस लो...", "showAlign": "सिर्फ़ पंद्रह-हज़ार में पूरे एक करोड़ का टर्म इंश्योरेंस लो...", "show": "Sirf ₹15,000 mein poore ₹1 crore ka term insurance lo..." },
+  { "id": "sip", "say": "और बाकी पचासी हज़ार की हर साल एस-आई-पी करो,", "showAlign": "और बाकी पचासी-हज़ार की हर साल एस-आई-पी करो,", "show": "aur baaki ₹85,000 ki har saal SIP karo," },
+  { "id": "ret70", "say": "तो बारह परसेंट पर बीस साल में बनेंगे करीब सत्तर लाख!", "showAlign": "तो बारह-परसेंट पर बीस साल में बनेंगे करीब सत्तर लाख!", "show": "toh 12% par 20 saal mein banenge kareeb ₹70 lakh!" },
+  { "id": "same", "say": "मतलब उसी एक लाख में—", "show": "Matlab usi ₹1 lakh mein," },
+  { "id": "ten", "say": "दस गुना ज़्यादा सुरक्षा और लगभग डबल पैसा!", "show": "10 guna zyada suraksha aur lagbhag double paisa!" },
+  { "id": "rule", "say": "इंश्योरेंस सुरक्षा के लिए है, और इन्वेस्टमेंट कमाई के लिए—", "show": "Insurance suraksha ke liye hai, aur investment kamaai ke liye," },
+  { "id": "never", "say": "दोनों को कभी मिक्स मत करो।", "show": "dono ko kabhi mix mat karo." },
+  { "id": "guide", "say": "फ्री टर्म इंश्योरेंस चेकलिस्ट चाहिए?", "show": "Free term insurance checklist chahiye?" },
+  { "id": "comment", "say": "कमेंट करो \"टर्म\",", "show": "Comment karo \"TERM\"," },
+  { "id": "cta", "say": "और अभी फ़ॉलो करो निक्स डॉट फाइनेंस को!", "showAlign": "और अभी फ़ॉलो करो निक्स-डॉट-फाइनेंस को!", "show": "aur abhi follow karo @niks.finance ko!" }
+ ]
+}
