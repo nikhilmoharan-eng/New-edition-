@@ -333,10 +333,10 @@ const Bloom: React.FC<{ x: number; y: number; s: number; t: number }> = ({ x, y,
     ))}
   </g>
 );
-export const GateBack: React.FC<{ t: number }> = ({ t }) => (
+export const GateBack: React.FC<{ t: number; sun?: boolean }> = ({ t, sun = true }) => (
   <>
     <div style={{ position: "absolute", left: -120, top: 330, width: 1320, height: 1020, background: "linear-gradient(180deg, #CFE0FA 0%, #FFE9C8 46%, #FFF6E4 80%)" }} />
-    <div style={{ position: "absolute", left: 90, top: 470, width: 190, height: 190, borderRadius: 95, background: "radial-gradient(circle, #FFFBE8 26%, rgba(255,226,150,0.85) 46%, rgba(255,226,150,0) 72%)" }} />
+    {sun && <div style={{ position: "absolute", left: 90, top: 470, width: 190, height: 190, borderRadius: 95, background: "radial-gradient(circle, #FFFBE8 26%, rgba(255,226,150,0.85) 46%, rgba(255,226,150,0) 72%)" }} />}
     <svg width={1320} height={1200} viewBox="-120 330 1320 1200" style={{ position: "absolute", left: -120, top: 330 }}>
       {[[60, 440, 0.9], [560, 420, 0.8], [960, 480, 0.9]].map(([x, y, k], i) => (
         <path key={i} transform={`translate(${x + 14 * Math.sin(t * 0.12 + i) + t * 3},${y}) scale(${k})`} d="M-70,18 C-92,18 -92,-10 -66,-12 C-60,-40 -18,-46 -4,-22 C18,-38 52,-24 48,0 C74,-2 78,18 58,18 Z" fill="#fff" opacity={0.8} />

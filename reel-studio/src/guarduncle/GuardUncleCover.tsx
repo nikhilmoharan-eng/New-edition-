@@ -23,7 +23,7 @@ export const GuardUncleCover: React.FC = () => (
     {/* the gate nobody is watching */}
     <AbsoluteFill style={{ WebkitMaskImage: "linear-gradient(180deg, transparent 745px, #000 850px)", maskImage: "linear-gradient(180deg, transparent 745px, #000 850px)" }}>
       <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: "translate(-108px, 74px) scale(1.2)", filter: "blur(1.5px)" }}>
-        <GateBack t={T} />
+        <GateBack t={T} sun={false} />
         <GateFront t={T} />
       </div>
     </AbsoluteFill>
