@@ -5,6 +5,7 @@ import React from "react";
 // @ts-expect-error no type package installed
 import { renderToStaticMarkup } from "react-dom/server";
 import { brokerAct, IN1, IN2, N1, N2, nikhilIn, nikhilOut, OUT1 } from "../src/brokertrap/BrokerTrapReel";
+import { badFace, goodFace, LATE_IN, N_IN as CN_IN, nikA, nikPay, nikWait, PAY_IN, R_IN, rohAsk, rohLate, uncleA, uncleB, uncleLate, uncleOut, unclePaid } from "../src/cibil/CibilReel";
 import { G_IN, guardAct, N_IN, nikhilAct } from "../src/guarduncle/GuardUncleReel";
 import { M_IN, maliA, maliB, maliOut, nikPlant, rohDelay, rohPour } from "../src/mango/MangoReel";
 import { Person } from "../src/storykit/rig";
@@ -25,6 +26,17 @@ const runs: [string, number, number, (t: number) => React.ReactElement][] = [
   ["friend2 delays", 6.7, 14.1, (t) => <Person who="late" y={0} s={1} id="a" t={t} ph={0.6} act={bare(rohDelay)} />],
   ["friend2 pours", 13.8, 25.6, (t) => <Person who="late" y={0} s={1} id="a" t={t} ph={0.6} act={bare(rohPour)} />],
   ["mali answers", 13.8, 25.6, (t) => <Person who="mali" y={0} s={1} id="a" t={t} act={bare(maliB)} />],
+  ["kirana A", 0, 7.5, (t) => <Person who="kirana" y={0} s={1} id="a" t={t} act={bare(uncleA)} />],
+  ["kirana paid", 7.1, 14, (t) => <Person who="kirana" y={0} s={1} id="a" t={t} act={bare(unclePaid)} />],
+  ["kirana late", 7.1, 14, (t) => <Person who="kirana" y={0} s={1} id="a" t={t} act={bare(uncleLate)} />],
+  ["kirana B", 13.6, 25.9, (t) => <Person who="kirana" y={0} s={1} id="a" t={t} act={bare(uncleB)} />],
+  ["kirana outro", 57.3, 63.7, (t) => <Person who="kirana" y={0} s={1} id="a" t={t} act={bare(uncleOut)} />],
+  ["cibil nikhil A", 0, 7.5, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.3} walks={[CN_IN]} act={bare(nikA)} />],
+  ["cibil nikhil pays", 7.1, 14, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.2} walks={[PAY_IN]} act={bare(nikPay)} />],
+  ["cibil nikhil waits", 13.6, 25.9, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.3} act={bare(nikWait)} />],
+  ["cibil rohan late", 7.1, 14, (t) => <Person who="late" y={0} s={1} id="a" t={t} ph={0.6} walks={[LATE_IN]} act={bare(rohLate)} />],
+  ["cibil rohan asks", 13.6, 25.9, (t) => <Person who="late" y={0} s={1} id="a" t={t} ph={0.6} walks={[R_IN]} act={bare(rohAsk)} />],
+  ["cibil faces", 29.3, 40.5, (t) => <><Person who="nikhil" y={0} s={1} id="a" t={t} act={bare(goodFace)} /><Person who="late" y={0} s={1} id="b" t={t} act={bare(badFace)} /></>],
   ["mali outro", 56.4, 61.9, (t) => <Person who="mali" y={0} s={1} id="a" t={t} act={bare(maliOut)} />],
 ];
 const PARTS: [string, RegExp][] = [

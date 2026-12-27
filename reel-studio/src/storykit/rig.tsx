@@ -402,7 +402,7 @@ const Head: React.FC<{ who: Who; b: Body; id: string; a: Acting; hairLag: number
         {who === "kirana" && (
           <g>
             <path d="M0,-538 C5,-530 5,-520 0,-513 C-5,-520 -5,-530 0,-538 Z" fill="#D22F2F" stroke="#9E1C1C" strokeWidth={1.4} />
-            <g fill="rgba(255,255,255,0.14)" stroke="#C98A2E" strokeWidth={3}>
+            <g fill="rgba(255,255,255,0.2)" stroke="#5A3A16" strokeWidth={3.2}>
               {[-ex, ex].map((cx) => <path key={cx} d={`M${cx - 16},${gy - 6} C${cx - 16},${gy + 15} ${cx + 16},${gy + 15} ${cx + 16},${gy - 6}`} />)}
               <path d={`M${-ex + 16},${gy - 5} C-2,${gy - 10} 2,${gy - 10} ${ex - 16},${gy - 5}`} fill="none" />
             </g>

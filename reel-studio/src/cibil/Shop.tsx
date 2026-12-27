@@ -225,6 +225,7 @@ export const ShopBack: React.FC = () => (
 );
 export const TOP = 1150; // back edge of the counter top
 export const EDGE = 1244; // front edge
+export const BASE = 1396; // where the counter meets the floor
 export const Counter: React.FC<{ t: number; stock?: boolean }> = ({ t, stock = true }) => (
   <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
     <defs>
@@ -236,8 +237,13 @@ export const Counter: React.FC<{ t: number; stock?: boolean }> = ({ t, stock = t
     <path d={`M-140,${TOP + 3} H1220`} stroke="#EDBE8E" strokeWidth={4} opacity={0.8} />
     <path d={`M-140,${EDGE} H1220 V${EDGE + 26} H-140 Z`} fill="#9C5F38" />
     <path d={`M-140,${EDGE + 3} H1220`} stroke="#F0C595" strokeWidth={5} opacity={0.75} />
-    <path d={`M-140,${EDGE + 26} H1220 V1700 H-140 Z`} fill="url(#cfr)" />
-    {[-60, 170, 400, 630, 860].map((x) => <path key={x} d={`M${x + 14},${EDGE + 52} H${x + 206} V1480 H${x + 14} Z`} fill="rgba(255,205,150,0.08)" stroke="#4A2612" strokeWidth={4} />)}
+    <path d={`M-140,${BASE} H1220 V2200 H-140 Z`} fill="#D8BD92" />
+    {[1420, 1470, 1545, 1660, 1830].map((y) => <path key={y} d={`M-140,${y} H1220`} stroke="#B99A6A" strokeWidth={3} opacity={0.6} />)}
+    {[-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path key={i} d={`M${540 + i * 120},${BASE} L${540 + i * 300},2200`} stroke="#B99A6A" strokeWidth={3} opacity={0.6} />)}
+    <path d={`M-140,${BASE} H1220 V${BASE + 20} H-140 Z`} fill="rgba(60,30,8,0.3)" />
+    <path d={`M-140,${EDGE + 26} H1220 V${BASE} H-140 Z`} fill="url(#cfr)" />
+    {[-60, 170, 400, 630, 860].map((x) => <path key={x} d={`M${x + 14},${EDGE + 48} H${x + 206} V${BASE - 26} H${x + 14} Z`} fill="rgba(255,205,150,0.08)" stroke="#4A2612" strokeWidth={4} />)}
+    <path d={`M-140,${BASE - 14} H1220 V${BASE} H-140 Z`} fill="#46240F" />
     <path d={`M-140,${EDGE + 26} H1220 V${EDGE + 48} H-140 Z`} fill="rgba(30,12,4,0.28)" />
     {stock && (
       <g>
