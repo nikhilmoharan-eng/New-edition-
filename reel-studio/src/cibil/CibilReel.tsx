@@ -495,7 +495,7 @@ const Gauge: React.FC<{ id: string; r: number; w: number; v: number; dim?: numbe
       })}
       {labels > 0 && [300, 500, 700, 900].map((x) => {
         const [lx, ly] = at(x, 1 + (W / 2 + 34) / r);
-        return <text key={x} x={x === 300 || x === 900 ? at(x, 1)[0] : lx} y={x === 300 || x === 900 ? 46 : ly + 8} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: labels }} fill={C.white}>{x}</text>;
+        return <text key={x} x={x === 300 || x === 900 ? at(x, 1)[0] : lx} y={x === 300 || x === 900 ? 74 : ly + 8} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: labels }} fill={C.white}>{x}</text>;
       })}
       {/* a bead rides the arc, so nothing ever touches the number */}
       <g transform={`rotate(${180 * u}) translate(${-r},0)`} opacity={1 - 0.6 * dim}>
@@ -505,6 +505,13 @@ const Gauge: React.FC<{ id: string; r: number; w: number; v: number; dim?: numbe
     </g>
   );
 };
+/** three digits in fixed slots (no jitter while it rolls); plus 0→1 brings the "+" in and re-centres the group */
+const ScoreNum: React.FC<{ v: number; size: number; y: number; fill: string; plus?: number }> = ({ v, size, y, fill, plus = 0 }) => (
+  <g transform={`translate(${-0.17 * size * plus},0)`} style={{ fontFamily: BEB, fontSize: size }} fill={fill}>
+    {String(Math.round(v)).split("").map((d, i) => <text key={i} x={(i - 1) * size * 0.4} y={y} textAnchor="middle">{d}</text>)}
+    {plus > 0 && <text x={size * 0.785} y={y} textAnchor="middle" opacity={plus}>+</text>}
+  </g>
+);
 const Digits: React.FC<{ s: string; size: number }> = ({ s, size }) => <>{s.split("").map((c, i) => <span key={i} style={{ display: "inline-block", width: c === "." || c === "," ? size * 0.2 : size * 0.4, textAlign: "center" }}>{c}</span>)}</>;
 const Backdrop: React.FC<{ t: number; beams: number }> = ({ t, beams }) => (
   <>
@@ -539,8 +546,8 @@ const BankCard: React.FC<{ t: number }> = ({ t }) => {
         <g transform={`translate(440,540)`}>
           <ellipse cx={0} cy={-90} rx={300 + 40 * hit} ry={200} fill={C.emerald} opacity={0.13 * hit} style={{ filter: "blur(40px)" }} />
           <g transform="translate(-41,146) scale(0.7)"><Khata id="kb" open={0} swing={7 * Math.sin(t * 2.2)} /></g>
-          <Gauge id="big" r={300} w={56} v={v} labels={32} glow={hit} />
-          <text y={-66} textAnchor="middle" style={{ fontFamily: BEB, fontSize: 184 * (1 + 0.07 * bump(t, K.score + 0.08, 0.35)) }} fill={C.white}>{Math.round(v)}{v >= 779.5 ? "+" : ""}</text>
+          <Gauge id="big" r={300} w={56} v={v} labels={30} glow={hit} />
+          <ScoreNum v={v} size={184 * (1 + 0.07 * bump(t, K.score + 0.08, 0.35))} y={-66} fill={C.white} plus={p(t, K.score - 0.1, 0.25, INOUT)} />
           <text y={-8} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 36, letterSpacing: "0.03em" }} fill={mixC([169, 180, 204, 1], [45, 212, 191, 1], hit)}>{hit > 0.3 ? "EXCELLENT" : "OUT OF 900"}</text>
         </g>
       </svg>
@@ -617,17 +624,17 @@ const LoanCard: React.FC<{ t: number; i: 0 | 1 }> = ({ t, i }) => {
   const col = ok ? C.emerald : C.coral;
   const rgb: [number, number, number, number] = ok ? [45, 212, 191, 1] : [248, 113, 113, 1];
   const on = (ok ? K.good : K.bad) - 0.12;
-  const u = sp(t, K.loan - 0.02 + i * 0.14, { damping: 16, stiffness: 140 });
+  const u = sp(t, K.loan - 0.2 + i * 0.1, { damping: 16, stiffness: 140 });
   const lit = p(t, on, 0.4, INOUT);
   const v = lerp(300, ok ? 780 : 650, p(t, on + 0.05, ok ? 1.0 : 1.1, Easing.bezier(0.4, 0, 0.3, 1)));
   const swap = p(t, on + 0.1, 0.5, INOUT);
   const rAt = ok ? K.r85 : K.r95;
   const rate = sp(t, rAt - 0.04, { damping: 13, stiffness: 190 });
-  const e = sp(t, rAt + (ok ? K.byaaj - K.r85 + 0.1 : 0.34), { damping: 15, stiffness: 160 });
-  const b = p(t, rAt + (ok ? K.byaaj - K.r85 + 0.4 : 0.62), 0.7, INOUT);
+  const e = sp(t, rAt + (ok ? K.byaaj - K.r85 + 0.1 : 0.2), { damping: 15, stiffness: 160 });
+  const b = p(t, rAt + (ok ? K.byaaj - K.r85 + 0.4 : 0.3), ok ? 0.7 : 0.55, INOUT);
   const total = interest(ok ? 8.5 : 9.5) / 1e5;
   const hit = bump(t, rAt, 0.35);
-  const house = sp(t, K.loan + 0.3 + i * 0.16, { damping: 12, stiffness: 130 });
+  const house = sp(t, K.loan + 0.08 + i * 0.14, { damping: 12, stiffness: 130 });
   return (
     <div style={{ position: "absolute", left: i ? 550 : 50, top: 526, width: CW, height: CH, ...DARKCARD, borderRadius: 36, border: `3px solid ${mixC([255, 255, 255, 0.2], rgb, lit)}`, boxShadow: `0 24px 60px rgba(0,0,0,0.5), 0 0 ${26 * lit + 40 * hit}px ${col}55`, opacity: Math.min(1, u * 1.5), transform: `translateY(${(1 - u) * 80}px) scale(${1 + 0.02 * hit})` }}>
       <Sheen t={t + i * 1.4} />
@@ -637,7 +644,7 @@ const LoanCard: React.FC<{ t: number; i: 0 | 1 }> = ({ t, i }) => {
       <svg width={CW} height={CH} style={{ position: "absolute", left: -3, top: -3, overflow: "visible" }}>
         <g transform="translate(240,372)">
           <Gauge id={`sm${i}`} r={164} w={36} v={v} dim={1 - lit} />
-          <text y={-26} textAnchor="middle" style={{ fontFamily: BEB, fontSize: 104 }} fill={lit > 0.5 ? C.white : "#8592B0"}>{lit > 0.02 ? `${Math.round(v)}${ok && v >= 779.5 ? "+" : ""}` : "???"}</text>
+          {lit > 0.02 ? <ScoreNum v={v} size={104} y={-26} fill={lit > 0.5 ? C.white : "#8592B0"} plus={ok ? p(t, on + 0.85, 0.25, INOUT) : 0} /> : <text y={-26} textAnchor="middle" style={{ fontFamily: BEB, fontSize: 104 }} fill="#8592B0">???</text>}
           <text y={10} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 24 }} fill={lit > 0.5 ? col : "#8592B0"}>{ok || lit < 0.5 ? "CIBIL SCORE" : "LOW SCORE"}</text>
         </g>
         {swap < 0.5 && (
@@ -650,7 +657,7 @@ const LoanCard: React.FC<{ t: number; i: 0 | 1 }> = ({ t, i }) => {
       {swap > 0.5 && (
         <div style={{ position: "absolute", inset: 0, opacity: clean(2 * swap - 1) }}>
           <div style={{ position: "absolute", left: 24, right: 24, top: 410, height: 158, borderRadius: 28, boxSizing: "border-box", background: mixC([255, 255, 255, 0.05], [rgb[0], rgb[1], rgb[2], 0.16], clean(rate)), border: `3px ${rate > 0.02 ? "solid" : "dashed"} ${rate > 0.02 ? col : "rgba(255,255,255,0.3)"}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
-            <span style={{ fontFamily: BEB, fontSize: 138, lineHeight: "150px", color: rate > 0.02 ? col : "#8592B0", transform: `scale(${rate > 0.02 ? 1.35 - 0.35 * rate : 1})`, textShadow: rate > 0.02 ? `0 0 30px ${col}77` : undefined }}>{rate > 0.02 ? (ok ? "8.5%" : "9.5%") : "?%"}</span>
+            <span style={{ fontFamily: BEB, fontSize: 138, lineHeight: "150px", color: rate > 0.02 ? col : "#8592B0", transform: `scale(${rate > 0.02 ? 1.16 - 0.16 * rate : 1})`, transformOrigin: "100% 50%", textShadow: rate > 0.02 ? `0 0 30px ${col}77` : undefined }}>{rate > 0.02 ? (ok ? "8.5%" : "9.5%") : "?%"}</span>
             <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 27, lineHeight: 1.2, color: C.white, textAlign: "left" }}>INTEREST<br />A YEAR</span>
           </div>
           <div style={{ position: "absolute", left: 30, right: 30, top: 590, height: 66, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -679,7 +686,7 @@ const Strip: React.FC<{ t: number }> = ({ t }) => (
       return (
         <div key={a} style={{ flex: i ? 0.8 : 1, height: 74, borderRadius: 24, background: "rgba(255,255,255,0.07)", border: `2px solid ${mixC([255, 255, 255, 0.16], [245, 185, 66, 0.8], u)}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", gap: 16, whiteSpace: "nowrap", opacity: p(t, K.loan - 0.1 + i * 0.08, 0.3) }}>
           <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 24, color: C.sub }}>{a}</span>
-          <span style={{ fontFamily: BEB, fontSize: 52, color: C.gold, opacity: clean(u * 1.5), transform: `scale(${1.3 - 0.3 * Math.min(1, u)})`, display: "inline-block" }}>{b}</span>
+          <span style={{ fontFamily: BEB, fontSize: 52, color: C.gold, opacity: clean(u * 1.5), transform: `scale(${1.3 - 0.3 * Math.min(1, u)})`, transformOrigin: "0 50%", display: "inline-block" }}>{b}</span>
         </div>
       );
     })}
@@ -699,7 +706,7 @@ const Penalty: React.FC<{ t: number; gone: number }> = ({ t, gone }) => {
   const jolt = 6 * Math.sin((t - K.l8) * 48) * bump(t, K.l8 + 0.02, 0.32);
   const shake = 3.5 * Math.sin(t * 44) * hold(t, K.l8 + 0.05, K.l8 + 0.5, 0.15);
   const row = (i: number, at: number, top: number, sign: string, a: string, b: string, val: string, col: string) => {
-    const q = sp(t, K.one + 0.02 + i * 0.14, { damping: 15, stiffness: 150 });
+    const q = sp(t, K.one - 0.06 + i * 0.1, { damping: 15, stiffness: 150 });
     const v = sp(t, at, { damping: 13, stiffness: 170 });
     return (
       <div style={{ position: "absolute", left: 40, right: 40, top, height: 156, borderRadius: 30, background: "rgba(255,255,255,0.06)", border: `3px solid ${v > 0.05 ? `${col}aa` : "rgba(255,255,255,0.16)"}`, boxSizing: "border-box", opacity: Math.min(1, q * 1.5), transform: `translateY(${(1 - q) * 44}px)` }}>
@@ -718,7 +725,7 @@ const Penalty: React.FC<{ t: number; gone: number }> = ({ t, gone }) => {
           {row(0, K.p1 + 0.05, 164, "", "LOW SCORE", "9.5% for 20 years", "₹61.86", C.coral)}
           {row(1, K.fark, 340, "−", "GOOD SCORE", "8.5% for 20 years", "₹54.14", C.emerald)}
           <div style={{ position: "absolute", left: 60, right: 60, top: 520, height: 6, borderRadius: 3, background: "rgba(255,255,255,0.55)", transform: `scaleX(${p(t, K.fark + 0.3, 0.45, INOUT)})`, transformOrigin: "0 50%" }} />
-          <div style={{ position: "absolute", left: 40, right: 40, top: 552, height: 276, borderRadius: 34, border: "4px dashed rgba(248,113,113,0.6)", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BEB, fontSize: 84, color: C.coral, opacity: sp(t, K.one + 0.22) * (1 - clean(slam * 2)), transform: `scale(${1 + 0.012 * Math.sin(t * 6)})` }}>HOW MUCH EXTRA?</div>
+          <div style={{ position: "absolute", left: 40, right: 40, top: 552, height: 276, borderRadius: 34, border: "4px dashed rgba(248,113,113,0.6)", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BEB, fontSize: 84, color: C.coral, opacity: sp(t, K.one + 0.12) * (1 - clean(slam * 2)), transform: `scale(${1 + 0.012 * Math.sin(t * 6)})` }}>HOW MUCH EXTRA?</div>
           <div style={{ position: "absolute", left: 40, right: 40, top: 552, height: 276, borderRadius: 34, background: "linear-gradient(150deg, #F05252, #B91C1C)", border: "4px solid #FFD0D0", boxSizing: "border-box", textAlign: "center", color: "#fff", opacity: clean(slam * 2), transform: `scale(${1.3 - 0.3 * slam})`, boxShadow: "0 0 70px rgba(239,68,68,0.6)" }}>
             <div style={{ marginTop: 18, fontFamily: BEB, fontSize: 184, lineHeight: "168px", whiteSpace: "nowrap" }}>~₹8 LAKH</div>
             <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 37, opacity: p(t, K.l8 + 0.32, 0.3), whiteSpace: "nowrap" }}>₹7.72 LAKH MORE IN INTEREST</div>
@@ -753,11 +760,11 @@ const Bundle: React.FC = () => (
   </g>
 );
 const Habits: React.FC<{ t: number; gone: number }> = ({ t, gone }) => {
-  const at1 = K.late - 0.12;
+  const at1 = K.late - 0.19;
   if (t < at1 || gone >= 1) return null;
   const u1 = sp(t, at1, { damping: 16, stiffness: 140 });
-  const u2 = sp(t, at1 + 0.16, { damping: 16, stiffness: 140 });
-  const u3 = sp(t, at1 + 0.32, { damping: 16, stiffness: 140 });
+  const u2 = sp(t, at1 + 0.1, { damping: 16, stiffness: 140 });
+  const u3 = sp(t, at1 + 0.2, { damping: 16, stiffness: 140 });
   const x1 = sp(t, K.lateW + 0.06, { damping: 14, stiffness: 210 });
   const use = lerp(12, 85, p(t, K.zyada - 0.1, K.use + 0.55 - K.zyada, Easing.bezier(0.4, 0, 0.35, 1)));
   const over = p(use, 30, 6, (x) => x);
@@ -787,7 +794,7 @@ const Habits: React.FC<{ t: number; gone: number }> = ({ t, gone }) => {
             </g>
           </svg>
           <div style={{ position: "absolute", left: 238, top: 34, fontFamily: BEB, fontSize: 86, lineHeight: "88px", color: C.white, whiteSpace: "nowrap" }}>EVEN 1 LATE BILL</div>
-          <div style={{ position: "absolute", left: 238, top: 136, fontFamily: SANS, fontWeight: 800, fontSize: 34, color: C.sub, opacity: 1 - clean(x1 * 3) }}>missed by a few days</div>
+          <div style={{ position: "absolute", left: 238, top: 136, fontFamily: SANS, fontWeight: 800, fontSize: 34, color: C.sub, opacity: 1 - p(t, K.lateW - 0.12, 0.18, INOUT) }}>missed by a few days</div>
           {verdict(x1, "SCORE FALLS")}
         </>
       ))}
@@ -803,7 +810,7 @@ const Habits: React.FC<{ t: number; gone: number }> = ({ t, gone }) => {
             </g>
           </svg>
           <div style={{ position: "absolute", left: 238, top: 32, fontFamily: BEB, fontSize: 86, lineHeight: "88px", color: C.white, whiteSpace: "nowrap", opacity: 0.6 + 0.4 * lit }}>TOO MUCH CARD USE</div>
-          <div style={{ position: "absolute", left: 238, top: 134, fontFamily: SANS, fontWeight: 800, fontSize: 34, color: C.sub, opacity: 1 - clean(x2 * 3) }}>spending close to the limit</div>
+          <div style={{ position: "absolute", left: 238, top: 134, fontFamily: SANS, fontWeight: 800, fontSize: 34, color: C.sub, opacity: 1 - p(t, K.use + 0.24, 0.18, INOUT) }}>spending close to the limit</div>
           {verdict(x2, "SCORE FALLS")}
           <div style={{ position: "absolute", left: 44, right: 170, top: 232, height: 34, borderRadius: 17, background: "rgba(255,255,255,0.12)" }}>
             <div style={{ width: `${use}%`, height: "100%", borderRadius: 17, background: mixC([45, 212, 191, 1], [239, 68, 68, 1], over), boxShadow: `0 0 18px ${mixC([45, 212, 191, 0.6], [239, 68, 68, 0.8], over)}` }} />
@@ -846,10 +853,10 @@ const Habits: React.FC<{ t: number; gone: number }> = ({ t, gone }) => {
 
 /* ===================================================================== SCENE 7 — TWO GOLDEN RULES */
 const Whisper: React.FC<{ t: number }> = ({ t }) => {
-  const u = p(t, K.rule1 - 0.2, 0.4, INOUT);
+  const u = p(t, K.rule1 - 0.28, 0.35, INOUT);
   if (u <= 0) return null;
   const mv = p(t, K.rule2 - 0.2, 0.7, INOUT);
-  const g = sp(t, K.rule1 - 0.08, { damping: 15, stiffness: 120 });
+  const g = sp(t, K.rule1 - 0.26, { damping: 16, stiffness: 130 });
   const m = sp(t, K.rule2 + 0.02, { damping: 15, stiffness: 120 });
   const l1 = p(t, K.rule1 + 0.05, 0.5);
   const l2 = p(t, K.rule2 + 0.05, 0.5);
@@ -863,7 +870,7 @@ const Whisper: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: "absolute", inset: 0, transform: `translateY(34px) scale(${0.97 + 0.05 * p(t, K.rule1, WIPE - K.rule1, INOUT)})`, transformOrigin: "540px 900px" }}>
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFF1C1" /><stop offset="0.45" stopColor={C.gold} /><stop offset="1" stopColor="#A9741A" /></linearGradient></defs>
-          <g transform={`translate(${cx},${650 + 6 * Math.sin(t * 1.2)}) scale(${lerp(1.18, 1, mv) * g})`} style={{ filter: "drop-shadow(0 0 22px rgba(245,185,66,0.4))" }}>
+          <g transform={`translate(${cx},${650 + 6 * Math.sin(t * 1.2)}) scale(${lerp(1.18, 1, mv) * (0.7 + 0.3 * g)})`} opacity={clean(g * 1.4)} style={{ filter: "drop-shadow(0 0 22px rgba(245,185,66,0.4))" }}>
             <path d="M-128,-112 H128 C140,-112 148,-104 148,-92 V128 C148,140 140,148 128,148 H-128 C-140,148 -148,140 -148,128 V-92 C-148,-104 -140,-112 -128,-112 Z" fill="#121B3C" stroke="url(#gd)" strokeWidth={10} />
             <path d="M-128,-112 H128 C140,-112 148,-104 148,-92 V-52 H-148 V-92 C-148,-104 -140,-112 -128,-112 Z" fill="url(#gd)" />
             {[-74, 74].map((x) => <path key={x} d={`M${x},-138 V-92`} stroke="#FFF1C1" strokeWidth={16} strokeLinecap="round" />)}
@@ -900,8 +907,8 @@ const Whisper: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 const SceneLoan: React.FC<{ t: number }> = ({ t }) => {
-  const r = p(t, K.one - 0.25, 0.45, INOUT);
-  const next = p(t, K.late - 0.3, 0.4, INOUT);
+  const r = p(t, K.one - 0.18, 0.4, INOUT);
+  const next = p(t, K.late - 0.38, 0.32, INOUT);
   const gone = p(t, K.rule1 - 0.3, 0.45, INOUT);
   return (
     <AbsoluteFill>
@@ -925,7 +932,7 @@ const SceneLoan: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ===================================================================== SCENE 8 — LOOK CLOSER, CHECK TODAY, FOLLOW */
-const BAN = { x: 80, y: 812, w: 920, h: 290 };
+const BAN = { x: 80, y: 896, w: 920, h: 290 };
 const R = 184;
 export const uncleOut = (t: number): Acting => {
   const on = p(t, CTA - 0.05, 0.35, INOUT);
@@ -978,7 +985,7 @@ const SceneOutro: React.FC<{ t: number }> = ({ t }) => {
             </svg>
           )}
           <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-            <g transform="translate(540,682)">
+            <g transform="translate(540,766)">
               <Gauge id="og" r={190} w={40} v={lerp(lerp(780, 610, p(t, WIPE + 0.62, 0.8, INOUT)), 780, p(t, TURN + 0.12, 0.55, INOUT))} light />
               <text y={-20} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 34 }} fill={C.ink}>YOUR</text>
               <text y={20} textAnchor="middle" style={{ fontFamily: SANS, fontWeight: 800, fontSize: 34 }} fill={C.ink}>SCORE</text>
@@ -1025,7 +1032,7 @@ const SceneOutro: React.FC<{ t: number }> = ({ t }) => {
                   <path d={shield} fill="url(#sg)" stroke="#FFF3CF" strokeWidth={4} />
                   <path d={shield} transform="scale(0.86)" fill="url(#sh)" stroke="#8A5C10" strokeWidth={4} />
                   <text y={-58} textAnchor="middle" style={{ fontFamily: BEB, fontSize: 70, letterSpacing: "0.05em" }} fill="#fff">CIBIL</text>
-                  <path d="M-52,24 L-14,62 L58,-26" fill="none" stroke="#FFF1C1" strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p(t, CTA + 0.7, 0.5, INOUT)} />
+                  <path d="M-52,24 L-14,62 L58,-26" fill="none" stroke="#FFF1C1" strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p(t, CTA + 0.7, 0.5, INOUT)} opacity={p(t, CTA + 0.72, 0.06)} />
                   <g clipPath="url(#shc)"><path d={`M${-260 + ((t * 210) % 640)},-180 l60,0 l-90,360 l-60,0 Z`} fill="#fff" opacity={0.3} /></g>
                 </g>
               </g>
@@ -1110,8 +1117,8 @@ const SFX: Sfx[] = [
   ...ticks(SWEEP, K.score - SWEEP, 10, 0.2),
   [K.score + 0.08, "powerup", 0.4],
   [K.loan - 0.15, "whoosh", 0.3],
-  [K.loan + 0.32, "pop", 0.24],
-  [K.loan + 0.48, "pop", 0.24],
+  [K.loan + 0.1, "pop", 0.24],
+  [K.loan + 0.24, "pop", 0.24],
   [K.l50 - 0.05, "coin", 0.36],
   [K.y20 - 0.05, "tick", 0.42],
   [K.good - 0.1, "whoosh", 0.24],
@@ -1122,14 +1129,14 @@ const SFX: Sfx[] = [
   [K.bad - 0.1, "whoosh", 0.24],
   [K.kam + 0.45, "lowhit", 0.28],
   [K.r95, "stamp", 0.42],
-  [K.r95 + 0.36, "pop", 0.22],
-  [K.r95 + 0.62, "counter", 0.18, 0.7],
+  [K.r95 + 0.22, "pop", 0.22],
+  [K.r95 + 0.32, "counter", 0.18, 0.6],
   [K.one - 0.15, "whoosh2", 0.32],
   [K.p1 + 0.07, "pop", 0.28],
   [K.fark + 0.02, "pop", 0.28],
   [K.l8 - 0.02, "impact", 0.6],
   [K.l8 + 0.04, "buzz", 0.16],
-  [K.late - 0.12, "whoosh", 0.3],
+  [K.late - 0.22, "whoosh", 0.3],
   [K.lateW + 0.08, "stamp", 0.42],
   [K.zyada, "riser", 0.2],
   [K.use + 0.44, "stamp", 0.42],
