@@ -1,0 +1,32 @@
+{
+ "title": "CIBIL Score & Home Loan Interest Trap (Kirana Uncle's Red Diary)",
+ "lang": "hi",
+ "lines": [
+  {"id": "hook", "say": "मुझे सिबिल स्कोर का असली मतलब एक किराना दुकान वाले अंकल ने समझाया था,", "show": "Mujhe CIBIL score ka asli matlab ek kirana dukaan waale Uncle ne samjhaya tha,"},
+  {"id": "hook2", "say": "और अगले साठ सेकंड में तुम भी समझ जाओगे।", "show": "aur agle 60 second mein tum bhi samajh jaoge."},
+  {"id": "two", "say": "दो दोस्त अंकल से उधार लेते थे।", "show": "Do dost Uncle se udhaar lete the."},
+  {"id": "first", "say": "पहला हर महीने टाइम पर चुकाता,", "show": "Pehla har mahine time par chukata,"},
+  {"id": "second", "say": "दूसरा हमेशा टालता रहता!", "show": "doosra hamesha taalta rehta!"},
+  {"id": "big", "say": "एक दिन दूसरे को बड़ा उधार चाहिए था,", "show": "Ek din doosre ko bada udhaar chahiye tha,"},
+  {"id": "no", "say": "तो अंकल ने मना कर दिया।", "show": "toh Uncle ne mana kar diya."},
+  {"id": "protest", "say": "वो बोला, \"अंकल, इसे तो तुरंत दे दिया!\"", "show": "Woh bola, \"Uncle, ise toh turant de diya!\""},
+  {"id": "laugh", "say": "अंकल हँसे और बोले,", "show": "Uncle hanse aur bole,"},
+  {"id": "trust", "say": "\"बेटा, भरोसा पैसे से नहीं—", "show": "\"Beta, bharosa paise se nahi—"},
+  {"id": "ontime", "say": "टाइम पर लौटाने से बनता है!\"", "show": "time par lautane se banta hai!\""},
+  {"id": "bank", "say": "बैंक की दुनिया में यही उधार की लाल डायरी तुम्हारा सिबिल स्कोर है।", "show": "Bank ki duniya mein yahi udhaar ki laal diary tumhara CIBIL score hai."},
+  {"id": "loan", "say": "मान लो तुम पचास लाख का होम लोन लेते हो,", "show": "Maan lo tum ₹50 lakh ka home loan lete ho,", "showAlign": "मान लो तुम पचास लाख का होम लोन लेते हो,"},
+  {"id": "years", "say": "बीस साल के लिए।", "show": "20 saal ke liye."},
+  {"id": "good", "say": "सात सौ अस्सी प्लस स्कोर पर बैंक साढ़े आठ परसेंट ब्याज देगा—", "show": "780+ score par bank 8.5% byaaj dega—", "showAlign": "सातसौअस्सीप्लस स्कोर पर बैंक साढ़ेआठपरसेंट ब्याज देगा—"},
+  {"id": "bad", "say": "लेकिन कम स्कोर पर सीधा साढ़े नौ परसेंट!", "show": "lekin kam score par seedha 9.5%!", "showAlign": "लेकिन कम स्कोर पर सीधा साढ़ेनौपरसेंट!"},
+  {"id": "one", "say": "सिर्फ़ एक परसेंट के फ़र्क से तुम्हें लगभग", "show": "Sirf 1% ke fark se tumhe lagbhag", "showAlign": "सिर्फ़ एकपरसेंट के फ़र्क से तुम्हें लगभग"},
+  {"id": "eight", "say": "आठ लाख रुपये एक्स्ट्रा ब्याज देना पड़ेगा!", "show": "₹8 lakh extra byaaj dena padega!", "showAlign": "आठ लाखरुपये एक्स्ट्रा ब्याज देना पड़ेगा!"},
+  {"id": "latebill", "say": "मतलब एक लेट बिल", "show": "Matlab ek late bill"},
+  {"id": "card", "say": "या ज़्यादा कार्ड यूज़ करने की आदत,", "show": "ya zyada card use karne ki aadat,"},
+  {"id": "burn", "say": "तुम्हारे लाखों रुपये जला देती है।", "show": "tumhare laakhon rupaye jala deti hai."},
+  {"id": "rule1", "say": "बिल हमेशा टाइम पर भरो", "show": "Bill hamesha time par bharo"},
+  {"id": "rule2", "say": "और कार्ड लिमिट तीस परसेंट के अंदर रखो।", "show": "aur card limit 30% ke andar rakho.", "showAlign": "और कार्ड लिमिट तीसपरसेंट के अंदर रखो।"},
+  {"id": "check", "say": "आज ही अपना सिबिल स्कोर चेक करो—", "show": "Aaj hi apna CIBIL score check karo—"},
+  {"id": "more", "say": "और ऐसे ही स्मार्ट फाइनेंस सच जानने के लिए", "show": "aur aise hi smart finance sach jaanne ke liye"},
+  {"id": "follow", "say": "अभी फ़ॉलो करो निक्स डॉट फाइनेंस को!", "show": "abhi follow karo @niks.finance ko!", "showAlign": "अभी फ़ॉलो करो निक्सडॉटफाइनेंस को!"}
+ ]
+}

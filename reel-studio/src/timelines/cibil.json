@@ -1,0 +1,1114 @@
+{
+ "title": "CIBIL Score & Home Loan Interest Trap (Kirana Uncle's Red Diary)",
+ "duration": 62.045,
+ "lines": [
+  {
+   "id": "hook",
+   "show": "Mujhe CIBIL score ka asli matlab ek kirana dukaan waale Uncle ne samjhaya tha,",
+   "start": 0.0,
+   "end": 4.33,
+   "words": [
+    {
+     "text": "Mujhe",
+     "start": 0.03,
+     "end": 0.35
+    },
+    {
+     "text": "CIBIL",
+     "start": 0.36,
+     "end": 0.74
+    },
+    {
+     "text": "score",
+     "start": 0.72,
+     "end": 1.1
+    },
+    {
+     "text": "ka",
+     "start": 1.11,
+     "end": 1.25
+    },
+    {
+     "text": "asli",
+     "start": 1.26,
+     "end": 1.64
+    },
+    {
+     "text": "matlab",
+     "start": 1.61,
+     "end": 2.05
+    },
+    {
+     "text": "ek",
+     "start": 2.085,
+     "end": 2.475
+    },
+    {
+     "text": "kirana",
+     "start": 2.52,
+     "end": 2.9
+    },
+    {
+     "text": "dukaan",
+     "start": 2.873,
+     "end": 3.227
+    },
+    {
+     "text": "waale",
+     "start": 3.185,
+     "end": 3.415
+    },
+    {
+     "text": "Uncle",
+     "start": 3.365,
+     "end": 3.685
+    },
+    {
+     "text": "ne",
+     "start": 3.635,
+     "end": 3.775
+    },
+    {
+     "text": "samjhaya",
+     "start": 3.73,
+     "end": 4.17
+    },
+    {
+     "text": "tha,",
+     "start": 4.17,
+     "end": 4.31
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "show": "aur agle 60 second mein tum bhi samajh jaoge.",
+   "start": 4.555,
+   "end": 7.097,
+   "words": [
+    {
+     "text": "aur",
+     "start": 4.615,
+     "end": 4.855
+    },
+    {
+     "text": "agle",
+     "start": 4.79,
+     "end": 5.05
+    },
+    {
+     "text": "60",
+     "start": 5.015,
+     "end": 5.289
+    },
+    {
+     "text": "second",
+     "start": 5.282,
+     "end": 5.678
+    },
+    {
+     "text": "mein",
+     "start": 5.82,
+     "end": 5.96
+    },
+    {
+     "text": "tum",
+     "start": 6.105,
+     "end": 6.335
+    },
+    {
+     "text": "bhi",
+     "start": 6.3,
+     "end": 6.44
+    },
+    {
+     "text": "samajh",
+     "start": 6.403,
+     "end": 6.727
+    },
+    {
+     "text": "jaoge.",
+     "start": 6.683,
+     "end": 7.077
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "show": "Do dost Uncle se udhaar lete the.",
+   "start": 7.302,
+   "end": 9.15,
+   "words": [
+    {
+     "text": "Do",
+     "start": 7.362,
+     "end": 7.602
+    },
+    {
+     "text": "dost",
+     "start": 7.683,
+     "end": 8.077
+    },
+    {
+     "text": "Uncle",
+     "start": 8.047,
+     "end": 8.373
+    },
+    {
+     "text": "se",
+     "start": 8.34,
+     "end": 8.48
+    },
+    {
+     "text": "udhaar",
+     "start": 8.44,
+     "end": 8.74
+    },
+    {
+     "text": "lete",
+     "start": 8.705,
+     "end": 8.975
+    },
+    {
+     "text": "the.",
+     "start": 8.99,
+     "end": 9.13
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "show": "Pehla har mahine time par chukata,",
+   "start": 9.407,
+   "end": 11.312,
+   "words": [
+    {
+     "text": "Pehla",
+     "start": 9.466,
+     "end": 9.849
+    },
+    {
+     "text": "har",
+     "start": 9.859,
+     "end": 10.139
+    },
+    {
+     "text": "mahine",
+     "start": 10.119,
+     "end": 10.459
+    },
+    {
+     "text": "time",
+     "start": 10.413,
+     "end": 10.742
+    },
+    {
+     "text": "par",
+     "start": 10.679,
+     "end": 10.879
+    },
+    {
+     "text": "chukata,",
+     "start": 10.845,
+     "end": 11.292
+    }
+   ]
+  },
+  {
+   "id": "second",
+   "show": "doosra hamesha taalta rehta!",
+   "start": 11.415,
+   "end": 13.502,
+   "words": [
+    {
+     "text": "doosra",
+     "start": 11.475,
+     "end": 12.105
+    },
+    {
+     "text": "hamesha",
+     "start": 12.162,
+     "end": 12.755
+    },
+    {
+     "text": "taalta",
+     "start": 12.767,
+     "end": 13.185
+    },
+    {
+     "text": "rehta!",
+     "start": 13.155,
+     "end": 13.482
+    }
+   ]
+  },
+  {
+   "id": "big",
+   "show": "Ek din doosre ko bada udhaar chahiye tha,",
+   "start": 13.764,
+   "end": 15.829,
+   "words": [
+    {
+     "text": "Ek",
+     "start": 13.824,
+     "end": 14.074
+    },
+    {
+     "text": "din",
+     "start": 14.034,
+     "end": 14.264
+    },
+    {
+     "text": "doosre",
+     "start": 14.236,
+     "end": 14.609
+    },
+    {
+     "text": "ko",
+     "start": 14.619,
+     "end": 14.759
+    },
+    {
+     "text": "bada",
+     "start": 14.779,
+     "end": 15.059
+    },
+    {
+     "text": "udhaar",
+     "start": 15.029,
+     "end": 15.329
+    },
+    {
+     "text": "chahiye",
+     "start": 15.285,
+     "end": 15.652
+    },
+    {
+     "text": "tha,",
+     "start": 15.669,
+     "end": 15.809
+    }
+   ]
+  },
+  {
+   "id": "no",
+   "show": "toh Uncle ne mana kar diya.",
+   "start": 15.919,
+   "end": 17.209,
+   "words": [
+    {
+     "text": "toh",
+     "start": 15.979,
+     "end": 16.119
+    },
+    {
+     "text": "Uncle",
+     "start": 16.125,
+     "end": 16.412
+    },
+    {
+     "text": "ne",
+     "start": 16.37,
+     "end": 16.51
+    },
+    {
+     "text": "mana",
+     "start": 16.469,
+     "end": 16.729
+    },
+    {
+     "text": "kar",
+     "start": 16.689,
+     "end": 16.909
+    },
+    {
+     "text": "diya.",
+     "start": 16.889,
+     "end": 17.189
+    }
+   ]
+  },
+  {
+   "id": "protest",
+   "show": "Woh bola, \"Uncle, ise toh turant de diya!\"",
+   "start": 18.019,
+   "end": 19.83,
+   "words": [
+    {
+     "text": "Woh",
+     "start": 18.079,
+     "end": 18.319
+    },
+    {
+     "text": "bola,",
+     "start": 18.199,
+     "end": 18.439
+    },
+    {
+     "text": "\"Uncle,",
+     "start": 18.319,
+     "end": 18.559
+    },
+    {
+     "text": "ise",
+     "start": 18.547,
+     "end": 18.86
+    },
+    {
+     "text": "toh",
+     "start": 18.877,
+     "end": 19.017
+    },
+    {
+     "text": "turant",
+     "start": 19.034,
+     "end": 19.4
+    },
+    {
+     "text": "de",
+     "start": 19.38,
+     "end": 19.52
+    },
+    {
+     "text": "diya!\"",
+     "start": 19.53,
+     "end": 19.81
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "show": "Uncle hanse aur bole,",
+   "start": 20.03,
+   "end": 21.235,
+   "words": [
+    {
+     "text": "Uncle",
+     "start": 20.09,
+     "end": 20.447
+    },
+    {
+     "text": "hanse",
+     "start": 20.49,
+     "end": 20.77
+    },
+    {
+     "text": "aur",
+     "start": 20.73,
+     "end": 20.93
+    },
+    {
+     "text": "bole,",
+     "start": 20.905,
+     "end": 21.215
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "show": "\"Beta, bharosa paise se nahi—",
+   "start": 21.464,
+   "end": 23.46,
+   "words": [
+    {
+     "text": "\"Beta,",
+     "start": 21.524,
+     "end": 21.855
+    },
+    {
+     "text": "bharosa",
+     "start": 21.945,
+     "end": 22.425
+    },
+    {
+     "text": "paise",
+     "start": 22.44,
+     "end": 22.78
+    },
+    {
+     "text": "se",
+     "start": 22.81,
+     "end": 22.95
+    },
+    {
+     "text": "nahi—",
+     "start": 23.02,
+     "end": 23.44
+    }
+   ]
+  },
+  {
+   "id": "ontime",
+   "show": "time par lautane se banta hai!\"",
+   "start": 23.41,
+   "end": 24.97,
+   "words": [
+    {
+     "text": "time",
+     "start": 23.47,
+     "end": 23.83
+    },
+    {
+     "text": "par",
+     "start": 23.78,
+     "end": 24.0
+    },
+    {
+     "text": "lautane",
+     "start": 23.967,
+     "end": 24.374
+    },
+    {
+     "text": "se",
+     "start": 24.36,
+     "end": 24.5
+    },
+    {
+     "text": "banta",
+     "start": 24.455,
+     "end": 24.785
+    },
+    {
+     "text": "hai!\"",
+     "start": 24.81,
+     "end": 24.95
+    }
+   ]
+  },
+  {
+   "id": "bank",
+   "show": "Bank ki duniya mein yahi udhaar ki laal diary tumhara CIBIL score hai.",
+   "start": 25.175,
+   "end": 29.273,
+   "words": [
+    {
+     "text": "Bank",
+     "start": 25.236,
+     "end": 25.595
+    },
+    {
+     "text": "ki",
+     "start": 25.69,
+     "end": 25.83
+    },
+    {
+     "text": "duniya",
+     "start": 25.79,
+     "end": 26.13
+    },
+    {
+     "text": "mein",
+     "start": 26.16,
+     "end": 26.3
+    },
+    {
+     "text": "yahi",
+     "start": 26.34,
+     "end": 26.6
+    },
+    {
+     "text": "udhaar",
+     "start": 26.59,
+     "end": 27.01
+    },
+    {
+     "text": "ki",
+     "start": 27.01,
+     "end": 27.15
+    },
+    {
+     "text": "laal",
+     "start": 27.145,
+     "end": 27.415
+    },
+    {
+     "text": "diary",
+     "start": 27.39,
+     "end": 27.73
+    },
+    {
+     "text": "tumhara",
+     "start": 27.908,
+     "end": 28.438
+    },
+    {
+     "text": "CIBIL",
+     "start": 28.416,
+     "end": 28.77
+    },
+    {
+     "text": "score",
+     "start": 28.74,
+     "end": 29.106
+    },
+    {
+     "text": "hai.",
+     "start": 29.113,
+     "end": 29.253
+    }
+   ]
+  },
+  {
+   "id": "loan",
+   "show": "Maan lo tum ₹50 lakh ka home loan lete ho,",
+   "start": 29.45,
+   "end": 31.823,
+   "words": [
+    {
+     "text": "Maan",
+     "start": 29.51,
+     "end": 29.75
+    },
+    {
+     "text": "lo",
+     "start": 29.786,
+     "end": 29.926
+    },
+    {
+     "text": "tum",
+     "start": 29.948,
+     "end": 30.178
+    },
+    {
+     "text": "₹50",
+     "start": 30.143,
+     "end": 30.523
+    },
+    {
+     "text": "lakh",
+     "start": 30.503,
+     "end": 30.763
+    },
+    {
+     "text": "ka",
+     "start": 30.743,
+     "end": 30.883
+    },
+    {
+     "text": "home",
+     "start": 30.863,
+     "end": 31.123
+    },
+    {
+     "text": "loan",
+     "start": 31.088,
+     "end": 31.318
+    },
+    {
+     "text": "lete",
+     "start": 31.298,
+     "end": 31.588
+    },
+    {
+     "text": "ho,",
+     "start": 31.663,
+     "end": 31.803
+    }
+   ]
+  },
+  {
+   "id": "years",
+   "show": "20 saal ke liye.",
+   "start": 31.808,
+   "end": 32.928,
+   "words": [
+    {
+     "text": "20",
+     "start": 31.868,
+     "end": 32.138
+    },
+    {
+     "text": "saal",
+     "start": 32.128,
+     "end": 32.398
+    },
+    {
+     "text": "ke",
+     "start": 32.403,
+     "end": 32.543
+    },
+    {
+     "text": "liye.",
+     "start": 32.578,
+     "end": 32.908
+    }
+   ]
+  },
+  {
+   "id": "good",
+   "show": "780+ score par bank 8.5% byaaj dega—",
+   "start": 32.913,
+   "end": 36.663,
+   "words": [
+    {
+     "text": "780+",
+     "start": 32.973,
+     "end": 34.006
+    },
+    {
+     "text": "score",
+     "start": 33.966,
+     "end": 34.36
+    },
+    {
+     "text": "par",
+     "start": 34.353,
+     "end": 34.633
+    },
+    {
+     "text": "bank",
+     "start": 34.703,
+     "end": 35.096
+    },
+    {
+     "text": "8.5%",
+     "start": 35.208,
+     "end": 36.03
+    },
+    {
+     "text": "byaaj",
+     "start": 35.996,
+     "end": 36.35
+    },
+    {
+     "text": "dega—",
+     "start": 36.343,
+     "end": 36.643
+    }
+   ]
+  },
+  {
+   "id": "bad",
+   "show": "lekin kam score par seedha 9.5%!",
+   "start": 36.922,
+   "end": 39.854,
+   "words": [
+    {
+     "text": "lekin",
+     "start": 36.982,
+     "end": 37.369
+    },
+    {
+     "text": "kam",
+     "start": 37.368,
+     "end": 37.618
+    },
+    {
+     "text": "score",
+     "start": 37.592,
+     "end": 37.972
+    },
+    {
+     "text": "par",
+     "start": 37.957,
+     "end": 38.228
+    },
+    {
+     "text": "seedha",
+     "start": 38.308,
+     "end": 38.73
+    },
+    {
+     "text": "9.5%!",
+     "start": 38.872,
+     "end": 39.834
+    }
+   ]
+  },
+  {
+   "id": "one",
+   "show": "Sirf 1% ke fark se tumhe lagbhag",
+   "start": 40.07,
+   "end": 42.661,
+   "words": [
+    {
+     "text": "Sirf",
+     "start": 40.13,
+     "end": 40.476
+    },
+    {
+     "text": "1%",
+     "start": 40.522,
+     "end": 41.188
+    },
+    {
+     "text": "ke",
+     "start": 41.142,
+     "end": 41.282
+    },
+    {
+     "text": "fark",
+     "start": 41.236,
+     "end": 41.549
+    },
+    {
+     "text": "se",
+     "start": 41.642,
+     "end": 41.782
+    },
+    {
+     "text": "tumhe",
+     "start": 41.982,
+     "end": 42.35
+    },
+    {
+     "text": "lagbhag",
+     "start": 42.248,
+     "end": 42.641
+    }
+   ]
+  },
+  {
+   "id": "eight",
+   "show": "₹8 lakh extra byaaj dena padega!",
+   "start": 42.533,
+   "end": 44.893,
+   "words": [
+    {
+     "text": "₹8",
+     "start": 42.592,
+     "end": 42.922
+    },
+    {
+     "text": "lakh",
+     "start": 42.972,
+     "end": 43.604
+    },
+    {
+     "text": "extra",
+     "start": 43.52,
+     "end": 44.044
+    },
+    {
+     "text": "byaaj",
+     "start": 43.996,
+     "end": 44.309
+    },
+    {
+     "text": "dena",
+     "start": 44.268,
+     "end": 44.518
+    },
+    {
+     "text": "padega!",
+     "start": 44.492,
+     "end": 44.872
+    }
+   ]
+  },
+  {
+   "id": "latebill",
+   "show": "Matlab ek late bill",
+   "start": 45.145,
+   "end": 46.386,
+   "words": [
+    {
+     "text": "Matlab",
+     "start": 45.205,
+     "end": 45.666
+    },
+    {
+     "text": "ek",
+     "start": 45.626,
+     "end": 45.826
+    },
+    {
+     "text": "late",
+     "start": 45.791,
+     "end": 46.076
+    },
+    {
+     "text": "bill",
+     "start": 46.081,
+     "end": 46.366
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "show": "ya zyada card use karne ki aadat,",
+   "start": 46.456,
+   "end": 48.443,
+   "words": [
+    {
+     "text": "ya",
+     "start": 46.516,
+     "end": 46.656
+    },
+    {
+     "text": "zyada",
+     "start": 46.826,
+     "end": 47.146
+    },
+    {
+     "text": "card",
+     "start": 47.166,
+     "end": 47.446
+    },
+    {
+     "text": "use",
+     "start": 47.431,
+     "end": 47.675
+    },
+    {
+     "text": "karne",
+     "start": 47.639,
+     "end": 47.953
+    },
+    {
+     "text": "ki",
+     "start": 47.936,
+     "end": 48.076
+    },
+    {
+     "text": "aadat,",
+     "start": 48.069,
+     "end": 48.423
+    }
+   ]
+  },
+  {
+   "id": "burn",
+   "show": "tumhare laakhon rupaye jala deti hai.",
+   "start": 48.563,
+   "end": 50.576,
+   "words": [
+    {
+     "text": "tumhare",
+     "start": 48.623,
+     "end": 49.053
+    },
+    {
+     "text": "laakhon",
+     "start": 49.091,
+     "end": 49.406
+    },
+    {
+     "text": "rupaye",
+     "start": 49.441,
+     "end": 49.773
+    },
+    {
+     "text": "jala",
+     "start": 49.696,
+     "end": 49.956
+    },
+    {
+     "text": "deti",
+     "start": 49.951,
+     "end": 50.241
+    },
+    {
+     "text": "hai.",
+     "start": 50.416,
+     "end": 50.556
+    }
+   ]
+  },
+  {
+   "id": "rule1",
+   "show": "Bill hamesha time par bharo",
+   "start": 50.62,
+   "end": 52.213,
+   "words": [
+    {
+     "text": "Bill",
+     "start": 50.68,
+     "end": 51.011
+    },
+    {
+     "text": "hamesha",
+     "start": 51.009,
+     "end": 51.443
+    },
+    {
+     "text": "time",
+     "start": 51.416,
+     "end": 51.783
+    },
+    {
+     "text": "par",
+     "start": 51.731,
+     "end": 51.941
+    },
+    {
+     "text": "bharo",
+     "start": 51.927,
+     "end": 52.193
+    }
+   ]
+  },
+  {
+   "id": "rule2",
+   "show": "aur card limit 30% ke andar rakho.",
+   "start": 52.389,
+   "end": 54.672,
+   "words": [
+    {
+     "text": "aur",
+     "start": 52.449,
+     "end": 52.689
+    },
+    {
+     "text": "card",
+     "start": 52.666,
+     "end": 52.986
+    },
+    {
+     "text": "limit",
+     "start": 52.986,
+     "end": 53.276
+    },
+    {
+     "text": "30%",
+     "start": 53.186,
+     "end": 54.081
+    },
+    {
+     "text": "ke",
+     "start": 54.092,
+     "end": 54.232
+    },
+    {
+     "text": "andar",
+     "start": 54.242,
+     "end": 54.502
+    },
+    {
+     "text": "rakho.",
+     "start": 54.432,
+     "end": 54.652
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "show": "Aaj hi apna CIBIL score check karo—",
+   "start": 55.067,
+   "end": 56.757,
+   "words": [
+    {
+     "text": "Aaj",
+     "start": 55.127,
+     "end": 55.457
+    },
+    {
+     "text": "hi",
+     "start": 55.388,
+     "end": 55.528
+    },
+    {
+     "text": "apna",
+     "start": 55.459,
+     "end": 55.786
+    },
+    {
+     "text": "CIBIL",
+     "start": 55.732,
+     "end": 56.032
+    },
+    {
+     "text": "score",
+     "start": 55.982,
+     "end": 56.322
+    },
+    {
+     "text": "check",
+     "start": 56.282,
+     "end": 56.522
+    },
+    {
+     "text": "karo—",
+     "start": 56.487,
+     "end": 56.737
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "show": "aur aise hi smart finance sach jaanne ke liye",
+   "start": 56.869,
+   "end": 59.607,
+   "words": [
+    {
+     "text": "aur",
+     "start": 56.929,
+     "end": 57.169
+    },
+    {
+     "text": "aise",
+     "start": 57.092,
+     "end": 57.357
+    },
+    {
+     "text": "hi",
+     "start": 57.342,
+     "end": 57.482
+    },
+    {
+     "text": "smart",
+     "start": 57.476,
+     "end": 57.869
+    },
+    {
+     "text": "finance",
+     "start": 57.846,
+     "end": 58.418
+    },
+    {
+     "text": "sach",
+     "start": 58.382,
+     "end": 58.622
+    },
+    {
+     "text": "jaanne",
+     "start": 58.599,
+     "end": 59.006
+    },
+    {
+     "text": "ke",
+     "start": 59.002,
+     "end": 59.142
+    },
+    {
+     "text": "liye",
+     "start": 59.197,
+     "end": 59.587
+    }
+   ]
+  },
+  {
+   "id": "follow",
+   "show": "abhi follow karo @niks.finance ko!",
+   "start": 59.555,
+   "end": 61.992,
+   "words": [
+    {
+     "text": "abhi",
+     "start": 59.615,
+     "end": 59.922
+    },
+    {
+     "text": "follow",
+     "start": 59.927,
+     "end": 60.217
+    },
+    {
+     "text": "karo",
+     "start": 60.217,
+     "end": 60.487
+    },
+    {
+     "text": "@niks.finance",
+     "start": 60.526,
+     "end": 61.844
+    },
+    {
+     "text": "ko!",
+     "start": 61.832,
+     "end": 61.972
+    }
+   ]
+  }
+ ]
+}
