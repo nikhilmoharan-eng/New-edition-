@@ -105,7 +105,7 @@ export const arcs = (keys: [number, number, number, number?, number?][]) => (t: 
     const dist = Math.hypot(dx, dy);
     if (dist < 0.5 || t < at - 0.2) continue;
     // bow upward; a nearly vertical move bows away from the body
-    const up = Math.abs(dx) > 0.35 * Math.abs(dy) ? (dx > 0 ? 1 : -1) : (px + kx > 0 ? 1 : -1) * (dy > 0 ? -1 : 1);
+    const up = Math.abs(dx) > 0.35 * Math.abs(dy) ? (dx > 0 ? 1 : -1) : (px + kx > 0 ? 1 : -1) * (dy > 0 ? 1 : -1);
     const cx = 0.38 * dx + up * dy * 2 * bow;
     const cy = 0.38 * dy - up * dx * 2 * bow;
     const cn = Math.hypot(cx, cy) || 1;
@@ -137,7 +137,7 @@ export const sway = (t: number, ph = 0) => Math.sin(2 * Math.PI * (0.14 * t + ph
 
 /* ===================================================================== LOOKS */
 export type Who = "kirana" | "mali" | "late" | "guard" | "broker" | "nikhil" | "uncle" | "rohan" | "aman" | "kabir" | "cabbie";
-export type Body = { w: number; b: number; hw: number; thick: number; skin: [string, string, string]; hair: string; top: [string, string, string]; pants: [string, string]; shoe: [string, string]; rolled: boolean; round?: boolean };
+export type Body = { w: number; b: number; hw: number; thick: number; skin: [string, string, string]; hair: string; top: [string, string, string]; pants: [string, string]; shoe: [string, string]; rolled: boolean; round?: boolean; /** nikhil: colour of the front lock */ lock?: string };
 const LOOK: Record<Who, Body> = {
   kirana: { w: 73, b: 92, hw: 72, thick: 1.12, skin: ["#DFA47B", "#C2835B", "#9A6242"], hair: "#575E6B", top: ["#FDF8EC", "#EDE2CB", "#C9B78F"], pants: ["#F1E9D8", "#CDBF9F"], shoe: ["#6B4226", "#43270F"], rolled: true, round: true },
   mali: { w: 70, b: 82, hw: 70, thick: 1.1, skin: ["#D99B72", "#BC7C54", "#935E3D"], hair: "#A9AEB9", top: ["#FCF7EA", "#EBDFC6", "#C9B78F"], pants: ["#6E6353", "#4A4236"], shoe: ["#7A4A2A", "#4A2A14"], rolled: true, round: true },
@@ -153,7 +153,7 @@ const LOOK: Record<Who, Body> = {
 };
 
 /** `to` = hand position at this moment, `w` = how much the hand obeys it (0 = hangs and swings with the walk) */
-export type ArmSpec = { to?: Pt; w?: number; bend?: 1 | -1; hand?: Arm["hand"]; hr?: number; hrW?: number; item?: React.ReactNode; /** hand stays put in the world whatever the body does (a stick planted on the ground) */ plumb?: boolean };
+export type ArmSpec = { to?: Pt; w?: number; /** elbow side: default = arm side (right for raised or sideways hands); use the opposite sign for a hand held low and close to the body. May be animated through 0 while the arm is nearly straight */ bend?: number; hand?: Arm["hand"]; hr?: number; hrW?: number; item?: React.ReactNode; /** hand stays put in the world whatever the body does (a stick planted on the ground) */ plumb?: boolean };
 export type Acting = {
   /** hat tilt in degrees */
   cap?: number;
@@ -493,7 +493,7 @@ const Head: React.FC<{ who: Who; b: Body; id: string; a: Acting; hairLag: number
         {who === "nikhil" && (
           <>
             <path d="M-52,-478 C-60,-536 -30,-566 4,-564 C40,-562 62,-532 52,-478 C50,-498 46,-510 40,-518 C24,-508 0,-512 -16,-526 C-30,-514 -42,-502 -48,-476 Z" fill={b.hair} />
-            <path d="M-16,-526 C2,-548 34,-548 48,-520 C36,-530 12,-532 -16,-526 Z" fill="#2E3440" transform={`rotate(${hairLag * 0.8} -16 -530)`} />
+            <path d="M-16,-526 C2,-548 34,-548 48,-520 C36,-530 12,-532 -16,-526 Z" fill={b.lock ?? "#2E3440"} transform={`rotate(${hairLag * 0.8} -16 -530)`} />
           </>
         )}
         {who === "broker" && (
@@ -664,7 +664,14 @@ export const Person: React.FC<PersonProps> = ({ who, x = 0, y, s, id, t, act = (
     const q = -lean * RAD; // undo the torso lean, so the hand stays where it was asked to be
     const hit: Pt = [hx * Math.cos(q) - (hy + 232) * Math.sin(q), hx * Math.sin(q) + (hy + 232) * Math.cos(q) - 232];
     const sho: Pt = [shX * side, -394];
-    const { mid, end } = solveTwoBoneIK(sho, hit, 84, 78, spec.bend ?? side);
+    const bd = spec.bend ?? side;
+    const { mid, end } = solveTwoBoneIK(sho, hit, 84, 78, bd < 0 ? -1 : 1);
+    if (Math.abs(bd) < 1) {
+      const o = solveTwoBoneIK(sho, hit, 84, 78, bd < 0 ? 1 : -1).mid;
+      const k = (1 - Math.abs(bd)) / 2;
+      mid[0] = lerp(mid[0], o[0], k);
+      mid[1] = lerp(mid[1], o[1], k);
+    }
     const sh = restSh + W * norm(ang(sho, mid) - restSh);
     return { sh, fore: restFore + W * norm(ang(mid, end) - restFore), W };
   };

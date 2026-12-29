@@ -413,6 +413,12 @@ export const Rain: React.FC<{ t: number; n: number; len: number; speed: number; 
   }
   return <Frame style={blur ? { filter: `blur(${blur}px)` } : undefined}><path d={d} stroke={col} strokeWidth={w} strokeLinecap="round" opacity={op} fill="none" /></Frame>;
 };
+/** a drop breaking: three droplets on small ballistic arcs */
+export const Spit: React.FC<{ u: number; s?: number; col?: string }> = ({ u, s = 1, col = "#DCEAFD" }) => (
+  <g fill={col} opacity={0.9 * (1 - u * u)}>
+    {[[-17, 20], [4, 27], [19, 17]].map(([x, y], i) => <circle key={i} cx={x * u * s} cy={-y * 4 * u * (1 - u * 0.8) * 0.62 * s} r={(2.9 - 1.5 * u) * s} />)}
+  </g>
+);
 export const Splashes: React.FC<{ t: number; n?: number; y0?: number; y1?: number; op?: number }> = ({ t, n = 26, y0 = 1290, y1 = 1450, op = 1 }) => (
   <g opacity={op}>
     {Array.from({ length: n }).map((_, i) => {
@@ -426,7 +432,7 @@ export const Splashes: React.FC<{ t: number; n?: number; y0?: number; y1?: numbe
       return (
         <g key={i} transform={`translate(${x},${y}) scale(${s})`}>
           <ellipse rx={6 + 30 * u} ry={2 + 7 * u} fill="none" stroke="#C8DCF7" strokeWidth={2.4} opacity={0.75 * (1 - u)} />
-          {u < 0.45 && <path d={`M-5,-3 Q${-10 - 14 * u},${-16 - 20 * u} ${-13 - 20 * u},${-6 + 10 * u} M5,-3 Q${10 + 14 * u},${-18 - 20 * u} ${14 + 20 * u},${-6 + 10 * u}`} fill="none" stroke="#DCEAFD" strokeWidth={2.4} strokeLinecap="round" opacity={1 - u / 0.45} />}
+          {u < 0.5 && <Spit u={u * 2} s={1.1} />}
         </g>
       );
     })}
@@ -520,9 +526,9 @@ export const belt = (
 export const Cross: React.FC<{ s?: number; fill?: string }> = ({ s = 1, fill = "#fff" }) => <path transform={`scale(${s})`} d="M-9,-27 H9 C11,-27 12,-26 12,-24 V-12 H24 C26,-12 27,-11 27,-9 V9 C27,11 26,12 24,12 H12 V24 C12,26 11,27 9,27 H-9 C-11,27 -12,26 -12,24 V12 H-24 C-26,12 -27,11 -27,9 V-9 C-27,-11 -26,-12 -24,-12 H-12 V-24 C-12,-26 -11,-27 -9,-27 Z" fill={fill} />;
 export const SHIELD = "M0,-170 C52,-134 104,-124 148,-122 C152,-10 126,104 0,170 C-126,104 -152,-10 -148,-122 C-104,-124 -52,-134 0,-170 Z";
 /** open umbrella, origin = the hand on the stick; `o` 0..1 = opened */
-export const Umbrella: React.FC<{ o: number; col: [string, string, string]; w?: number; emblem?: boolean; id: string }> = ({ o, col, w = 330, emblem, id }) => {
+export const Umbrella: React.FC<{ o: number; col: [string, string, string]; w?: number; emblem?: boolean; /** stick length above the hand */ len?: number; id: string }> = ({ o, col, w = 330, emblem, len = 372, id }) => {
   const W = Math.max(16, w * o);
-  const top = -372;
+  const top = -len;
   const edge = top + 60 + 74 * o + 120 * (1 - o);
   const q = W / 2;
   return (
