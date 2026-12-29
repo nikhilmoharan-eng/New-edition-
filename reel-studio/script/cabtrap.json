@@ -1,0 +1,33 @@
+{
+ "title": "Corporate Health Insurance Trap (Office Cab Bhaiya)",
+ "lang": "hi",
+ "lines": [
+  {"id": "hook", "say": "कॉर्पोरेट हेल्थ इंश्योरेंस का सबसे बड़ा ख़तरा मुझे एक ऑफ़िस कैब वाले भैया ने समझाया था,", "show": "Corporate health insurance ka sabse bada khatra mujhe ek office cab waale bhaiya ne samjhaya tha,"},
+  {"id": "hook2", "say": "और अगले साठ सेकंड में तुम भी समझ जाओगे।", "show": "aur agle 60 second mein tum bhi samajh jaoge."},
+  {"id": "daily", "say": "मैं रोज़ कंपनी की ए-सी कैब से ऑफ़िस जाता था।", "show": "Main roz company ki AC cab se office jaata tha."},
+  {"id": "said", "say": "एक दिन मैंने कहा,", "show": "Ek din maine kaha,"},
+  {"id": "ask", "say": "\"भैया, जब कंपनी की कैब है,", "show": "\"Bhaiya, jab company ki cab hai,"},
+  {"id": "ask2", "say": "तो अपनी गाड़ी क्यों लूँ?\"", "show": "toh apni gaadi kyun loon?\""},
+  {"id": "laugh", "say": "भैया हँसे और बोले,", "show": "Bhaiya hanse aur bole,"},
+  {"id": "sir", "say": "\"सर, ये कैब आपकी नहीं—", "show": "\"Sir, ye cab aapki nahi—"},
+  {"id": "job", "say": "आपकी नौकरी की है!", "show": "aapki naukri ki hai!"},
+  {"id": "lost", "say": "जिस दिन नौकरी छूटी,", "show": "Jis din naukri chhooti,"},
+  {"id": "rain", "say": "उसी दिन बारिश में पैदल चलना पड़ेगा!\"", "show": "usi din baarish mein paidal chalna padega!\""},
+  {"id": "same", "say": "तुम्हारे ऑफ़िस का हेल्थ इंश्योरेंस भी बिल्कुल इसी कैब जैसा है।", "show": "Tumhare office ka health insurance bhi bilkul isi cab jaisa hai."},
+  {"id": "cover", "say": "ज़्यादातर कंपनियाँ सिर्फ़ तीन से पाँच लाख का कवर देती हैं।", "show": "Zyadatar companiyan sirf ₹3–5 lakh ka cover deti hain.", "showAlign": "ज़्यादातर कंपनियाँ सिर्फ़ तीनसेपाँच लाख का कवर देती हैं।"},
+  {"id": "bill", "say": "जबकि आज बड़े अस्पताल का बिल आराम से आठ से दस लाख पहुँच जाता है।", "show": "Jabki aaj bade aspataal ka bill aaram se ₹8–10 lakh pahunch jaata hai.", "showAlign": "जबकि आज बड़े अस्पताल का बिल आराम से आठसेदस लाख पहुँच जाता है।"},
+  {"id": "shock", "say": "और सबसे बड़ा झटका—", "show": "Aur sabse bada jhatka—"},
+  {"id": "layoff", "say": "जिस दिन नौकरी बदलो या ले-ऑफ़ हो,", "show": "jis din naukri badlo ya layoff ho,"},
+  {"id": "zero", "say": "उसी दिन ये कवर ज़ीरो!", "show": "usi din ye cover zero!"},
+  {"id": "later", "say": "फिर ज़्यादा उम्र या बीमारी के बाद", "show": "Phir zyada umar ya bimari ke baad"},
+  {"id": "costly", "say": "पर्सनल पॉलिसी महँगी मिलती है", "show": "personal policy mehngi milti hai"},
+  {"id": "reject", "say": "या रिजेक्ट हो जाती है!", "show": "ya reject ho jaati hai!"},
+  {"id": "emerg", "say": "मतलब एक मेडिकल इमरजेंसी", "show": "Matlab ek medical emergency"},
+  {"id": "drain", "say": "तुम्हारी सालों की सेविंग्स एक रात में साफ़ कर सकती है।", "show": "tumhari saalon ki savings ek raat mein saaf kar sakti hai."},
+  {"id": "bonus", "say": "कंपनी का कवर बोनस समझो,", "show": "Company ka cover bonus samjho,"},
+  {"id": "own", "say": "भरोसा सिर्फ़ अपने पर्सनल हेल्थ इंश्योरेंस पर रखो।", "show": "bharosa sirf apne personal health insurance par rakho."},
+  {"id": "young", "say": "कम उम्र में ही पर्सनल हेल्थ कवर लो—", "show": "Kam umar mein hi personal health cover lo—"},
+  {"id": "more", "say": "और ऐसे ही स्मार्ट फाइनेंस सच जानने के लिए", "show": "aur aise hi smart finance sach jaanne ke liye"},
+  {"id": "follow", "say": "अभी फ़ॉलो करो निक्स डॉट फाइनेंस को!", "show": "abhi follow karo @niks.finance ko!", "showAlign": "अभी फ़ॉलो करो निक्सडॉटफाइनेंस को!"}
+ ]
+}

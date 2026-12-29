@@ -9,7 +9,7 @@ import React from "react";
  * Character space: feet at (0,0), y up is negative, ~560 units tall.
  */
 
-export type Arm = { sh: number; el: number; hand?: "open" | "fist" | "thumb" | "point"; hr?: number | null; item?: React.ReactNode };
+export type Arm = { sh: number; el: number; hand?: "open" | "fist" | "thumb" | "point" | "two"; hr?: number | null; item?: React.ReactNode };
 export type CharPose = {
   breathe?: number; // torso scaleY (Nikhil) / belly scale (Bhaiya)
   tilt?: number; // torso sway (deg)
@@ -125,6 +125,7 @@ export const ArmG: React.FC<{ side: 1 | -1; shX: number; shY: number; a: Arm; sl
               <path d={HAND.fist} fill={skin} stroke={skinD} strokeWidth={2} />
               {kind === "thumb" && <path d={HAND.thumb} fill={skin} stroke={skinD} strokeWidth={2} />}
               {kind === "point" && <path d={HAND.point} fill={skin} stroke={skinD} strokeWidth={2} />}
+              {kind === "two" && [[-5, -13], [5, 11]].map(([x, r]) => <path key={x} d={HAND.point} transform={`translate(${x},0) rotate(${r} 0 -8)`} fill={skin} stroke={skinD} strokeWidth={2} />)}
               <path d="M-8,2 C-3,4 3,4 8,2" fill="none" stroke={skinD} strokeWidth={1.6} opacity={0.7} />
             </g>
           ) : (

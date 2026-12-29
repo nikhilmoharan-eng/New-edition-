@@ -17,6 +17,7 @@ import { BrokerTrapReel, BROKER_TRAP_SEC } from "./brokertrap/BrokerTrapReel";
 import { FlatRateReel, FLAT_RATE_SEC } from "./flatrate/FlatRateReel";
 import { CIBIL_SEC, CibilReel } from "./cibil/CibilReel";
 import { MangoCover } from "./mango/MangoCover";
+import { CABTRAP_SEC, CabTrapReel } from "./cabtrap/CabTrapReel";
 import { CibilCover } from "./cibil/CibilCover";
 import { GuardUncleCover } from "./guarduncle/GuardUncleCover";
 import { BrokerTrapCover } from "./brokertrap/BrokerTrapCover";
@@ -61,6 +62,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Broker-Trap">
       <Composition id="GuardUncle9x16" component={GuardUncleReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(GUARD_UNCLE_SEC * 60)} />
+      <Composition id="CabTrap9x16" component={CabTrapReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(CABTRAP_SEC * 60)} />
       <Composition id="Cibil9x16" component={CibilReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(CIBIL_SEC * 60)} />
       <Composition id="Mango9x16" component={MangoReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(MANGO_SEC * 60)} />
       <Composition id="BrokerTrap9x16" component={BrokerTrapReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(BROKER_TRAP_SEC * 60)} />

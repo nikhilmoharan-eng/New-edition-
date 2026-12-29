@@ -1,0 +1,1172 @@
+{
+ "title": "Corporate Health Insurance Trap (Office Cab Bhaiya)",
+ "duration": 64.339,
+ "lines": [
+  {
+   "id": "hook",
+   "show": "Corporate health insurance ka sabse bada khatra mujhe ek office cab waale bhaiya ne samjhaya tha,",
+   "start": 0.0,
+   "end": 5.019,
+   "words": [
+    {
+     "text": "Corporate",
+     "start": 0,
+     "end": 0.566
+    },
+    {
+     "text": "health",
+     "start": 0.513,
+     "end": 0.788
+    },
+    {
+     "text": "insurance",
+     "start": 0.717,
+     "end": 1.223
+    },
+    {
+     "text": "ka",
+     "start": 1.2,
+     "end": 1.34
+    },
+    {
+     "text": "sabse",
+     "start": 1.34,
+     "end": 1.74
+    },
+    {
+     "text": "bada",
+     "start": 1.735,
+     "end": 1.985
+    },
+    {
+     "text": "khatra",
+     "start": 1.972,
+     "end": 2.32
+    },
+    {
+     "text": "mujhe",
+     "start": 2.375,
+     "end": 2.825
+    },
+    {
+     "text": "ek",
+     "start": 2.875,
+     "end": 3.085
+    },
+    {
+     "text": "office",
+     "start": 3.052,
+     "end": 3.42
+    },
+    {
+     "text": "cab",
+     "start": 3.4,
+     "end": 3.66
+    },
+    {
+     "text": "waale",
+     "start": 3.65,
+     "end": 3.93
+    },
+    {
+     "text": "bhaiya",
+     "start": 3.944,
+     "end": 4.238
+    },
+    {
+     "text": "ne",
+     "start": 4.192,
+     "end": 4.332
+    },
+    {
+     "text": "samjhaya",
+     "start": 4.292,
+     "end": 4.748
+    },
+    {
+     "text": "tha,",
+     "start": 4.859,
+     "end": 4.999
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "show": "aur agle 60 second mein tum bhi samajh jaoge.",
+   "start": 5.069,
+   "end": 7.517,
+   "words": [
+    {
+     "text": "aur",
+     "start": 5.129,
+     "end": 5.369
+    },
+    {
+     "text": "agle",
+     "start": 5.29,
+     "end": 5.55
+    },
+    {
+     "text": "60",
+     "start": 5.51,
+     "end": 5.777
+    },
+    {
+     "text": "second",
+     "start": 5.763,
+     "end": 6.18
+    },
+    {
+     "text": "mein",
+     "start": 6.23,
+     "end": 6.37
+    },
+    {
+     "text": "tum",
+     "start": 6.52,
+     "end": 6.74
+    },
+    {
+     "text": "bhi",
+     "start": 6.71,
+     "end": 6.85
+    },
+    {
+     "text": "samajh",
+     "start": 6.823,
+     "end": 7.147
+    },
+    {
+     "text": "jaoge.",
+     "start": 7.103,
+     "end": 7.497
+    }
+   ]
+  },
+  {
+   "id": "daily",
+   "show": "Main roz company ki AC cab se office jaata tha.",
+   "start": 7.716,
+   "end": 10.312,
+   "words": [
+    {
+     "text": "Main",
+     "start": 7.776,
+     "end": 8.016
+    },
+    {
+     "text": "roz",
+     "start": 7.99,
+     "end": 8.232
+    },
+    {
+     "text": "company",
+     "start": 8.195,
+     "end": 8.665
+    },
+    {
+     "text": "ki",
+     "start": 8.67,
+     "end": 8.81
+    },
+    {
+     "text": "AC",
+     "start": 8.848,
+     "end": 9.167
+    },
+    {
+     "text": "cab",
+     "start": 9.145,
+     "end": 9.417
+    },
+    {
+     "text": "se",
+     "start": 9.41,
+     "end": 9.55
+    },
+    {
+     "text": "office",
+     "start": 9.515,
+     "end": 9.853
+    },
+    {
+     "text": "jaata",
+     "start": 9.83,
+     "end": 10.11
+    },
+    {
+     "text": "tha.",
+     "start": 10.152,
+     "end": 10.292
+    }
+   ]
+  },
+  {
+   "id": "said",
+   "show": "Ek din maine kaha,",
+   "start": 10.275,
+   "end": 11.472,
+   "words": [
+    {
+     "text": "Ek",
+     "start": 10.335,
+     "end": 10.665
+    },
+    {
+     "text": "din",
+     "start": 10.65,
+     "end": 10.85
+    },
+    {
+     "text": "maine",
+     "start": 10.795,
+     "end": 11.045
+    },
+    {
+     "text": "kaha,",
+     "start": 11.1,
+     "end": 11.452
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "show": "\"Bhaiya, jab company ki cab hai,",
+   "start": 11.463,
+   "end": 13.0,
+   "words": [
+    {
+     "text": "\"Bhaiya,",
+     "start": 11.523,
+     "end": 11.875
+    },
+    {
+     "text": "jab",
+     "start": 11.815,
+     "end": 12.025
+    },
+    {
+     "text": "company",
+     "start": 11.975,
+     "end": 12.445
+    },
+    {
+     "text": "ki",
+     "start": 12.42,
+     "end": 12.56
+    },
+    {
+     "text": "cab",
+     "start": 12.55,
+     "end": 12.83
+    },
+    {
+     "text": "hai,",
+     "start": 12.84,
+     "end": 12.98
+    }
+   ]
+  },
+  {
+   "id": "ask2",
+   "show": "toh apni gaadi kyun loon?\"",
+   "start": 12.942,
+   "end": 14.456,
+   "words": [
+    {
+     "text": "toh",
+     "start": 13.002,
+     "end": 13.142
+    },
+    {
+     "text": "apni",
+     "start": 13.163,
+     "end": 13.627
+    },
+    {
+     "text": "gaadi",
+     "start": 13.649,
+     "end": 13.95
+    },
+    {
+     "text": "kyun",
+     "start": 13.972,
+     "end": 14.274
+    },
+    {
+     "text": "loon?\"",
+     "start": 14.296,
+     "end": 14.436
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "show": "Bhaiya hanse aur bole,",
+   "start": 14.397,
+   "end": 15.567,
+   "words": [
+    {
+     "text": "Bhaiya",
+     "start": 14.457,
+     "end": 14.759
+    },
+    {
+     "text": "hanse",
+     "start": 14.782,
+     "end": 15.082
+    },
+    {
+     "text": "aur",
+     "start": 15.062,
+     "end": 15.282
+    },
+    {
+     "text": "bole,",
+     "start": 15.257,
+     "end": 15.548
+    }
+   ]
+  },
+  {
+   "id": "sir",
+   "show": "\"Sir, ye cab aapki nahi—",
+   "start": 15.908,
+   "end": 17.298,
+   "words": [
+    {
+     "text": "\"Sir,",
+     "start": 15.968,
+     "end": 16.197
+    },
+    {
+     "text": "ye",
+     "start": 16.162,
+     "end": 16.302
+    },
+    {
+     "text": "cab",
+     "start": 16.292,
+     "end": 16.572
+    },
+    {
+     "text": "aapki",
+     "start": 16.556,
+     "end": 16.909
+    },
+    {
+     "text": "nahi—",
+     "start": 16.928,
+     "end": 17.277
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "show": "aapki naukri ki hai!",
+   "start": 17.252,
+   "end": 18.322,
+   "words": [
+    {
+     "text": "aapki",
+     "start": 17.312,
+     "end": 17.652
+    },
+    {
+     "text": "naukri",
+     "start": 17.622,
+     "end": 18.002
+    },
+    {
+     "text": "ki",
+     "start": 18.012,
+     "end": 18.152
+    },
+    {
+     "text": "hai!",
+     "start": 18.162,
+     "end": 18.302
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "show": "Jis din naukri chhooti,",
+   "start": 18.612,
+   "end": 19.812,
+   "words": [
+    {
+     "text": "Jis",
+     "start": 18.673,
+     "end": 18.952
+    },
+    {
+     "text": "din",
+     "start": 18.922,
+     "end": 19.142
+    },
+    {
+     "text": "naukri",
+     "start": 19.099,
+     "end": 19.466
+    },
+    {
+     "text": "chhooti,",
+     "start": 19.489,
+     "end": 19.792
+    }
+   ]
+  },
+  {
+   "id": "rain",
+   "show": "usi din baarish mein paidal chalna padega!\"",
+   "start": 20.237,
+   "end": 22.296,
+   "words": [
+    {
+     "text": "usi",
+     "start": 20.298,
+     "end": 20.548
+    },
+    {
+     "text": "din",
+     "start": 20.518,
+     "end": 20.768
+    },
+    {
+     "text": "baarish",
+     "start": 20.736,
+     "end": 21.122
+    },
+    {
+     "text": "mein",
+     "start": 21.122,
+     "end": 21.262
+    },
+    {
+     "text": "paidal",
+     "start": 21.289,
+     "end": 21.616
+    },
+    {
+     "text": "chalna",
+     "start": 21.569,
+     "end": 21.896
+    },
+    {
+     "text": "padega!\"",
+     "start": 21.869,
+     "end": 22.276
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "show": "Tumhare office ka health insurance bhi bilkul isi cab jaisa hai.",
+   "start": 22.56,
+   "end": 26.089,
+   "words": [
+    {
+     "text": "Tumhare",
+     "start": 22.62,
+     "end": 23.104
+    },
+    {
+     "text": "office",
+     "start": 23.084,
+     "end": 23.454
+    },
+    {
+     "text": "ka",
+     "start": 23.424,
+     "end": 23.564
+    },
+    {
+     "text": "health",
+     "start": 23.519,
+     "end": 23.815
+    },
+    {
+     "text": "insurance",
+     "start": 23.75,
+     "end": 24.263
+    },
+    {
+     "text": "bhi",
+     "start": 24.269,
+     "end": 24.409
+    },
+    {
+     "text": "bilkul",
+     "start": 24.429,
+     "end": 24.869
+    },
+    {
+     "text": "isi",
+     "start": 24.854,
+     "end": 25.144
+    },
+    {
+     "text": "cab",
+     "start": 25.144,
+     "end": 25.422
+    },
+    {
+     "text": "jaisa",
+     "start": 25.419,
+     "end": 25.719
+    },
+    {
+     "text": "hai.",
+     "start": 25.929,
+     "end": 26.069
+    }
+   ]
+  },
+  {
+   "id": "cover",
+   "show": "Zyadatar companiyan sirf ₹3–5 lakh ka cover deti hain.",
+   "start": 26.189,
+   "end": 29.789,
+   "words": [
+    {
+     "text": "Zyadatar",
+     "start": 26.249,
+     "end": 26.789
+    },
+    {
+     "text": "companiyan",
+     "start": 26.747,
+     "end": 27.271
+    },
+    {
+     "text": "sirf",
+     "start": 27.253,
+     "end": 27.686
+    },
+    {
+     "text": "₹3–5",
+     "start": 27.714,
+     "end": 28.514
+    },
+    {
+     "text": "lakh",
+     "start": 28.524,
+     "end": 28.792
+    },
+    {
+     "text": "ka",
+     "start": 28.779,
+     "end": 28.919
+    },
+    {
+     "text": "cover",
+     "start": 28.883,
+     "end": 29.196
+    },
+    {
+     "text": "deti",
+     "start": 29.174,
+     "end": 29.464
+    },
+    {
+     "text": "hain.",
+     "start": 29.629,
+     "end": 29.769
+    }
+   ]
+  },
+  {
+   "id": "bill",
+   "show": "Jabki aaj bade aspataal ka bill aaram se ₹8–10 lakh pahunch jaata hai.",
+   "start": 29.854,
+   "end": 34.649,
+   "words": [
+    {
+     "text": "Jabki",
+     "start": 29.914,
+     "end": 30.299
+    },
+    {
+     "text": "aaj",
+     "start": 30.314,
+     "end": 30.604
+    },
+    {
+     "text": "bade",
+     "start": 30.704,
+     "end": 31.174
+    },
+    {
+     "text": "aspataal",
+     "start": 31.245,
+     "end": 31.753
+    },
+    {
+     "text": "ka",
+     "start": 31.716,
+     "end": 31.856
+    },
+    {
+     "text": "bill",
+     "start": 31.829,
+     "end": 32.083
+    },
+    {
+     "text": "aaram",
+     "start": 32.091,
+     "end": 32.539
+    },
+    {
+     "text": "se",
+     "start": 32.629,
+     "end": 32.769
+    },
+    {
+     "text": "₹8–10",
+     "start": 32.874,
+     "end": 33.594
+    },
+    {
+     "text": "lakh",
+     "start": 33.574,
+     "end": 33.847
+    },
+    {
+     "text": "pahunch",
+     "start": 33.839,
+     "end": 34.162
+    },
+    {
+     "text": "jaata",
+     "start": 34.124,
+     "end": 34.434
+    },
+    {
+     "text": "hai.",
+     "start": 34.489,
+     "end": 34.629
+    }
+   ]
+  },
+  {
+   "id": "shock",
+   "show": "Aur sabse bada jhatka—",
+   "start": 34.813,
+   "end": 36.02,
+   "words": [
+    {
+     "text": "Aur",
+     "start": 34.873,
+     "end": 35.113
+    },
+    {
+     "text": "sabse",
+     "start": 35.046,
+     "end": 35.4
+    },
+    {
+     "text": "bada",
+     "start": 35.358,
+     "end": 35.588
+    },
+    {
+     "text": "jhatka—",
+     "start": 35.585,
+     "end": 36.0
+    }
+   ]
+  },
+  {
+   "id": "layoff",
+   "show": "jis din naukri badlo ya layoff ho,",
+   "start": 36.408,
+   "end": 38.473,
+   "words": [
+    {
+     "text": "jis",
+     "start": 36.468,
+     "end": 36.718
+    },
+    {
+     "text": "din",
+     "start": 36.678,
+     "end": 36.908
+    },
+    {
+     "text": "naukri",
+     "start": 36.873,
+     "end": 37.253
+    },
+    {
+     "text": "badlo",
+     "start": 37.24,
+     "end": 37.646
+    },
+    {
+     "text": "ya",
+     "start": 37.673,
+     "end": 37.813
+    },
+    {
+     "text": "layoff",
+     "start": 37.85,
+     "end": 38.296
+    },
+    {
+     "text": "ho,",
+     "start": 38.313,
+     "end": 38.453
+    }
+   ]
+  },
+  {
+   "id": "zero",
+   "show": "usi din ye cover zero!",
+   "start": 38.813,
+   "end": 40.558,
+   "words": [
+    {
+     "text": "usi",
+     "start": 38.873,
+     "end": 39.133
+    },
+    {
+     "text": "din",
+     "start": 39.113,
+     "end": 39.373
+    },
+    {
+     "text": "ye",
+     "start": 39.353,
+     "end": 39.493
+    },
+    {
+     "text": "cover",
+     "start": 39.48,
+     "end": 39.886
+    },
+    {
+     "text": "zero!",
+     "start": 40.008,
+     "end": 40.538
+    }
+   ]
+  },
+  {
+   "id": "later",
+   "show": "Phir zyada umar ya bimari ke baad",
+   "start": 40.938,
+   "end": 42.828,
+   "words": [
+    {
+     "text": "Phir",
+     "start": 40.998,
+     "end": 41.228
+    },
+    {
+     "text": "zyada",
+     "start": 41.2,
+     "end": 41.606
+    },
+    {
+     "text": "umar",
+     "start": 41.573,
+     "end": 41.873
+    },
+    {
+     "text": "ya",
+     "start": 41.843,
+     "end": 41.983
+    },
+    {
+     "text": "bimari",
+     "start": 41.973,
+     "end": 42.37
+    },
+    {
+     "text": "ke",
+     "start": 42.383,
+     "end": 42.523
+    },
+    {
+     "text": "baad",
+     "start": 42.538,
+     "end": 42.808
+    }
+   ]
+  },
+  {
+   "id": "costly",
+   "show": "personal policy mehngi milti hai",
+   "start": 42.977,
+   "end": 44.803,
+   "words": [
+    {
+     "text": "personal",
+     "start": 43.037,
+     "end": 43.529
+    },
+    {
+     "text": "policy",
+     "start": 43.506,
+     "end": 43.94
+    },
+    {
+     "text": "mehngi",
+     "start": 43.936,
+     "end": 44.33
+    },
+    {
+     "text": "milti",
+     "start": 44.306,
+     "end": 44.66
+    },
+    {
+     "text": "hai",
+     "start": 44.643,
+     "end": 44.783
+    }
+   ]
+  },
+  {
+   "id": "reject",
+   "show": "ya reject ho jaati hai!",
+   "start": 44.932,
+   "end": 46.072,
+   "words": [
+    {
+     "text": "ya",
+     "start": 44.992,
+     "end": 45.132
+    },
+    {
+     "text": "reject",
+     "start": 45.152,
+     "end": 45.537
+    },
+    {
+     "text": "ho",
+     "start": 45.482,
+     "end": 45.622
+    },
+    {
+     "text": "jaati",
+     "start": 45.607,
+     "end": 45.897
+    },
+    {
+     "text": "hai!",
+     "start": 45.912,
+     "end": 46.052
+    }
+   ]
+  },
+  {
+   "id": "emerg",
+   "show": "Matlab ek medical emergency",
+   "start": 46.336,
+   "end": 47.925,
+   "words": [
+    {
+     "text": "Matlab",
+     "start": 46.396,
+     "end": 46.797
+    },
+    {
+     "text": "ek",
+     "start": 46.777,
+     "end": 46.967
+    },
+    {
+     "text": "medical",
+     "start": 46.902,
+     "end": 47.342
+    },
+    {
+     "text": "emergency",
+     "start": 47.299,
+     "end": 47.905
+    }
+   ]
+  },
+  {
+   "id": "drain",
+   "show": "tumhari saalon ki savings ek raat mein saaf kar sakti hai.",
+   "start": 47.84,
+   "end": 51.752,
+   "words": [
+    {
+     "text": "tumhari",
+     "start": 47.9,
+     "end": 48.565
+    },
+    {
+     "text": "saalon",
+     "start": 48.632,
+     "end": 49.012
+    },
+    {
+     "text": "ki",
+     "start": 49.052,
+     "end": 49.192
+    },
+    {
+     "text": "savings",
+     "start": 49.202,
+     "end": 49.809
+    },
+    {
+     "text": "ek",
+     "start": 49.812,
+     "end": 50.272
+    },
+    {
+     "text": "raat",
+     "start": 50.352,
+     "end": 50.612
+    },
+    {
+     "text": "mein",
+     "start": 50.652,
+     "end": 50.792
+    },
+    {
+     "text": "saaf",
+     "start": 50.832,
+     "end": 51.092
+    },
+    {
+     "text": "kar",
+     "start": 51.047,
+     "end": 51.257
+    },
+    {
+     "text": "sakti",
+     "start": 51.209,
+     "end": 51.575
+    },
+    {
+     "text": "hai.",
+     "start": 51.592,
+     "end": 51.732
+    }
+   ]
+  },
+  {
+   "id": "bonus",
+   "show": "Company ka cover bonus samjho,",
+   "start": 51.999,
+   "end": 53.732,
+   "words": [
+    {
+     "text": "Company",
+     "start": 52.059,
+     "end": 52.55
+    },
+    {
+     "text": "ka",
+     "start": 52.592,
+     "end": 52.732
+    },
+    {
+     "text": "cover",
+     "start": 52.712,
+     "end": 53.012
+    },
+    {
+     "text": "bonus",
+     "start": 52.972,
+     "end": 53.352
+    },
+    {
+     "text": "samjho,",
+     "start": 53.332,
+     "end": 53.712
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "show": "bharosa sirf apne personal health insurance par rakho.",
+   "start": 53.928,
+   "end": 56.902,
+   "words": [
+    {
+     "text": "bharosa",
+     "start": 53.987,
+     "end": 54.479
+    },
+    {
+     "text": "sirf",
+     "start": 54.539,
+     "end": 55.065
+    },
+    {
+     "text": "apne",
+     "start": 55.059,
+     "end": 55.445
+    },
+    {
+     "text": "personal",
+     "start": 55.402,
+     "end": 55.942
+    },
+    {
+     "text": "health",
+     "start": 55.882,
+     "end": 56.183
+    },
+    {
+     "text": "insurance",
+     "start": 56.124,
+     "end": 56.6
+    },
+    {
+     "text": "par",
+     "start": 56.532,
+     "end": 56.732
+    },
+    {
+     "text": "rakho.",
+     "start": 56.662,
+     "end": 56.882
+    }
+   ]
+  },
+  {
+   "id": "young",
+   "show": "Kam umar mein hi personal health cover lo—",
+   "start": 57.312,
+   "end": 59.002,
+   "words": [
+    {
+     "text": "Kam",
+     "start": 57.372,
+     "end": 57.612
+    },
+    {
+     "text": "umar",
+     "start": 57.552,
+     "end": 57.812
+    },
+    {
+     "text": "mein",
+     "start": 57.762,
+     "end": 57.902
+    },
+    {
+     "text": "hi",
+     "start": 57.882,
+     "end": 58.022
+    },
+    {
+     "text": "personal",
+     "start": 57.975,
+     "end": 58.449
+    },
+    {
+     "text": "health",
+     "start": 58.375,
+     "end": 58.65
+    },
+    {
+     "text": "cover",
+     "start": 58.579,
+     "end": 58.865
+    },
+    {
+     "text": "lo—",
+     "start": 58.842,
+     "end": 58.982
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "show": "aur aise hi smart finance sach jaanne ke liye",
+   "start": 59.264,
+   "end": 61.892,
+   "words": [
+    {
+     "text": "aur",
+     "start": 59.324,
+     "end": 59.564
+    },
+    {
+     "text": "aise",
+     "start": 59.522,
+     "end": 59.792
+    },
+    {
+     "text": "hi",
+     "start": 59.782,
+     "end": 59.922
+    },
+    {
+     "text": "smart",
+     "start": 59.907,
+     "end": 60.317
+    },
+    {
+     "text": "finance",
+     "start": 60.262,
+     "end": 60.802
+    },
+    {
+     "text": "sach",
+     "start": 60.747,
+     "end": 60.977
+    },
+    {
+     "text": "jaanne",
+     "start": 60.939,
+     "end": 61.305
+    },
+    {
+     "text": "ke",
+     "start": 61.312,
+     "end": 61.452
+    },
+    {
+     "text": "liye",
+     "start": 61.512,
+     "end": 61.872
+    }
+   ]
+  },
+  {
+   "id": "follow",
+   "show": "abhi follow karo @niks.finance ko!",
+   "start": 61.824,
+   "end": 64.41,
+   "words": [
+    {
+     "text": "abhi",
+     "start": 61.884,
+     "end": 62.177
+    },
+    {
+     "text": "follow",
+     "start": 62.197,
+     "end": 62.527
+    },
+    {
+     "text": "karo",
+     "start": 62.542,
+     "end": 62.802
+    },
+    {
+     "text": "@niks.finance",
+     "start": 62.977,
+     "end": 64.205
+    },
+    {
+     "text": "ko!",
+     "start": 64.25,
+     "end": 64.39
+    }
+   ]
+  }
+ ]
+}
