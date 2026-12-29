@@ -153,6 +153,23 @@ export const bhaiWin = (t: number): Acting => {
     L: { to: [-74, -262], w: 1 },
   };
 };
+/** last day: he looks back at Nikhil once, then drives on */
+export const bhaiGo = (t: number): Acting => ({
+  ...gaze(t, [[0, -0.8, 0.1], [RAIN + 0.75, 0.9, 0]], 1.3),
+  smile: t < CARD ? -0.25 : 0.6,
+  brow: 0.3,
+  browTilt: t < CARD ? 0.4 : 0,
+  lean: t < CARD ? -3 : -2,
+  R: { to: [84, -262], w: 1 },
+  L: { to: [-74, -262], w: 1 },
+});
+/** Bhaiya behind the wheel of the side-view cab */
+const atWheel = (t: number, id: string, act: (t: number) => Acting, rise = 1) => (ox: number, oy: number) => (
+  <>
+    <svg width={1120} height={560} viewBox={`${-ox} ${-oy} 1120 560`} style={{ position: "absolute", inset: 0 }}><path d="M212,-300 C206,-342 222,-368 238,-372" fill="none" stroke="#12161E" strokeWidth={13} strokeLinecap="round" /></svg>
+    <Person who="cabbie" x={ox + 112} y={oy - 42 + 6 * rise} s={0.7 + 0.035 * rise} id={id} t={t} shadow={false} act={act} front={belt} />
+  </>
+);
 const SceneBay: React.FC<{ t: number }> = ({ t }) => {
   const push = p(t, 0.3, 6.4, INOUT);
   const dive = p(t, 6.72, 0.95, Easing.bezier(0.6, 0, 0.35, 1));
@@ -165,12 +182,7 @@ const SceneBay: React.FC<{ t: number }> = ({ t }) => {
           <ITPark t={t} cam={cam} />
           <CabSide
             x={CAB.x} y={CAB.y} s={CAB.s} id="c1" door={doorA(t)} bob={cabBob(t)} sheen={((t * 0.3) % 1.7) * 1.1 - 0.2}
-            driver={(ox, oy) => (
-              <>
-                <svg width={1120} height={560} viewBox={`${-ox} ${-oy} 1120 560`} style={{ position: "absolute", inset: 0 }}><path d="M212,-300 C206,-342 222,-368 238,-372" fill="none" stroke="#12161E" strokeWidth={13} strokeLinecap="round" /></svg>
-                <Person who="cabbie" x={ox + 112} y={oy - 42 + 6 * p(t, 1.4, 0.7, INOUT)} s={0.7 + 0.035 * p(t, 1.4, 0.8, INOUT)} id="b1" t={t} shadow={false} act={bhaiWin} front={belt} />
-              </>
-            )}
+            driver={atWheel(t, "b1", bhaiWin, p(t, 1.4, 0.75, INOUT))}
           />
           <Person who="nikhil" y={N1.y} s={N1.s} id="n1" t={t} ph={0.3} walks={[WALK1, STEP1]} act={nik1} back={packBack} front={(sw) => <>{packStraps}{lanyard(sw)}</>} />
           <div style={{ position: "absolute", inset: 0, transform: `translateX(${-cam * 2.4}px)` }}>
@@ -397,7 +409,7 @@ const SceneRain: React.FC<{ t: number }> = ({ t }) => {
                 </g>
               </Frame>
               <div style={{ position: "absolute", inset: 0, filter: "brightness(0.74) saturate(0.9)" }}>
-                <CabSide x={x} y={1405} s={0.98} id="c3" rot={(x - 640) * 0.7} bob={2 * Math.sin(t * 21)} pitch={-1.5 * hold(t, GO, GO + 0.9, 0.35)} lamps={0} />
+                <CabSide x={x} y={1405} s={0.98} id="c3" rot={(x - 640) * 0.7} bob={2 * Math.sin(t * 21)} pitch={-1.5 * hold(t, GO, GO + 0.9, 0.35)} lamps={0} driver={atWheel(t, "b3", bhaiGo)} />
               </div>
               <Frame>
                 <ellipse cx={x - 490} cy={lampY} rx={80} ry={60} fill="#EF4444" opacity={0.5} style={{ filter: "blur(20px)" }} />
@@ -492,7 +504,7 @@ const SceneCard: React.FC<{ t: number }> = ({ t }) => {
   const cabIn = sp(t, K.isi - 0.12, { damping: 14, stiffness: 120 });
   const job = sp(t, K.bilkul + 0.02, { damping: 13, stiffness: 170 });
   const eq = sp(t, K.jaisa - 0.05, { damping: 11, stiffness: 210 });
-  const out = p(t, BARS - 0.05, 0.4, INOUT);
+  const out = p(t, BARS - 0.1, 0.24, INOUT);
   const pend = (ph: number, at: number) => 1.6 * Math.sin(t * 2.1 + ph) + 7 * Math.exp(-1.5 * Math.max(0, t - at)) * Math.sin((t - at) * 4.2) * (t > at ? 1 : 0);
   const s = lerp(lerp(0.5, 1, inn), 0.6, mv);
   const cx = lerp(540, 792, mv);
@@ -526,7 +538,7 @@ const SceneCard: React.FC<{ t: number }> = ({ t }) => {
               <ellipse cx={288} cy={1240} rx={150} ry={16} fill="#000" opacity={0.45 * cabIn} style={{ filter: "blur(10px)" }} />
             </Frame>
             <div style={{ position: "absolute", left: 88, top: 784, width: 400, height: 306, borderRadius: 32, background: "linear-gradient(180deg,#26334C,#3E5071 62%,#1D2940 63%)", border: "3px solid #8DB4FF", boxSizing: "border-box", overflow: "hidden", transform: `scale(${0.6 + 0.4 * cabIn})`, transformOrigin: "200px 0px", opacity: Math.min(1, cabIn * 1.5), boxShadow: "0 26px 50px rgba(0,0,0,0.5)" }}>
-              <CabSide x={196} y={258} s={0.35} id="c4" rot={t * 260} bob={2 * Math.sin(t * 9)} />
+              <CabSide x={196} y={258} s={0.35} id="c4" rot={t * 260} bob={2 * Math.sin(t * 9)} driver={atWheel(t, "b4", bhaiGo)} />
             </div>
           </div>
         )}
@@ -574,7 +586,7 @@ const SceneBars: React.FC<{ t: number }> = ({ t }) => {
   const inn = p(t, BARS + 0.05, 0.6);
   const [sx, sy] = shake(t, K.b810 + 0.02);
   const gap = sp(t, K.pahunch - 0.04, { damping: 13, stiffness: 170 });
-  const out = p(t, GATE, 0.35, INOUT);
+  const out = p(t, GATE - 0.09, 0.24, INOUT);
   const y1 = BASE - 14 - 5 * PX * a;
   const y2 = BASE - 14 - 10 * PX * b;
   const hot = hold(t, K.b810, 99, 0.3);
@@ -675,7 +687,7 @@ const SceneGate: React.FC<{ t: number }> = ({ t }) => {
   const roll = (i: number) => p(t, K.ye0 + i * 0.045, K.zeroW - K.ye0 - 0.22, INOUT);
   const zero = p(t, K.zeroW - 0.04, 0.1);
   const zp = sp(t, K.zeroW - 0.04, { damping: 12, stiffness: 240 });
-  const out = p(t, FORM, 0.35, INOUT);
+  const out = p(t, FORM - 0.09, 0.24, INOUT);
   const beat = 0.5 + 0.5 * Math.sin(t * 5.2);
   const row = p(t, SLAM - 0.15, 0.3);
   const say0 = p(t, SLAM + 0.3, 0.45);
@@ -751,7 +763,7 @@ const SceneForm: React.FC<{ t: number }> = ({ t }) => {
   const cost = sp(t, K.mehngi - 0.02, { damping: 11, stiffness: 220 });
   const st1 = p(t, STAMP - 0.16, 0.16, POWER3);
   const sq = t > STAMP ? 1 + 0.05 * Math.sin((t - STAMP) * 26) * Math.exp(-9 * (t - STAMP)) : 1;
-  const out = p(t, NIGHT, 0.35, INOUT);
+  const out = p(t, NIGHT - 0.09, 0.24, INOUT);
   const row = (at: number) => ({ opacity: p(t, at, 0.35), transform: `translateX(${24 * (1 - p(t, at, 0.45))}px)` });
   const lab: React.CSSProperties = { fontFamily: SANS, fontWeight: 800, fontSize: 32, letterSpacing: "0.04em", color: "rgba(20,26,46,0.55)" };
   return (
@@ -833,7 +845,7 @@ export const nikNight = (t: number): Acting => {
     head: 5 * gone,
     bob: 4 * gone,
     R: { to: arcs([[0, 84, -238], [K.raat - 0.12, 150, -356, 0.55, 0.2], [K.saaf + 0.06, 60, -506, 0.7, 0.26]])(t), w: p(t, K.raat - 0.2, 0.35, INOUT), hand: "open", hr: -86, hrW: hold(t, K.raat - 0.15, K.saaf - 0.2, 0.36) },
-    L: { to: arcs([[0, -84, -238], [K.saaf + 0.14, -60, -506, 0.7, 0.3]])(t), w: p(t, K.saaf - 0.05, 0.35, INOUT), hand: "open" },
+    L: { to: arcs([[0, -84, -238], [K.saaf + 0.12, -60, -506, 0.72, 0.19]])(t), w: p(t, K.saaf - 0.05, 0.35, INOUT), hand: "open" },
   };
 };
 const ecg = (x: number) => {
@@ -852,7 +864,7 @@ const SceneNight: React.FC<{ t: number }> = ({ t }) => {
   const head = lerp(-60, 1140, p(t, K.medical - 0.25, 1.25, Easing.bezier(0.4, 0, 0.5, 1)));
   const night = p(t, K.ek - 0.05, K.saaf + 0.45 - K.ek, INOUT);
   const strip = p(t, K.ek - 0.35, 0.4);
-  const out = p(t, OWN, 0.35, INOUT);
+  const out = p(t, OWN - 0.09, 0.24, INOUT);
   let d = "";
   for (let x = 0; x <= Math.min(1080, head); x += 4) d += `${x ? "L" : "M"}${x},${(600 + ecg(x + 40)).toFixed(1)}`;
   const mx = lerp(170, 910, night);
@@ -941,7 +953,7 @@ export const nikOwn = (t: number): Acting => {
   };
 };
 const SceneOwn: React.FC<{ t: number }> = ({ t }) => {
-  const inn = p(t, OWN, 0.5, INOUT);
+  const inn = p(t, OWN - 0.02, 0.26, INOUT);
   const o1 = p(t, OWN + 0.12, 0.5, Easing.bezier(0.3, 0, 0.2, 1));
   const o2 = Math.min(1.06, sp(t, OPEN, { damping: 12, stiffness: 150, mass: 0.8 }));
   const fly = p(t, LET, 1.1, Easing.bezier(0.45, 0, 0.2, 1));
@@ -1041,7 +1053,7 @@ const SceneOutro: React.FC<{ t: number }> = ({ t }) => {
   const lx = lerp(lerp(-200, 330, p(t, WIPE + 0.12, 0.55, INOUT)), 760, scan);
   const ly = PC.y + 408 - 26 * Math.sin(scan * Math.PI);
   const lens = p(t, WIPE + 0.12, 0.25, INOUT) * (1 - p(t, CTA - 0.42, 0.25, INOUT));
-  const out = p(t, CTA - 0.08, 0.4, INOUT);
+  const out = p(t, CTA - 0.08, 0.28, INOUT);
   const inU = sp(t, CTA + 0.15, { damping: 14, stiffness: 115 });
   const spin = Math.cos(0.45 * Math.sin(t * 1.3));
   const rows: [string, string][] = [["Job switch", "stays"], ["Layoff", "stays"]];
@@ -1125,11 +1137,11 @@ const SCENES: Scene[] = [
   [IN, RAIN + 0.12, SceneCabin, 0.4],
   [RAIN, CARD + 0.5, SceneRain, 0.1],
   [CARD, BARS + 0.45, SceneCard, 0.32],
-  [BARS, GATE + 0.45, SceneBars, 0.35],
-  [GATE, FORM + 0.45, SceneGate, 0.35],
-  [FORM, NIGHT + 0.45, SceneForm, 0.35],
-  [NIGHT, OWN + 0.45, SceneNight, 0.35],
-  [OWN, WIPE + 0.8, SceneOwn, 0.35],
+  [BARS, GATE + 0.45, SceneBars, 0.2],
+  [GATE, FORM + 0.45, SceneGate, 0.2],
+  [FORM, NIGHT + 0.45, SceneForm, 0.2],
+  [NIGHT, OWN + 0.45, SceneNight, 0.2],
+  [OWN, WIPE + 0.8, SceneOwn, 0.2],
   [WIPE, 999, SceneOutro, 0.01],
 ];
 const TOPS: Top[] = [

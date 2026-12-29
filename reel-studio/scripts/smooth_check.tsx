@@ -6,7 +6,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { brokerAct, IN1, IN2, N1, N2, nikhilIn, nikhilOut, OUT1 } from "../src/brokertrap/BrokerTrapReel";
 import { badFace, goodFace, LATE_IN, N_IN as CN_IN, nikA, nikPay, nikWait, PAY_IN, R_IN, rohAsk, rohLate, uncleA, uncleB, uncleLate, uncleOut, unclePaid } from "../src/cibil/CibilReel";
-import { alertFace, bhai2, bhaiOut, bhaiWin, formFace, nik1, nik2, nik3, nikBar, nikNight, nikOut as cabOut, nikOwn, STEP1, WALK1, WALK3 } from "../src/cabtrap/CabTrapReel";
+import { alertFace, bhai2, bhaiGo, bhaiOut, bhaiWin, formFace, nik1, nik2, nik3, nikBar, nikNight, nikOut as cabOut, nikOwn, STEP1, WALK1, WALK3 } from "../src/cabtrap/CabTrapReel";
 import { G_IN, guardAct, N_IN, nikhilAct } from "../src/guarduncle/GuardUncleReel";
 import { M_IN, maliA, maliB, maliOut, nikPlant, rohDelay, rohPour } from "../src/mango/MangoReel";
 import { Person } from "../src/storykit/rig";
@@ -43,6 +43,7 @@ const runs: [string, number, number, (t: number) => React.ReactElement][] = [
   ["cab3 nikhil seat", 7.3, 18.7, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.3} act={bare(nik2)} />],
   ["cab4 bhaiya drives", 7.3, 18.7, (t) => <Person who="cabbie" y={0} s={1} id="a" t={t} act={bare(bhai2)} />],
   ["cab5 nikhil rain", 18.4, 22.9, (t) => <Person who="nikhil" y={0} s={1.06} id="a" t={t} ph={0.3} walks={[WALK3]} act={bare(nik3)} />],
+  ["cabC bhaiya leaves", 18.4, 22, (t) => <Person who="cabbie" y={0} s={1} id="a" t={t} act={bare(bhaiGo)} />],
   ["cab6 nikhil bar", 26, 34.9, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.3} act={bare(nikBar)} />],
   ["cab7 faces", 34.6, 46.4, (t) => <><Person who="nikhil" y={0} s={1} id="a" t={t} act={bare(alertFace)} /><Person who="nikhil" y={0} s={1} id="b" t={t} act={bare(formFace)} /></>],
   ["cab8 nikhil night", 46.1, 52.1, (t) => <Person who="nikhil" y={0} s={1} id="a" t={t} ph={0.3} act={bare(nikNight)} />],
