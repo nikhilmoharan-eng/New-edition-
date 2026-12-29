@@ -19,6 +19,7 @@ import { CIBIL_SEC, CibilReel } from "./cibil/CibilReel";
 import { MangoCover } from "./mango/MangoCover";
 import { CABTRAP_SEC, CabTrapReel } from "./cabtrap/CabTrapReel";
 import { CibilCover } from "./cibil/CibilCover";
+import { CabTrapCover } from "./cabtrap/CabTrapCover";
 import { GuardUncleCover } from "./guarduncle/GuardUncleCover";
 import { BrokerTrapCover } from "./brokertrap/BrokerTrapCover";
 import { FlatRateCover } from "./flatrate/FlatRateCover";
@@ -71,6 +72,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="FlatRate9x16" component={FlatRateReel} width={1080} height={1920} fps={60} durationInFrames={Math.round(FLAT_RATE_SEC * 60)} />
       <Still id="FlatRateCover" component={FlatRateCover} width={1080} height={1920} />
       <Still id="MangoCover" component={MangoCover} width={1080} height={1920} />
+      <Still id="CabTrapCover" component={CabTrapCover} width={1080} height={1920} />
       <Still id="CibilCover" component={CibilCover} width={1080} height={1920} />
       <Still id="GuardUncleCover" component={GuardUncleCover} width={1080} height={1920} />
       <Still id="BrokerTrapCover" component={BrokerTrapCover} width={1080} height={1920} />

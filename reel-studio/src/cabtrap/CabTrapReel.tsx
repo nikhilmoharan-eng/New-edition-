@@ -164,7 +164,7 @@ export const bhaiGo = (t: number): Acting => ({
   L: { to: [-74, -262], w: 1 },
 });
 /** Bhaiya behind the wheel of the side-view cab */
-const atWheel = (t: number, id: string, act: (t: number) => Acting, rise = 1) => (ox: number, oy: number) => (
+export const atWheel = (t: number, id: string, act: (t: number) => Acting, rise = 1) => (ox: number, oy: number) => (
   <>
     <svg width={1120} height={560} viewBox={`${-ox} ${-oy} 1120 560`} style={{ position: "absolute", inset: 0 }}><path d="M212,-300 C206,-342 222,-368 238,-372" fill="none" stroke="#12161E" strokeWidth={13} strokeLinecap="round" /></svg>
     <Person who="cabbie" x={ox + 112} y={oy - 42 + 6 * rise} s={0.7 + 0.035 * rise} id={id} t={t} shadow={false} act={act} front={belt} />
