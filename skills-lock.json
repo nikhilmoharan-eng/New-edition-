@@ -1,77 +1,113 @@
 {
-  "version": 2,
   "skills": {
+    "anticipation-mastery": {
+      "computedHash": "185f30c54f10228b16f8339a0b6a776ea5a5f9e474796f73099e5743b6259478",
+      "installMode": "copy",
+      "source": "../dylantarre/animation-principles/skills/11-by-principle-focus/anticipation-mastery",
+      "sourceType": "local"
+    },
+    "arc-mastery": {
+      "computedHash": "69b3d089cbf5fadaef5d9453c621f9417e63fb475012c14d13aaa0de39c25a44",
+      "installMode": "copy",
+      "source": "../dylantarre/animation-principles/skills/11-by-principle-focus/arc-mastery",
+      "sourceType": "local"
+    },
+    "character-appeal": {
+      "computedHash": "f59fd9ca4fe2f072a7b4b080bf640537bc15cd4860fb6fe978025e34b80aadb5",
+      "installMode": "copy",
+      "source": "../dylantarre/animation-principles/skills/02-by-thinking-style/character-appeal",
+      "sourceType": "local"
+    },
     "figma": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/figma/SKILL.md",
       "computedHash": "3441e3b034cecb1697fa3fd2a7f7339ebc4f2a6b17d9ade7cf452d71745e7a6f",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/figma/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "follow-through-overlapping": {
+      "computedHash": "68f4b45e06d6e5cfa260ff10acc38016a7424d515893297dcffa061e5e6464be",
+      "installMode": "copy",
+      "source": "../dylantarre/animation-principles/skills/11-by-principle-focus/follow-through-overlapping",
+      "sourceType": "local"
     },
     "hyperframes": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes/SKILL.md",
       "computedHash": "289e60d3dbef24b0019fb7891324b013982ef832cc419518ceb06ca54c7cc20d",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "hyperframes-cli": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes-cli/SKILL.md",
       "computedHash": "0ea9db9323924084f7e2b24e9eb2755891ba7a74c0b706c2d3ea0e54b7b23eea",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "hyperframes-registry": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/hyperframes-registry/SKILL.md",
       "computedHash": "6867a66011b2cda40600cc9bff07e89197b756e6aa77861d884285ba7a869361",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "media-use": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/media-use/SKILL.md",
       "computedHash": "003e3c081d1f4e939b48c2f46f6023149b913de833e12b34faa79a9a07d3c0eb",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "remotion-to-hyperframes": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
       "computedHash": "9fe6e78f8a3730a6365cf27127e393b75de28b70f1958595fe423f2b5fd2866e",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "reverse-any-video": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/reverse-any-video/SKILL.md",
       "computedHash": "221f106c2b350432e566d8469f91c914978a868becd7fffe72f312ae105d1297",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "secondary-action-mastery": {
+      "computedHash": "8e5ed8f0323328987d692e7d07ebbd8422eb97d8b0cdfa85725b482dfd2ceccf",
+      "installMode": "copy",
+      "source": "../dylantarre/animation-principles/skills/11-by-principle-focus/secondary-action-mastery",
+      "sourceType": "local"
     },
     "slideshow": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/slideshow/SKILL.md",
       "computedHash": "a7d87591e3b0ff9eaba32df4ca4dc6d46fbb8824751a37f5cede2cda20d434e5",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/slideshow/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "style-sampling": {
-      "source": "heygen-com/hyperframes",
       "commit": "2b11131befef7e622486a4826b920b32a3595845",
-      "sourceType": "github",
-      "skillPath": "skills/style-sampling/SKILL.md",
       "computedHash": "433d429c44c3e43028f804b4f6a933994d1a7f2c891faef26ec04d42b26cefa2",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/style-sampling/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "svg-character-animation": {
+      "computedHash": "f97194f882d070bb45b0f75730944ed166a885c143883d595e433da81f1ccf69",
+      "installMode": "copy",
+      "source": "../openmontageinc/openmontage/.agents/skills/svg-character-animation",
+      "sourceType": "local"
     }
-  }
+  },
+  "version": 2
 }
